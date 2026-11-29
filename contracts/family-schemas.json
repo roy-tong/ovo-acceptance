@@ -1,0 +1,1168 @@
+{
+  "schema": "ovo.family-schemas/1",
+  "updated_at": "2026-11-29",
+  "note": "全族的文档类型（schema URI）登记表。ovo-acceptance/tests/test_schema_registry_coverage.py 会扫描三个产品加共同层的 Python 源码，把里头的每个 schema URI 拿来和这张表比对：代码里出现没登记的 URI 就失败，表里登记了代码里已经不用的 URI 也失败。扫的是代码，不是 example/data/测试里的产物 JSON——生产者才是权威，扫产物会让这张表每次跑分析都过期。状态只有三种：schema（contracts/ 里有 JSON Schema，由 ovo_acceptance 的校验器判）、module（定在 ovo_acceptance 的某个模块里，自带校验函数，没有独立 schema 文件）、product-local（产品自用文档类型，家族层不认识也不校验）。ovo. 前缀只属于前两种：产品自定义的文档必须用自己产品的命名空间。",
+  "roots": {
+    "family": "ovo-acceptance",
+    "askovo": "Askovo",
+    "growovo": "Growovo/代码仓库/Growovo",
+    "verovo": "Verovo/代码仓库"
+  },
+  "statuses": {
+    "schema": "contracts/<contract> 有 JSON Schema 文件，$id 与本表的键一致",
+    "module": "ovo_acceptance/<module> 里声明并校验，没有独立 schema 文件",
+    "product-local": "产品自用，家族层不校验"
+  },
+  "counts": {
+    "schema": 15,
+    "module": 18,
+    "product-local": 245
+  },
+  "schemas": {
+    "ovo.acceptance-record/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "acceptance-record.schema.json"
+    },
+    "ovo.agent-e2e-run/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "agent-e2e-run.schema.json"
+    },
+    "ovo.delegated-task/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "delegated-task.schema.json"
+    },
+    "ovo.escalation-record/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "escalation-record.schema.json"
+    },
+    "ovo.evidence-ledger/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "evidence-ledger.schema.json"
+    },
+    "ovo.execution-trace/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "execution-trace.schema.json"
+    },
+    "ovo.experiment-contract/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "experiment-contract.schema.json"
+    },
+    "ovo.proof-checks/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "proof-checks.schema.json"
+    },
+    "ovo.proof/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "proof.schema.json"
+    },
+    "ovo.replay-manifest/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "replay-manifest.schema.json"
+    },
+    "ovo.result-receipt/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "result-receipt.schema.json"
+    },
+    "ovo.service-capability/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "service-capability.schema.json"
+    },
+    "ovo.task-contract/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "task-contract.schema.json"
+    },
+    "ovo.task-result/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "task-result.schema.json"
+    },
+    "ovo.acceptance-bundle/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model.py"
+    },
+    "ovo.business-scenario-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/scenario_coverage.py"
+    },
+    "ovo.business-scenario-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/scenario_coverage.py"
+    },
+    "ovo.experience-summary/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/experience.py"
+    },
+    "ovo.experiment-dataset/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/experiment_dataset.py"
+    },
+    "ovo.family-schemas/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/schema_registry.py"
+    },
+    "ovo.family-vocabulary/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/vocabulary.py"
+    },
+    "ovo.host-compatibility-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.host-compatibility/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.model-upgrade-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model_upgrade.py"
+    },
+    "ovo.model-upgrade-test/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model_upgrade.py"
+    },
+    "ovo.problem-resolution-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/resolution.py"
+    },
+    "ovo.problem-resolution/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/resolution.py"
+    },
+    "ovo.proof-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/proof.py"
+    },
+    "ovo.public-proof/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/publish.py"
+    },
+    "ovo.roadmap-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/roadmap_coverage.py"
+    },
+    "ovo.roadmap-work-items/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/roadmap_coverage.py"
+    },
+    "ovo.task-template/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/publish.py"
+    },
+    "askovo.cdp-session/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.decision-brief/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.decision-delta/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.decision-followup/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.decision-snapshot/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.decision-task/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.diary-study-aggregate/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.diary-study-status/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.diary-study/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.evidence-capture-candidates/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.evidence-capture-plan/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.evidence-page/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.external-research/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.host-semantic-request/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.host-semantic-response/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.host-semantic/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.landing-deployment-result/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.landing-deployment/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.landing-experiment-status/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.landing-experiment/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.opportunity-map/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.page-capture/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.participant-screening/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.product-observation/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.proof-export/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.prototype-experiment-status/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.prototype-experiment/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-answer/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-context/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-eligibility/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-watch-notifications/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-watch-run/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.research-watch/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.semantic-candidate/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.semantic-critic/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.semantic-report/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.semantic-support/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.survey-experiment-status/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "askovo.survey-experiment/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
+    "growovo.action-claim/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-adoption-result/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-adoption-suite/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-handoff-resolution/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-handoff/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-receipt/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.agent-risk-summary/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.audit-gap/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.business-action-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.business-mandate/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.business-progress/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.business-result/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.business-status/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.channel-efficiency/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.channel-investment/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.channel-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.contribution/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.cycle-readiness/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.cycle-report/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.daily-card/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.effective-policy/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.error/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.execution-quality/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.execution-strategy-input/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.execution-strategy/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.experiment-allocation/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.experiment-hypothesis/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-agent-check/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-entity/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-experiment/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-facts/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-observation/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-question-set/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-run/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.geo-score/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.goal-exit-contract/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.goal-options/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.goal-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.goal-selection/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.grow-run/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.grow-run/2": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-cycle-proposal/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-cycle-request/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-cycle/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-diagnosis/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-experiment/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-goal/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-period-report/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.growth-service/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.gtm-design/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.gtm-handoff/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.gui-receipt/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.gui-response/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.gui-routes/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.handoff-premises/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.host-adapter/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.inbox-followups/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.inbox-status/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.journey-conflict/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.journey-projection/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.journey-stop/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.journey-view/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.koc-qualification/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.launch-control/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.launch-projection/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.lifecycle/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.metric-evidence/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.mutation-preview/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.operations/2": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.outcome-funnel/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.outcome-layers/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.outcome-receipt/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.platform-authorization/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.platform-risk/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.platform-strategy/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.preparation-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.preparation-request/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.preparation-result/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.preparation-state/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-event/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-feedback/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.projection/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.proof-export/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.proof-summary/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.prospect-journey/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.qualification-change/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.queue-event/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.readiness-evidence/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.receipt-audit/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-case/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-conflict/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-event/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-import/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-projection/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.reply-review-queue/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.repository-intake/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.result-card/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.review-candidate/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.review-feedback/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.review-outreach-run/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.risk-authorizations/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.rolling-24h/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.run-correlation/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.run-detail/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.run-manifest/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.seo-audit/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.signal-conflict/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.signal-envelope/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.signal-revocation/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.signal-view/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.source-baseline/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.sprint-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.start-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.status-explain/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.strategy-atlas/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.strategy-corpus-census/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.strategy-decision/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.supply-readiness/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.target-list/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.validation-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.validation-report/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.validation-task/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.value-asset/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.watch-list/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.wave-supply-snapshot/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.x-interactions/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.x-stats/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "verovo.agent-task-registry/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.allocation-input/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.allocation-policy/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.allocation-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.approved-billing-rule-registry/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.bill-booking/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.bill-candidate/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.booked-invoice/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.booking-pending/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.buyer-acceptance-dataset/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.buyer-close-case/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.buyer-close-report/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.calibration-summary/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-bundle/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-calculation/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-difference-action-projection/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-difference-action/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-evidence-index/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-mapping-confirmed/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-mapping/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-report-manifest/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-review/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-scan/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.close-signoff/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.control-coverage/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.controlled-task-run-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.controlled-task-run/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.decision-utility/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.discrepancy-classification/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.driver-input/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.evaluation-run/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.evidence-review/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.example-ground-truth/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.example-reconciliation/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.golden-chain-acceptance/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.growovo-evidence/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.growovo-normalized/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.human-baseline-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.human-baseline/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.identity-mapping/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.ocr-lines/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.optimization-loop-run/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.optimization-loop-state/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.optimization-loop/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.optimization-review-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.optimization-review/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.paired-experiment/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.period-job/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.period-revision-delta/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.period-revision-index/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.period-revision-journal/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.period-revision/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.proof-export/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.public-replay-share/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.reproduce-bundle/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.reproduce-template/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.runtime-inventory/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-alert-batch/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-alert-delivery-batch/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-alert-pending/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-alert/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-anomaly/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-budget-recovery-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-budget-recovery/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-budget/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-control-adapter-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-control-adapter/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-control-decision/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-control-receipt/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-control-verification/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-forecast-result/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-forecast/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-monitor-state/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-monitor/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.spend-time-series/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.tool-review-queue/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.tool-value/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.usage-replay/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.usage-rule-map/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "ovo.verovo-handoff/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "verovo-handoff.schema.json"
+    }
+  }
+}
