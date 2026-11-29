@@ -165,6 +165,21 @@ python3 -c "from ovo_acceptance import vocabulary as v; print(v.translate_verdic
 
 它不替换任何产品的状态机；产品内部状态保持原样，只在跨产品阅读时使用同一张表。映射表中带 `notes` 的格子是产品语义判断（例如 Askovo `blocked` → `failed`），需要产品负责人确认后才能升级为运行时约束。
 
+`local_vocabularies` 一节按「文件 + 符号」登记各产品自己那套词，取值由 `tests/test_family_vocabulary_coverage.py` 直接读产品源码按集合比对——产品改了措辞而这张表没跟，测试就失败。每个条目必须给 `values`（源码里的原样取值）、`maps_to`（取值到家族词的映射）或 `mirrors`（这条登记的取值就是 `lifecycle.products.<product>` 那张表的键）三者之一；用 `mirrors` 而不是再抄一份 `maps_to`，同一个映射就只有一处正本。
+
+## 家族 schema 登记表
+
+`contracts/family-schemas.json`（`ovo.family-schemas/1`）登记四个仓库源码里出现的每一种 schema URI，三种状态：`schema`（`contracts/` 下有 JSON Schema，`contract` 指到文件）、`module`（族级 Python 模块里声明并校验，没有独立 schema 文件）、`product-local`（产品自己的文档类型）。`ovo_acceptance/schema_registry.py` 加载并做结构校验：
+
+```bash
+python3 -m ovo_acceptance vocabulary --json   # 词汇表
+python3 -c "from ovo_acceptance import schema_registry as r; d=r.load_registry(); print(len(d['schemas']), d['counts'])"
+```
+
+当前 278 条：14 条家族契约、18 条族级模块类型、246 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
+
+它扫的是 **Python 源码**，不是 example/data 里的产物 JSON：生产者才是权威，扫产物的话每加一个样例都要改这张表，它很快会退化成噪声。`tests/`、`data/`、`profiles/`、`90-历史版本/`、`历史副本/`、`临时工作区/` 不参与扫描。产品目录不在时（`ovo-acceptance` 单独取用）跳过；根目录在、扫描结果却是空的，算失败。
+
 ## Prove Anything Proof Bundle 协议（当前实现）
 
 目标 Proof Bundle 把一次任务整理为可携带目录：

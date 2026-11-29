@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.verovo-handoff/1",
+  "title": "OVO cross-product growth-to-economics handoff",
+  "description": "A read-only handoff from Growovo to Verovo: operations, product events, event qualifications and Askovo contexts with an integrity hash. It proves the body was not changed after the producer computed the fingerprint; it never proves an external action, payment, supplier acceptance or business conversion.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema", "run_id", "integrity_sha256", "operations", "business_events",
+    "event_qualifications", "askovo_contexts"
+  ],
+  "properties": {
+    "schema": {"const": "ovo.verovo-handoff/1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "integrity_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 of the body without integrity_sha256 and generated_at."
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "premises": {
+      "type": "object",
+      "description": "Optional producer premises (source objects, version, scope, assumptions, limits). Premises travel with the package but never upgrade evidence grade."
+    },
+    "operations": {"type": "array", "items": {"type": "object"}},
+    "business_events": {"type": "array", "items": {"type": "object"}},
+    "event_qualifications": {"type": "array", "items": {"type": "object"}},
+    "askovo_contexts": {"type": "array", "items": {"type": "object"}}
+  }
+}
