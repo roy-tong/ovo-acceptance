@@ -1,4 +1,4 @@
-"""品牌术语表必须与三仓 README、官网逐字一致。
+"""品牌术语表必须与四仓 README、官网逐字一致。
 
 2026-11-29 的叙事升级被写进了官网和三份 GitHub README，同时族级建了一张自称
 "对外表达正本"的 `ai输出/族级治理/OVO品牌术语表-v1-20261129.json`。当天三个产品
@@ -60,6 +60,14 @@ SLOGAN_SURFACES = {
             "website/en.html",
         ],
     },
+    "topicovo": {
+        "zh": ["Topicovo/README.zh-CN.md"],
+        "en": [
+            "Topicovo/README.md",
+            "website/index.html",
+            "website/en.html",
+        ],
+    },
 }
 
 #: 品牌 Slogan 必须出现在这些页面上（中英各自）。
@@ -92,6 +100,10 @@ LIVE_SURFACES = (
     "website/en-start.html",
     "website/cases.html",
     "website/en-cases.html",
+    "Topicovo/README.md",
+    "Topicovo/README.zh-CN.md",
+    "website/topicovo/index.html",
+    "website/topicovo/en.html",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/逐页文案与讲稿.md",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/内部/slides.json",
     "ai输出/研究/ovo-产业研究文章/01-askovo-从信息获取到产品决策-20261129.md",
@@ -101,7 +113,7 @@ LIVE_SURFACES = (
 )
 
 #: 扫到的现行对外面少于这个数，说明路径写错了，不要静默通过。
-MIN_EXPECTED_SURFACES = 15
+MIN_EXPECTED_SURFACES = 18
 
 
 def _load():
@@ -144,14 +156,14 @@ class BrandGlossaryTest(unittest.TestCase):
                 self.assertTrue(block["slogan"][lang].strip(),
                                 "%s 的 %s Slogan 是空的" % (name, lang))
 
-    def test_the_three_gaps_are_declared(self):
+    def test_the_four_gaps_are_declared(self):
         gaps = self.doc["gaps"]
         self.assertEqual(
-            {"expertise_gap", "growth_gap", "accountability_gap"}, set(gaps),
-            "三大结构性缺口的键变了；族级叙事正本是这三条",
+            {"expertise_gap", "growth_gap", "accountability_gap", "content_gap"}, set(gaps),
+            "结构性缺口的键变了；族级叙事正本是这四条",
         )
         products = {gaps[key]["product"] for key in gaps}
-        self.assertEqual({"Askovo", "Growovo", "Verovo"}, products)
+        self.assertEqual({"Askovo", "Growovo", "Verovo", "Topicovo"}, products)
 
     def test_every_product_slogan_appears_on_its_declared_surfaces(self):
         checked = 0
