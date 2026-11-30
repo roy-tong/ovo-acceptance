@@ -623,7 +623,7 @@ def validate_cases(cases, *, root, check_paths=True, require_scene_case=False):
         if case_id in seen:
             errors.append(f"duplicate case_id: {case_id}")
         seen.add(case_id)
-        if case.get("product") not in {"Askovo", "Growovo", "Verovo", "Cross"}:
+        if case.get("product") not in {"Askovo", "Growovo", "Verovo", "Topicovo", "Cross"}:
             errors.append(f"{label}: invalid product")
         if case.get("status") not in STATUSES:
             errors.append(f"{label}: invalid status")
