@@ -1,18 +1,18 @@
 # ovo-acceptance — Prove Anything 的现有实现基础（P0）
 
-**Prove Anything 是 OVO 的族级协议与开放标准候选：Agent 说“完成了”，只是一项待验证的声明。** 本目录是它当前已经存在的最小实现基础，不是另一个商业产品，也不是一个万能裁判。
+**Prove Anything 是 OVO Lab 的族级协议与开放标准候选：Agent 说“完成了”，只是一项待验证的声明。** 本目录是它当前已经存在的最小实现基础，不是另一个商业产品，也不是一个万能裁判。
 
-三个产品共用一套「任务怎么说清、过程怎么留痕、证据怎么登记、结论怎么验收」的最小契约。
-它不替代 Askovo / Growovo / Verovo 各自的专业语义，只保证同一件事在族内可以被同一个审阅者复核。
+四个产品共用一套「任务怎么说清、过程怎么留痕、证据怎么登记、结论怎么验收」的最小契约。
+它不替代 Askovo / Growovo / Verovo / Folovo 各自的专业语义，只保证同一件事在族内可以被同一个审阅者复核。
 
 ## 为什么先建这一层
 
 REA 和 Craft Anything 的经验值得借，但它们解决的是「怎么逆向一个产品」，不是「凭什么说这件事做完了」。
-如果先把某个工具设成底层依赖，三个产品会各自长出一套无法互认的完成标准。所以顺序是：
+如果先把某个工具设成底层依赖，四个产品会各自长出一套无法互认的完成标准。所以顺序是：
 
 1. **P0（本目录）**：统一任务合同、执行轨迹、证据账本、结果验收和人工升级。
 2. **P1**：把 REA、Craft Anything 或其他工具接成**可替换的能力适配器**——适配器产出 `execution-trace` 和 `evidence-ledger` 条目，换掉工具不换契约。
-3. **P2（暂不投入）**：通用软件克隆平台；不让任何逆向工具成为 OVO 的底层依赖。
+3. **P2（暂不投入）**：通用软件克隆平台；不让任何逆向工具成为 OVO Lab 的底层依赖。
 
 ## 五个契约
 
@@ -155,7 +155,7 @@ python3 -m ovo_acceptance host-matrix examples/host-compatibility.json --json
 
 ## 家族词汇映射
 
-`contracts/family-vocabulary.json` 是一张声明式映射表：产品别名（含 `AgentMeasure`/`buyer-ledger`）、三产品生命周期状态到家族状态的映射、六套判决词表到家族判决的映射、证据轴、结果分层和 `P0`/`G-xx` 命名空间。`ovo_acceptance/vocabulary.py` 负责加载、校验和翻译：
+`contracts/family-vocabulary.json` 是一张声明式映射表：产品别名（含 `AgentMeasure`/`buyer-ledger`）、四产品生命周期状态到家族状态的映射、六套判决词表到家族判决的映射、证据轴、结果分层和 `P0`/`G-xx` 命名空间。`ovo_acceptance/vocabulary.py` 负责加载、校验和翻译：
 
 ```bash
 python3 -m ovo_acceptance vocabulary --json
@@ -254,7 +254,7 @@ python3 -m ovo_acceptance case verify --root .. --run-root ../临时工作区/ov
 
 ## 真实任务案例门
 
-`case` 复用同一份案例运行时和注册表，不再由三个产品分别实现案例逻辑。Askovo、Growovo、Verovo 也分别提供 `case` 薄入口；`OVO_ACCEPTANCE_HOME` 可覆盖运行时位置，`OVO_CASE_REGISTRY` 可为隔离测试指定另一份注册表，`OVO_CASE_ROOT` 可显式覆盖证据根目录。默认家族注册表确定家族工作区根路径；自定义注册表默认使用当前工作目录，因此从任一产品仓库调用都能正确解析案例证据。
+`case` 复用同一份案例运行时和注册表，不再由四个产品分别实现案例逻辑。Askovo、Growovo、Verovo、Folovo 也分别提供 `case` 薄入口；`OVO_ACCEPTANCE_HOME` 可覆盖运行时位置，`OVO_CASE_REGISTRY` 可为隔离测试指定另一份注册表，`OVO_CASE_ROOT` 可显式覆盖证据根目录。默认家族注册表确定家族工作区根路径；自定义注册表默认使用当前工作目录，因此从任一产品仓库调用都能正确解析案例证据。
 
 `case intents` 列出真实用户意图测试合同；`case validate` 校验案例、执行问题、用户意图、路径、重复 ID 与常见凭据材料。`case replay` 在隔离目录重跑一个任务；`case verify` 重跑全部可重放案例并区分 `task_rerun` 与 `evidence_only`。外部写案例只复核账本与证据，不重新发送、付款或签核。详细案例与问题全景见 `../ai输出/ovo-真实任务资产库/README.md` 和 `../ai输出/ovo-真实任务资产库/INCIDENTS.md`。
 
