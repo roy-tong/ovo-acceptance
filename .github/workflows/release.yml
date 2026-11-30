@@ -37,7 +37,7 @@ jobs:
           echo "release guard: $TAG -> $TARGET on origin/main, version $VER"
       - name: Test and build distributions
         run: |
-          python3 -m pip install --upgrade pip build twine
+          python3 -m pip install --upgrade pip build twine zstandard
           python3 -m unittest discover -s tests
           python3 -m ovo_acceptance bundle examples/valid-bundle.json --json
           python3 -m build

@@ -177,11 +177,12 @@ class SourcesMatchRegistryTest(unittest.TestCase):
         cls.roots = {name: (FAMILY / relative).resolve()
                      for name, relative in (cls.doc.get("roots") or {}).items()}
         cls.present = {name: root for name, root in cls.roots.items() if root.is_dir()}
+        cls.product_present = {name: root for name, root in cls.present.items() if name != "family"}
         cls.declared = _declared_uris(cls.present)
 
     def setUp(self):
-        if not self.present:
-            self.skipTest("ovo-acceptance 单独取用，产品目录不在")
+        if not self.product_present:
+            self.skipTest("ovo-lab 单独取用，产品目录不在")
 
     def test_the_scan_actually_saw_the_products(self):
         self.assertGreaterEqual(len(self.declared), MIN_EXPECTED_URIS,
@@ -231,10 +232,11 @@ class FamilyEnumCopyTest(unittest.TestCase):
         cls.roots = {name: (FAMILY / relative).resolve()
                      for name, relative in (cls.doc.get("roots") or {}).items()}
         cls.present = {name: root for name, root in cls.roots.items() if root.is_dir()}
+        cls.product_present = {name: root for name, root in cls.present.items() if name != "family"}
 
     def setUp(self):
-        if not self.present:
-            self.skipTest("ovo-acceptance 单独取用，产品目录不在")
+        if not self.product_present:
+            self.skipTest("ovo-lab 单独取用，产品目录不在")
 
     def _family_enum(self, uri: str, field: str):
         entry = self.doc["schemas"][uri]

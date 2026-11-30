@@ -25,6 +25,8 @@ class CaseEntryTests(unittest.TestCase):
             self.assertIn("DEMO-CASE", result.stdout)
 
     def test_validate_uses_registry_workspace(self) -> None:
+        if not casebook._default_registry().is_file():
+            self.skipTest("family case registry is not part of this checkout")
         result = subprocess.run([sys.executable, "-m", "ovo_acceptance", "case", "validate"], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(0, result.returncode, result.stderr + result.stdout)
 
