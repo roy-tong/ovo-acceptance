@@ -106,6 +106,7 @@ BRAND_NAME_SURFACES = (
     "Verovo/代码仓库/README.zh-CN.md",
     "Folovo/README.md",
     "Folovo/README.zh-CN.md",
+    "ovo-acceptance/README.md",
 )
 
 #: 已退役的 Slogan。这些词只允许留在 CHANGELOG、RELEASE 记录和 `90-历史版本/` 里。
