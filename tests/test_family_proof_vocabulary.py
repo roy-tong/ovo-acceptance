@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import ast
 import sys
+import os
 import unittest
 from pathlib import Path
 
@@ -37,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from ovo_acceptance import proof  # noqa: E402
 
-FAMILY = ROOT.parent
+FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 
 SCHEMA_CONSTANTS = {
     "PROOF_SCHEMA": proof.PROOF_SCHEMA,

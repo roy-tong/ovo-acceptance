@@ -29,11 +29,12 @@ from __future__ import annotations
 
 import json
 import re
+import os
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FAMILY = ROOT.parent
+FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 
 GLOSSARY = FAMILY / "ai输出" / "族级治理" / "OVO品牌术语表-v1-20261129.json"
 

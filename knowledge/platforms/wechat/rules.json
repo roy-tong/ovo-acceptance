@@ -1,0 +1,445 @@
+[
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.limit.body",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 1200,
+      "max": 3500
+    },
+    "statement": "推荐正文长度；不是平台技术上限",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.limit.title",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 64,
+      "ideal": "18-24"
+    },
+    "statement": "18–24 字是全库唯一硬字数规则；真诚、清晰、戳需求",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.limit.images",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 0,
+      "max": 2
+    },
+    "statement": "配图数量是编辑建议，不是平台强制门槛",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.limit.hashtags",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 10
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.monetization.ad_slots",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "floor_chars": 600,
+      "full_chars": 1000
+    },
+    "statement": "广告位门槛随平台规则变化，发布前以后台为准",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.induce_follow",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "error",
+      "detector": "induce_follow"
+    },
+    "statement": "「关注后回复 XX 领取」属诱导关注，明文违规",
+    "action": "资料前置发放，关注后置为自然承接",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": false,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.induce_share",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "error",
+      "detector": "induce_share"
+    },
+    "statement": "集赞、拆礼盒、分享解锁全文、分享增抽奖属诱导分享",
+    "action": "去掉任何「分享后解锁」的设计",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": false,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.contact_info",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "warning",
+      "detector": "contact_info"
+    },
+    "statement": "正文明示或暗示加个人微信/进群并带诱导，重者限制群发",
+    "action": "承接走企业微信组件或公众号客服",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.ad_begging",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "level": "error",
+      "detector": "ad_begging"
+    },
+    "statement": "自己点广告或引导读者点流量主广告，限流到永久封禁",
+    "action": "删除一切「点广告支持我」类表述",
+    "source_refs": [
+      "growovo:docs/playbooks/战术/wechat-运营实战手册.md#七、红线清单"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": false,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.ai_label",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "warning",
+      "detector": null
+    },
+    "statement": "AI 生成内容需主动声明；AI 占比过大仍声明原创可能被投诉撤销",
+    "action": "AI 率控制在 30% 以下，个人视角部分人工重写",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.wechat.gate.ad_slot_floor",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "level": "warning",
+      "detector": null
+    },
+    "statement": "广告前后各需 300 字：600 字以下没有文中广告位",
+    "action": "正文过 600 字再考虑文中广告；千字以上才有文中 2+文末 1",
+    "source_refs": [
+      "growovo:docs/playbooks/战术/wechat-运营实战手册.md#六、变现路线"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.limit.body",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 1500,
+      "max": 4000,
+      "default": 3000
+    },
+    "statement": "Folovo 的编辑默认值；未经平台官方来源核实",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.limit.title",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 30
+    },
+    "statement": "编辑默认值",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.editorial.tone",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "tone": "深度、可读、有判断"
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.editorial.structure",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "structure": [
+        "hook",
+        "sections",
+        "closing"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.editorial.requires",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "requires": [
+        "inline_citations",
+        "section_headings",
+        "closing_question"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.wechat.editorial.forbids",
+    "platform": "wechat",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "forbids": [
+        "标题党",
+        "未证实指控"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  }
+]

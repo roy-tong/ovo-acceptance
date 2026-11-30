@@ -205,10 +205,19 @@ def _require_text(doc: Dict[str, Any], key: str, path: str,
                              "must be a non-empty string"))
 
 
-def _schema_errors(doc: Dict[str, Any], kind: str) -> List[Dict[str, str]]:
+def validate_instance(doc: Any, schema: Dict[str, Any]) -> List[Dict[str, str]]:
+    """Validate any document against an in-memory schema from ``contracts/``.
+
+    The acceptance layer owns the small JSON-Schema subset used by every family
+    contract; the content layer reuses it instead of growing a second validator.
+    """
     errors: List[Dict[str, str]] = []
-    _walk(doc, load_schema(kind), "", errors)
+    _walk(doc, schema, "", errors)
     return errors
+
+
+def _schema_errors(doc: Dict[str, Any], kind: str) -> List[Dict[str, str]]:
+    return validate_instance(doc, load_schema(kind))
 
 
 def _check_unique(ids: Iterable[str], path: str, errors: List[Dict[str, str]]) -> None:
@@ -1009,6 +1018,6 @@ __all__ = [
     "validate_result_receipt", "validate_delegated_task",
     "validate_service_capability", "experiment_design_hash",
     "validate_experiment_contract", "validate_task_result",
-    "validate_document", "validate_bundle",
+    "validate_document", "validate_bundle", "validate_instance",
     "observation_scope_note",
 ]

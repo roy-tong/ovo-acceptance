@@ -20,11 +20,12 @@ from __future__ import annotations
 
 import json
 import re
+import os
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FAMILY = ROOT.parent
+FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 
 #: 产品 → 版本正本。读法不对时整条断言失败，不猜。
 VERSION_SOURCES = {

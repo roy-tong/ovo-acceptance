@@ -1,0 +1,25 @@
+{
+  "platform": "xiaohongshu",
+  "sources": [
+    {
+      "source_id": "src-01",
+      "ref": "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-02",
+      "ref": "growovo:docs/playbooks/国内/xiaohongshu.md#§5 死路",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-03",
+      "ref": "growovo:docs/risk/automation-compliance.md#§二 逐平台官方口径",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-04",
+      "ref": "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu",
+      "kind": "code"
+    }
+  ]
+}

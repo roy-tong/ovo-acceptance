@@ -28,6 +28,7 @@ import ast
 import json
 import re
 import sys
+import os
 import unittest
 import warnings
 from pathlib import Path
@@ -37,13 +38,13 @@ sys.path.insert(0, str(ROOT))
 
 from ovo_acceptance import model, schema_registry  # noqa: E402
 
-FAMILY = ROOT.parent
+FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 CONTRACTS = ROOT / "contracts"
 
 # 产品根下不参与扫描的目录/文件名片段。
 SKIP_PARTS = ("/tests/", "/test_", "/data/", "/profiles/", "/node_modules/",
               "/.venv/", "/venv/", "/build/", "/dist/", ".egg-info/",
-              "/临时工作区/", "/90-历史版本/", "/历史副本/", "/.git/")
+              "/临时工作区/", "/90-历史版本/", "/历史副本/", "/.git/", "/verifier-rs/")
 
 # 一个扫描未命中不该被当成"全部已登记"。低于这个数说明 roots 写错了。
 MIN_EXPECTED_URIS = 200
@@ -136,7 +137,7 @@ class RegistryTest(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = schema_registry.load_registry()
         cls.schemas = cls.doc["schemas"]
-        cls.roots = {name: FAMILY / relative
+        cls.roots = {name: (FAMILY / relative).resolve()
                      for name, relative in (cls.doc.get("roots") or {}).items()}
         cls.present = {name: root for name, root in cls.roots.items() if root.is_dir()}
 
@@ -173,7 +174,7 @@ class SourcesMatchRegistryTest(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = schema_registry.load_registry()
         cls.schemas = cls.doc["schemas"]
-        cls.roots = {name: FAMILY / relative
+        cls.roots = {name: (FAMILY / relative).resolve()
                      for name, relative in (cls.doc.get("roots") or {}).items()}
         cls.present = {name: root for name, root in cls.roots.items() if root.is_dir()}
         cls.declared = _declared_uris(cls.present)
@@ -227,7 +228,7 @@ class FamilyEnumCopyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = schema_registry.load_registry()
-        cls.roots = {name: FAMILY / relative
+        cls.roots = {name: (FAMILY / relative).resolve()
                      for name, relative in (cls.doc.get("roots") or {}).items()}
         cls.present = {name: root for name, root in cls.roots.items() if root.is_dir()}
 

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ovo.effective-content-policy/1",
+  "title": "OVO effective content policy",
+  "description": "The rules that actually applied to one content request, what was overridden and why, what was dropped as out of scope, and any unresolved hard conflict. Only scope-matching rules are loaded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_digest", "applied", "overridden", "dropped", "unresolved", "digest"],
+  "properties": {
+    "schema": {"const": "ovo.effective-content-policy/1"},
+    "request_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "kind", "source"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "kind": {"type": "string"},
+          "source": {"type": "string"},
+          "value": {"type": "object"}
+        }
+      }
+    },
+    "overridden": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "by", "reason"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "by": {"type": "string", "enum": ["user_request", "business_task", "voice_profile", "owner"]},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "reason"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "conflict", "needs"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "conflict": {"type": "string"},
+          "needs": {"type": "string", "enum": ["user_decision", "owner_decision"]}
+        }
+      }
+    },
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "generated_at": {"type": "string"}
+  }
+}

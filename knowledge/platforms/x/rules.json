@@ -1,0 +1,291 @@
+[
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.x.limit.body",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "min": 0,
+      "max": 280
+    },
+    "statement": "280 是官方 API 单条上限，不是所有客户端的内容上限",
+    "action": "",
+    "source_refs": [
+      "growovo:core/platform_strategy.py#x.limits.body_max"
+    ],
+    "evidence_status": "official",
+    "overridable": false,
+    "official_limit": true,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.x.limit.images",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 0,
+      "max": 4
+    },
+    "statement": "配图数量是编辑建议，不是平台强制门槛",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/海外/x.md#§5 死路"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.x.limit.hashtags",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 2
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/海外/x.md#§5 死路"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.x.gate.external_link",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "level": "info",
+      "detector": "external_link"
+    },
+    "statement": "正文外链会压低分发；回复里不放链接",
+    "action": "把链接放个人主页或首条回复之下",
+    "source_refs": [
+      "growovo:docs/playbooks/海外/x.md#§5 死路"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.limit.body",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 300,
+      "max": 2500,
+      "default": 1200
+    },
+    "statement": "Folovo 的编辑默认值；未经平台官方来源核实",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.limit.title",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 80
+    },
+    "statement": "编辑默认值",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.editorial.tone",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "tone": "短、锋利、可转发"
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.editorial.structure",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "structure": [
+        "thread"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.editorial.requires",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "requires": [
+        "thread"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.editorial.forbids",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "forbids": [
+        "长段落"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.x.limit.paragraph",
+    "platform": "x",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 280
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.x"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  }
+]

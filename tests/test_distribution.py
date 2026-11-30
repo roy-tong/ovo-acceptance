@@ -22,8 +22,9 @@ class DistributionTests(unittest.TestCase):
                 "--wheel-dir", str(wheelhouse), str(ROOT),
             ], cwd=root, text=True, capture_output=True)
             self.assertEqual(0, built.returncode, built.stderr + built.stdout)
-            wheels = list(wheelhouse.glob("ovo_acceptance-*.whl"))
+            wheels = list(wheelhouse.glob("*.whl"))
             self.assertEqual(1, len(wheels))
+            self.assertTrue(wheels[0].name.startswith(("ovo_lab-", "ovo_acceptance-")))
             venv.EnvBuilder(with_pip=True).create(root / "venv")
             python = root / "venv/bin/python"
             subprocess.run([str(python), "-m", "pip", "install", "--no-deps", str(wheels[0])],
@@ -45,6 +46,9 @@ class DistributionTests(unittest.TestCase):
             env = {key: value for key, value in os.environ.items()
                    if key != "PYTHONPATH" and not key.startswith("OVO_")}
             env["OVO_CASE_REGISTRY"] = str(registry)
+            content = subprocess.run([str(python), "-m", "ovo_content", "platforms", "validate"],
+                                     cwd=workspace, env=env, text=True, capture_output=True)
+            self.assertEqual(0, content.returncode, content.stderr + content.stdout)
             executable = root / "venv/bin/ovo-acceptance"
             validated = subprocess.run([str(executable), "case", "validate"], cwd=workspace, env=env,
                                        text=True, capture_output=True)

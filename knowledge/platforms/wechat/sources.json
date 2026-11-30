@@ -1,0 +1,25 @@
+{
+  "platform": "wechat",
+  "sources": [
+    {
+      "source_id": "src-01",
+      "ref": "growovo:docs/playbooks/国内/wechat-official.md#§3 官方规矩",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-02",
+      "ref": "growovo:docs/playbooks/战术/wechat-运营实战手册.md#七、红线清单",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-03",
+      "ref": "growovo:docs/playbooks/战术/wechat-运营实战手册.md#六、变现路线",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-04",
+      "ref": "folovo:folovo/platforms.py#PLATFORM_PROFILES.wechat",
+      "kind": "code"
+    }
+  ]
+}

@@ -44,10 +44,11 @@ jobs:
           python3 -m twine check dist/*
       - name: Install and smoke-test the wheel
         run: |
-          python3 -m venv /tmp/ovo-acceptance-wheel
-          /tmp/ovo-acceptance-wheel/bin/pip install --no-deps dist/*.whl
-          /tmp/ovo-acceptance-wheel/bin/python -m ovo_acceptance bundle examples/valid-bundle.json --json
-          /tmp/ovo-acceptance-wheel/bin/python -c "from ovo_acceptance import model; assert model.load_schema('task_result').get('$id') == 'ovo.task-result/1'"
+          python3 -m venv /tmp/ovo-lab-wheel
+          /tmp/ovo-lab-wheel/bin/pip install --no-deps dist/*.whl
+          /tmp/ovo-lab-wheel/bin/python -m ovo_acceptance bundle examples/valid-bundle.json --json
+          /tmp/ovo-lab-wheel/bin/python -m ovo_content platforms validate
+          /tmp/ovo-lab-wheel/bin/python -c "from ovo_acceptance import model; assert model.load_schema('task_result').get('$id') == 'ovo.task-result/1'"
 
   pypi-publish:
     runs-on: ubuntu-latest
@@ -65,7 +66,7 @@ jobs:
         run: |
           python3 -m pip install --upgrade pip build
           python3 -m build
-      - name: Publish ovo-acceptance to PyPI
+      - name: Publish ovo-lab to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/

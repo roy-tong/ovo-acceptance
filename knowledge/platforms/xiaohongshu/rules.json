@@ -1,0 +1,444 @@
+[
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.limit.body",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 300,
+      "max": 700
+    },
+    "statement": "推荐正文长度；不是平台技术上限",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.limit.title",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 20
+    },
+    "statement": "20 字是编辑预算，不是平台硬上限（手册未给上限）",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.limit.images",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 3,
+      "max": 6
+    },
+    "statement": "配图数量是编辑建议，不是平台强制门槛",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.limit.hashtags",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 10
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.contact_info",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "error",
+      "detector": "contact_info"
+    },
+    "statement": "笔记或私信出现微信号、电话、站外链接，按交易导流处理（情节严重封号）",
+    "action": "去掉一切联系方式，只走平台内沟通",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": false,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.induce_follow",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "warning",
+      "detector": "induce_follow"
+    },
+    "statement": "免费分享资料/公益咨询只要引导站外，同样算导流；「四连拿图」「点赞自取」不被鼓励",
+    "action": "资料前置公开，关注只做自然承接",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.ai_label",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "warning",
+      "detector": null
+    },
+    "statement": "AI 生成内容须显式标识，未标识会限制推荐；虚拟人须亮明身份",
+    "action": "发布前确认：AI 生成或大幅改写的内容加显式标识",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.anxiety_sell",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "warning",
+      "detector": "anxiety_sell"
+    },
+    "statement": "《社区商业公约》明确反对虚假种草与贩卖焦虑",
+    "action": "把「再不…就晚了」改成具体场景和具体代价",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§3 官方规矩"
+    ],
+    "evidence_status": "official",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.clickbait",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "level": "warning",
+      "detector": "clickbait"
+    },
+    "statement": "标题党、虚假宣传在重点整治范围内",
+    "action": "标题写清读者能拿走什么，不用震惊式空话",
+    "source_refs": [
+      "growovo:docs/playbooks/国内/xiaohongshu.md#§5 死路"
+    ],
+    "evidence_status": "pending_revalidation",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "growovo.xiaohongshu.gate.duplicate_material",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [],
+    "scope": "content",
+    "kind": "official",
+    "value": {
+      "level": "error",
+      "detector": null
+    },
+    "statement": "同一素材或模板跨账号重复发布（搬运、洗稿、矩阵同稿）属 2026 年双审 8 红线",
+    "action": "一稿只发一个账号；同题要换场景、证据或反例，不换标题重发",
+    "source_refs": [
+      "growovo:docs/risk/automation-compliance.md#§二 逐平台官方口径"
+    ],
+    "evidence_status": "official",
+    "overridable": false,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "growovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.limit.body",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "min": 300,
+      "max": 900,
+      "default": 600
+    },
+    "statement": "Folovo 的编辑默认值；未经平台官方来源核实",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.limit.title",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 20
+    },
+    "statement": "编辑默认值",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.editorial.tone",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "tone": "口语、具体、有情绪"
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.editorial.structure",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "structure": [
+        "hook",
+        "short_paragraphs",
+        "tags"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.editorial.requires",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "requires": [
+        "tags",
+        "short_paragraphs"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.editorial.forbids",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "forbids": [
+        "长段落",
+        "学术腔"
+      ]
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  },
+  {
+    "schema": "ovo.platform-rule/1",
+    "rule_id": "folovo.xiaohongshu.limit.paragraph",
+    "platform": "xiaohongshu",
+    "artifact_type": "any",
+    "intent": [
+      "editorial_insight"
+    ],
+    "scope": "content",
+    "kind": "editorial_default",
+    "value": {
+      "max": 180
+    },
+    "statement": "",
+    "action": "",
+    "source_refs": [
+      "folovo:folovo/platforms.py#PLATFORM_PROFILES.xiaohongshu"
+    ],
+    "evidence_status": "unverified",
+    "overridable": true,
+    "official_limit": false,
+    "valid_from": "2026-11-22",
+    "review_after": "2027-02-28",
+    "conflicts": [],
+    "origin": "folovo"
+  }
+]

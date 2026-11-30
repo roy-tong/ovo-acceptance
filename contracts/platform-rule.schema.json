@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ovo.platform-rule/1",
+  "title": "OVO platform rule",
+  "description": "One platform-content or platform-compliance rule with its provenance, scope and review date. A rule is not a platform limit by default; official_limit says whether the value is a verified technical or legal ceiling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "rule_id",
+    "platform",
+    "artifact_type",
+    "scope",
+    "kind",
+    "value",
+    "source_refs",
+    "evidence_status",
+    "overridable",
+    "official_limit",
+    "review_after"
+  ],
+  "properties": {
+    "schema": {"const": "ovo.platform-rule/1"},
+    "rule_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,120}$"},
+    "platform": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "artifact_type": {
+      "type": "string",
+      "enum": ["any", "social_post", "long_article", "thread", "email", "report", "deck", "brief"]
+    },
+    "intent": {"type": "array", "items": {"type": "string"}},
+    "scope": {"type": "string", "enum": ["content", "execution"]},
+    "kind": {
+      "type": "string",
+      "enum": ["hard", "official", "editorial_default", "growth_heuristic", "experimental", "historical"]
+    },
+    "value": {"type": "object"},
+    "statement": {"type": "string"},
+    "action": {"type": "string"},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "evidence_status": {
+      "type": "string",
+      "enum": ["official", "verified", "pending_revalidation", "unverified"]
+    },
+    "overridable": {"type": "boolean"},
+    "official_limit": {"type": "boolean"},
+    "valid_from": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "review_after": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "origin": {"type": "string", "enum": ["growovo", "folovo", "family"]},
+    "notes": {"type": "string"}
+  }
+}

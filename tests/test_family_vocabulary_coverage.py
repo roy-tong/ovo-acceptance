@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import ast
 import sys
+import os
 import unittest
 import warnings
 from pathlib import Path
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 from ovo_acceptance import vocabulary  # noqa: E402
 
-FAMILY = ROOT.parent
+FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 
 # 判定类常量的名字。这里只收"这组取值构成一次判断"的名字；`STATUSES` 之类的
 # 产品内部属性表不在此列（全族 300 多个，收进来只会把这张表变成另一份噪声）。
@@ -50,7 +51,7 @@ def _doc():
 
 def _roots(doc):
     block = doc.get("local_vocabularies") or {}
-    return {name: FAMILY / relative for name, relative in (block.get("roots") or {}).items()}
+    return {name: (FAMILY / relative).resolve() for name, relative in (block.get("roots") or {}).items()}
 
 
 def _entries(doc):

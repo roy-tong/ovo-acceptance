@@ -1,0 +1,20 @@
+{
+  "platform": "x",
+  "sources": [
+    {
+      "source_id": "src-01",
+      "ref": "growovo:core/platform_strategy.py#x.limits.body_max",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-02",
+      "ref": "growovo:docs/playbooks/海外/x.md#§5 死路",
+      "kind": "code"
+    },
+    {
+      "source_id": "src-03",
+      "ref": "folovo:folovo/platforms.py#PLATFORM_PROFILES.x",
+      "kind": "code"
+    }
+  ]
+}

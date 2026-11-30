@@ -1,4 +1,38 @@
-# ovo-acceptance — Prove Anything 的现有实现基础（P0）
+# ovo-lab — OVO Lab 共享层（验收 + 内容 + 研究来源）
+
+`ovo-lab` 是四个产品共用的家族共享仓库。它包含两个 Python 包和两层数据：
+
+| 目录 | 作用 |
+| --- | --- |
+| `ovo_acceptance/` | 交付验收：任务合同、执行轨迹、证据账本、结果回执、案例重放（原 `ovo-acceptance` 仓库，保留同名 CLI 与包名） |
+| `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记 |
+| `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
+| `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
+
+旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库改名后由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
+
+> **发布注意**：分发名已改为 `ovo-lab`。首次发版前必须在 PyPI 创建 `ovo-lab` 项目并配置 trusted publisher；旧的 `ovo-acceptance` 分发停在 0.3.x，不自动升级。`ovo-acceptance` CLI 与 `ovo_acceptance` 包名保持不变。
+
+## 内容层（ovo_content）
+
+- 平台包：45 条规则、3 个平台；Growovo 提供增长侧来源，Folovo 是 owner，家族层做一致性校验。
+- 小红书 300–700（`product_adoption`）与 300–900（`editorial_insight`）是两条 `editorial_default`，不是硬冲突。
+- Voice Profile：`ovo.voice-profile/1`，本地 `~/.ovo/profiles/<id>/voice.json`，不入库。
+- 内容工件：`ovo.content-artifact/1`，`draft_ready` 不代表发布或业务结果。
+- 有效策略：`ovo.effective-content-policy/1`，只加载 scope 匹配的规则。
+
+```bash
+python3 -m ovo_content platforms validate
+python3 -m ovo_content platforms diff
+python3 -m ovo_content research validate
+python3 -m ovo_content policy compile --request request.json --profile profile.json
+```
+
+## 研究来源（Askovo owner）
+
+`knowledge/research/registry.json` 登记 35 条来源：Askovo 24 个平台目录、Folovo 6 个采集源、Growovo 5 个增长侧来源。`blocked` 条目保持禁用；`limited` 保留限制；每条带条款、偏差与来源。
+
+## 验收层（原 ovo-acceptance）
 
 **Prove Anything 是 OVO Lab 的族级协议与开放标准候选：Agent 说“完成了”，只是一项待验证的声明。** 本目录是它当前已经存在的最小实现基础，不是另一个商业产品，也不是一个万能裁判。
 
@@ -217,7 +251,7 @@ Verified Capability Factory（VCF）是后续开源研究候选，生产带对�
 ## 用法
 
 ```bash
-cd ovo-acceptance
+cd ovo-lab
 
 # 校验单份文档（按 schema 字段自动识别类型）
 python3 -m ovo_acceptance validate examples/valid-bundle.json

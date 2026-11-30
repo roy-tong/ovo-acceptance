@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ovo.voice-profile/1",
+  "title": "OVO voice profile",
+  "description": "A user-owned expression profile. The profile is local data, never a committed fixture; profile_id is opaque and must not be a person's real name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "profile_id", "schema_version", "revision", "languages", "preferences", "registers", "feedback"],
+  "properties": {
+    "schema": {"const": "ovo.voice-profile/1"},
+    "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "languages": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"}},
+    "preferences": {"type": "object"},
+    "registers": {"type": "object"},
+    "feedback": {
+      "type": "object",
+      "required": ["confirmed", "inferred", "accepted_examples", "rejected_examples"],
+      "properties": {
+        "confirmed": {"type": "array"},
+        "inferred": {"type": "array"},
+        "accepted_examples": {"type": "array"},
+        "rejected_examples": {"type": "array"}
+      }
+    },
+    "updated_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "notes": {"type": "string"}
+  }
+}

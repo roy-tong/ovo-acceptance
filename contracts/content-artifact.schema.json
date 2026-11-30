@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ovo.content-artifact/1",
+  "title": "OVO content artifact",
+  "description": "A produced content artifact with provenance and per-check verdicts. draft_ready means the artifact is ready for review; it never means publication, platform acceptance or a business result. delivery_state is owned by the calling product.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "artifact_id", "artifact_type", "platform", "language", "content", "provenance", "checks", "status", "delivery_state"],
+  "properties": {
+    "schema": {"const": "ovo.content-artifact/1"},
+    "artifact_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,120}$"},
+    "artifact_type": {
+      "type": "string",
+      "enum": ["social_post", "long_article", "thread", "email", "report", "deck", "brief"]
+    },
+    "platform": {"type": "string"},
+    "language": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"},
+    "content": {"type": "string", "minLength": 1},
+    "provenance": {
+      "type": "object",
+      "required": ["content_engine_version", "platform_pack_digest", "prompt_recipe_version", "source_digest"],
+      "properties": {
+        "content_engine_version": {"type": "string"},
+        "platform_pack_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "voice_profile_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "prompt_recipe_version": {"type": "string"},
+        "model_id": {"type": "string"},
+        "source_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "verdict", "evidence_ref"],
+        "properties": {
+          "id": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["PASS", "FAIL", "UNCHECKED", "INDETERMINATE", "EXPIRED"]},
+          "evidence_ref": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "status": {"type": "string", "enum": ["draft_ready", "revision_required", "withheld"]},
+    "delivery_state": {"type": "string", "enum": ["not_submitted", "submitted", "published", "unknown"]},
+    "notes": {"type": "string"}
+  }
+}

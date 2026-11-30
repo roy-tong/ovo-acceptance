@@ -1,0 +1,109 @@
+{
+  "schema": "ovo.platform-pack/1",
+  "pack_version": "2026.11.30",
+  "owner": "folovo",
+  "contributors": [
+    "growovo"
+  ],
+  "reviewed_at": "2026-11-30",
+  "review_after": "2027-02-28",
+  "platforms": [
+    {
+      "platform": "x",
+      "name": "X",
+      "status": "active",
+      "rules": "x/rules.json",
+      "sources": "x/sources.json",
+      "review_after": "2027-02-28"
+    },
+    {
+      "platform": "xiaohongshu",
+      "name": "小红书",
+      "status": "active",
+      "rules": "xiaohongshu/rules.json",
+      "sources": "xiaohongshu/sources.json",
+      "review_after": "2027-02-28"
+    },
+    {
+      "platform": "wechat",
+      "name": "公众号",
+      "status": "active",
+      "rules": "wechat/rules.json",
+      "sources": "wechat/sources.json",
+      "review_after": "2027-02-28"
+    }
+  ],
+  "pending": [
+    {
+      "platform": "zhihu",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "douyin",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "reddit",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "hackernews",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "linkedin",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "blog",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "newsletter",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    },
+    {
+      "platform": "video",
+      "reason": "首切片只覆盖 X / 小红书 / 公众号；等真实任务需要时再加入"
+    }
+  ],
+  "excluded": [
+    {
+      "platform": "x",
+      "scope": "execution",
+      "owner": "growovo",
+      "reason": "账号、配额、发布节奏、回读与失败恢复留在 Growovo"
+    },
+    {
+      "platform": "x",
+      "scope": "growth",
+      "owner": "growovo",
+      "reason": "增长经验、冷启动与变现门槛留在 Growovo，不作为 Folovo 默认"
+    },
+    {
+      "platform": "xiaohongshu",
+      "scope": "execution",
+      "owner": "growovo",
+      "reason": "账号、配额、发布节奏、回读与失败恢复留在 Growovo"
+    },
+    {
+      "platform": "xiaohongshu",
+      "scope": "growth",
+      "owner": "growovo",
+      "reason": "增长经验、冷启动与变现门槛留在 Growovo，不作为 Folovo 默认"
+    },
+    {
+      "platform": "wechat",
+      "scope": "execution",
+      "owner": "growovo",
+      "reason": "账号、配额、发布节奏、回读与失败恢复留在 Growovo"
+    },
+    {
+      "platform": "wechat",
+      "scope": "growth",
+      "owner": "growovo",
+      "reason": "增长经验、冷启动与变现门槛留在 Growovo，不作为 Folovo 默认"
+    }
+  ],
+  "notes": "Growovo 的数值标记为 pending_revalidation；Folovo 的编辑默认值标记为 unverified。两种值都不冒充平台硬限制。"
+}

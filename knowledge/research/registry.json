@@ -1,0 +1,741 @@
+{
+  "schema": "ovo.source-registry/1",
+  "owner": "askovo",
+  "contributors": [
+    "folovo",
+    "growovo"
+  ],
+  "updated_at": "2026-11-30",
+  "review_after": "2027-02-28",
+  "sources": [
+    {
+      "source_id": "askovo.github",
+      "name": "GitHub",
+      "platform": "github",
+      "access_modes": [
+        "official_api",
+        "authorized_export",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Search API rate limits; code search requires auth; Issues are not representative of all users; Repository stars are attention, not demand",
+      "bias": "Developer/OSS self-selection; English/technical skew; Issue reporters over-represent active users",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#github"
+      ],
+      "notes": "优先 Official REST/GraphQL API；用户有权查看的页面也可走授权可见页 CDP，遵守平台条款与速率限制，不绕挑战页。"
+    },
+    {
+      "source_id": "askovo.reddit",
+      "name": "Reddit",
+      "platform": "reddit",
+      "access_modes": [
+        "official_api",
+        "historical_archive",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Data API requires approved app and user agent; Historical archives are third-party and may lag; Subreddit moderation/deletion changes samples; Archive coverage has empty windows for small communities before their growth phase; verify emptiness before burning windows",
+      "bias": "Subreddit self-selection; Upvote/ranking bias; Deleted/removed content missing",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#reddit"
+      ],
+      "notes": "优先 Official Reddit Data API；历史归档只作补充并记录来源与时点。用户有权查看的页面也可走授权可见页 CDP，不代登录、不绕挑战页。窗口回填采集器 collect_arctic_windows.py：显式窗口列表 + 窗内 after 游标深翻页 + 429/403/422 分类退避 + state 断点。"
+    },
+    {
+      "source_id": "askovo.x",
+      "name": "X",
+      "platform": "x",
+      "access_modes": [
+        "official_api",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "API tiers are paid and rate-limited; Historical access depends on tier; Live-search pages render mentions but infinite scroll often stalls; per-post comment pages are the fallback",
+      "bias": "Public-post reach bias; Reposts are distribution, not demand; Bot/spam contamination",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#x"
+      ],
+      "notes": "官方 API 与付费层级为主；授权可见页面可走用户登录会话的 CDP 通道（用户手工登录，不代输凭据、不读凭据、不导 cookie）。滚动加载不动时改逐帖打开评论页。"
+    },
+    {
+      "source_id": "askovo.youtube",
+      "name": "YouTube",
+      "platform": "youtube",
+      "access_modes": [
+        "official_api",
+        "public_endpoints",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "Data API quota; Comments require video IDs and pagination; Transcripts need authorization/rights; yt-dlp default clients trip PO-token detection ('page needs to be reloaded'); Comment section is lazy-loaded; continuation tokens moved under itemSectionRenderer; 2024+ comment payloads use commentEntityPayload keyed by commentKey, not flat commentRenderer",
+      "bias": "Creator/commenter self-selection; Comment ranking bias; Video performance confounds",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#youtube"
+      ],
+      "notes": "优先 Official YouTube Data API。innertube 是项目内部的受限公开端点路线（public_endpoint_limited），不是官方 API 配额；需单独复核访问依据、规模与数据权利。用户有权查看的页面也可走授权可见页 CDP。"
+    },
+    {
+      "source_id": "askovo.instagram",
+      "name": "Instagram",
+      "platform": "instagram",
+      "access_modes": [
+        "authorized_export",
+        "research_api",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "No general public hashtag/content bulk API; Scraping violates Meta terms; Research API eligibility is restricted",
+      "bias": "Aesthetic/creator bias; Hashtag sampling bias; Deleted content missing",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#instagram"
+      ],
+      "notes": "授权创作者/企业导出、符合资格的 Meta Content Library，或用户已登录浏览器内的授权可见页面 CDP；用户手工登录，不代输凭据、不读凭据、不导 Cookie。平台条款仍可能限制自动化，采集前必须显式确认；不绕挑战页。"
+    },
+    {
+      "source_id": "askovo.tiktok",
+      "name": "TikTok",
+      "platform": "tiktok",
+      "access_modes": [
+        "research_api",
+        "authorized_export",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "Research API requires eligibility; Display API is limited; No scraping",
+      "bias": "Algorithmic feed bias; Creator skew; Comment ranking",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#tiktok"
+      ],
+      "notes": "TikTok Research API 或授权导出为主；授权可见页面可走用户登录会话的 CDP 通道（用户手工登录；不代输凭据、不导 cookie）。方法半验证：登录态采集流程已走通，专用采集器未收编，见 cdp-collection-playbook.md。"
+    },
+    {
+      "source_id": "askovo.amazon",
+      "name": "Amazon",
+      "platform": "amazon",
+      "access_modes": [
+        "historical_dataset",
+        "seller_api",
+        "associates_api",
+        "cdp_visible_page"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "Official product/review APIs are partner/seller scoped; Review text generally not bulk-available; Scraping violates terms",
+      "bias": "Reviewer self-selection; Incentivized reviews; Survivorship and listing changes",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#amazon"
+      ],
+      "notes": "优先 Amazon Reviews 2023 历史数据集或授权导出；实时评论不做未授权抓取。"
+    },
+    {
+      "source_id": "askovo.app_store",
+      "name": "Apple App Store",
+      "platform": "app_store",
+      "access_modes": [
+        "authorized_export",
+        "licensed_provider"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No general bulk review API; Customer-reviews RSS endpoint retired (returns empty); do not plan it; Third-party providers need license; Storefront/locale differences",
+      "bias": "Reviewer self-selection; Rating prompt bias; Version mix",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#app_store"
+      ],
+      "notes": "使用授权导出/合规数据商；客户评论 RSS 已下线，不要规划；记录 storefront、版本与抓取时点。"
+    },
+    {
+      "source_id": "askovo.google_play",
+      "name": "Google Play",
+      "platform": "google_play",
+      "access_modes": [
+        "authorized_export",
+        "licensed_provider"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No general public review bulk API; Third-party providers need license; Locale/version differences",
+      "bias": "Reviewer self-selection; Rating prompt bias; Device mix",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#google_play"
+      ],
+      "notes": "使用授权导出/合规数据商；不能把商店评分当需求强度。"
+    },
+    {
+      "source_id": "askovo.hackernews",
+      "name": "Hacker News",
+      "platform": "hackernews",
+      "access_modes": [
+        "official_api",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Algolia public API; rate limits; Tech/startup skew",
+      "bias": "Technical/early-adopter bias; Comment ranking",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#hackernews"
+      ],
+      "notes": "优先 Algolia 公共 API；用户有权查看的页面也可走授权可见页 CDP。适合技术产品发现，不代表大众。"
+    },
+    {
+      "source_id": "askovo.stackoverflow",
+      "name": "Stack Overflow",
+      "platform": "stackoverflow",
+      "access_modes": [
+        "official_api"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "API quota; Closed/duplicate questions missing",
+      "bias": "Developer skew; Question wording bias",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#stackoverflow"
+      ],
+      "notes": "Stack Exchange API；适合技术任务与替代方案，不代表所有用户。"
+    },
+    {
+      "source_id": "askovo.bilibili",
+      "name": "Bilibili",
+      "platform": "bilibili",
+      "access_modes": [
+        "public_endpoints",
+        "authorized_export",
+        "cdp_visible_page"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "Public endpoints subject to terms/anti-bot; No guaranteed bulk; Transcripts need rights",
+      "bias": "Creator/audience skew; Danmaku context loss",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#bilibili"
+      ],
+      "notes": "现有转写管线仅处理本地/授权素材；平台批量采集需合规评估。"
+    },
+    {
+      "source_id": "askovo.zhihu",
+      "name": "知乎",
+      "platform": "zhihu",
+      "access_modes": [
+        "authorized_export"
+      ],
+      "official": false,
+      "bulk": "no",
+      "license_terms": "No public bulk API; Scraping/anti-bot restrictions",
+      "bias": "Expert/self-selection bias; Answer ranking",
+      "status": "blocked",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#zhihu"
+      ],
+      "notes": "Kept as a reviewed negative example; do not enable. 无合规公开批量接口；只接受授权导出或人工整理。"
+    },
+    {
+      "source_id": "askovo.xiaohongshu",
+      "name": "小红书",
+      "platform": "xiaohongshu",
+      "access_modes": [
+        "authorized_export"
+      ],
+      "official": false,
+      "bulk": "no",
+      "license_terms": "No public API; Scraping violates terms; Creator data restricted",
+      "bias": "Aesthetic/consumer skew; Ranking and recommendation bias",
+      "status": "blocked",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#xiaohongshu"
+      ],
+      "notes": "Kept as a reviewed negative example; do not enable. 只接受作者/品牌授权导出；不做公开批量抓取。"
+    },
+    {
+      "source_id": "askovo.jd",
+      "name": "京东",
+      "platform": "jd",
+      "access_modes": [
+        "authorized_export"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No approved open connector; Scraping/anti-bot",
+      "bias": "Reviewer self-selection; Promotional reviews",
+      "status": "blocked",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#jd"
+      ],
+      "notes": "Kept as a reviewed negative example; do not enable. 现有 SURE 注册表标记为 blocked；仅授权导出。"
+    },
+    {
+      "source_id": "askovo.taobao",
+      "name": "淘宝/天猫",
+      "platform": "taobao",
+      "access_modes": [
+        "authorized_export"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No approved open connector; Login/session scraping prohibited",
+      "bias": "Reviewer self-selection; Promotional reviews",
+      "status": "blocked",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#taobao"
+      ],
+      "notes": "Kept as a reviewed negative example; do not enable. 现有 SURE 注册表标记为 blocked；仅授权导出。"
+    },
+    {
+      "source_id": "askovo.kickstarter",
+      "name": "Kickstarter",
+      "platform": "kickstarter",
+      "access_modes": [
+        "historical_dataset",
+        "authorized_export",
+        "cdp_visible_page"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "Direct fetch of comment pages returns 403 behind Cloudflare; Comment section is JS-rendered; data only exists after browser rendering; GraphQL search API is 403 to plain clients; Deep replies under 'load previous replies' are not expanded by the connector",
+      "bias": "Successful campaigns over-represented; Backer intent ≠ market",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#kickstarter"
+      ],
+      "notes": "公开项目页/评论区/更新帖的授权可见页面采集（CDP 真浏览器过 Cloudflare，等待被动自动清除，不主动绕过挑战）；采集器 collect_cdp_kickstarter.py。历史冻结数据集只作背景，不能证明当前需求。"
+    },
+    {
+      "source_id": "askovo.interviews",
+      "name": "访谈/用户材料",
+      "platform": "interviews",
+      "access_modes": [
+        "first_party"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Small n; cannot estimate prevalence; Interviewer effects",
+      "bias": "Recruitment self-selection; Recall/social desirability",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#interviews"
+      ],
+      "notes": "第一方材料需知情同意、最小化与保留期；访谈不能证明总体比例。"
+    },
+    {
+      "source_id": "askovo.surveys",
+      "name": "问卷/调查",
+      "platform": "surveys",
+      "access_modes": [
+        "first_party",
+        "licensed_panel"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Non-probability samples cannot claim margin of error; Question wording/order effects",
+      "bias": "Self-selection; Panel conditioning; Straight-lining",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#surveys"
+      ],
+      "notes": "概率样本才可推断总体；报告抽样框、权重、基数与区间。"
+    },
+    {
+      "source_id": "askovo.support_tickets",
+      "name": "工单/客服记录",
+      "platform": "support_tickets",
+      "access_modes": [
+        "first_party"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Only people who contacted support; PII and free-text noise",
+      "bias": "Silent-user bias; Agent summarization bias",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#support_tickets"
+      ],
+      "notes": "第一方数据；需脱敏、访问控制、保留期；投诉量不等于故障率。"
+    },
+    {
+      "source_id": "askovo.telemetry",
+      "name": "遥测/产品日志",
+      "platform": "telemetry",
+      "access_modes": [
+        "first_party"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "No motivation/why; Exposure denominators and event definitions required",
+      "bias": "Opt-in bias; Bot/internal traffic; Survivorship",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#telemetry"
+      ],
+      "notes": "第一方遥测；必须有暴露分母、版本与事件字典；相关不等于因果。"
+    },
+    {
+      "source_id": "askovo.lab_reports",
+      "name": "实验室/测试报告",
+      "platform": "lab_reports",
+      "access_modes": [
+        "first_party",
+        "certified_lab"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "Protocol/version/calibration required; Not user evidence",
+      "bias": "Sample/unit selection; Lab-vs-field gap",
+      "status": "supported",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#lab_reports"
+      ],
+      "notes": "作为工程/安全证据引用；SURE 不生成认证结论。"
+    },
+    {
+      "source_id": "askovo.weibo",
+      "name": "微博",
+      "platform": "weibo",
+      "access_modes": [
+        "authorized_export",
+        "cdp_visible_page"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No general public bulk API; Logged-in search needed; Scraping/automation may violate terms",
+      "bias": "Public-post reach bias; Reposts are distribution, not demand; Entertainment skew",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#weibo"
+      ],
+      "notes": "仅授权可见页面或导出；不做挑战页/验证码绕过。"
+    },
+    {
+      "source_id": "askovo.discord",
+      "name": "Discord",
+      "platform": "discord",
+      "access_modes": [
+        "cdp_visible_page",
+        "authorized_export"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "No public content API; internal APIs are unusable in automation sandboxes (localStorage blocked); Lazy loading only reacts to real wheel events, not programmatic scrollTop; High-frequency navigation can drop the session; keep a slow cadence; Invite links expire; community discovery coverage is partial",
+      "bias": "Server self-selection; vendor-run servers over-represent engaged owners; Brand channels skew toward power users and early adopters; Servers without public invites are missing",
+      "status": "limited",
+      "product_refs": [
+        "askovo"
+      ],
+      "source_refs": [
+        "askovo:skills/askovo/assets/platform-catalog.json#discord"
+      ],
+      "notes": "仅用户登录会话内的授权可见频道（用户手工登录；不代输凭据、不导 cookie；不做挑战绕过）。采集器 collect_cdp_discord.py；基建结论与节奏约束见 cdp-collection-playbook.md。"
+    },
+    {
+      "source_id": "folovo.aihot",
+      "name": "AIHOT",
+      "platform": "aihot",
+      "access_modes": [
+        "public_endpoints"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "AIHOT terms: personal research and internal use are free; external commercial products, client delivery, research reports, databases, plugins and RAG services require written authorization.",
+      "bias": "Curated Chinese AI news; selection and scoring are not published.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.aihot"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "folovo.radar",
+      "name": "AI News Radar",
+      "platform": "radar",
+      "access_modes": [
+        "public_endpoints"
+      ],
+      "official": false,
+      "bulk": "yes",
+      "license_terms": "Check AI News Radar terms; the archive republishes third-party media.",
+      "bias": "AI-news archive; source mix is not a population sample.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.radar"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "folovo.reports",
+      "name": "AIHOT 日报归档",
+      "platform": "aihot-reports",
+      "access_modes": [
+        "archive"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "AIHOT daily archive terms apply.",
+      "bias": "Daily digest selection, not a complete record.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.reports"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "folovo.rss",
+      "name": "中文/英文 RSS",
+      "platform": "rss",
+      "access_modes": [
+        "rss"
+      ],
+      "official": false,
+      "bulk": "yes",
+      "license_terms": "Each feed's own terms; custom feeds are user-supplied.",
+      "bias": "Publisher mix chosen by the user; not representative.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.rss"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "folovo.arxiv",
+      "name": "arXiv",
+      "platform": "arxiv",
+      "access_modes": [
+        "research_api"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "arXiv API terms and metadata license apply.",
+      "bias": "Preprints; not peer-reviewed and not market evidence.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.arxiv"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "folovo.hn",
+      "name": "Hacker News",
+      "platform": "hackernews",
+      "access_modes": [
+        "official_api"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "Hacker News API terms apply.",
+      "bias": "Technical community skew; votes are attention, not demand.",
+      "status": "supported",
+      "product_refs": [
+        "folovo"
+      ],
+      "source_refs": [
+        "folovo:folovo/sources.py#SOURCE_REGISTRY.hn"
+      ],
+      "notes": "Content collection source; facts still need evidence review."
+    },
+    {
+      "source_id": "growovo.x",
+      "name": "X",
+      "platform": "x",
+      "access_modes": [
+        "official_api",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "X terms; account quotas and publishing cadence stay in Growovo.",
+      "bias": "Growth-observed sample; not research-representative.",
+      "status": "supported",
+      "product_refs": [
+        "growovo"
+      ],
+      "source_refs": [
+        "growovo:core/platform_strategy.py#x"
+      ],
+      "notes": "Growth execution source; quotas, cadence and publishing stay in Growovo."
+    },
+    {
+      "source_id": "growovo.reddit",
+      "name": "Reddit",
+      "platform": "reddit",
+      "access_modes": [
+        "official_api",
+        "cdp_visible_page"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "Reddit API terms; promotional rules vary by venue.",
+      "bias": "Subreddit self-selection; venue rules differ.",
+      "status": "supported",
+      "product_refs": [
+        "growovo"
+      ],
+      "source_refs": [
+        "growovo:core/platform_strategy.py#reddit"
+      ],
+      "notes": "Growth execution source; quotas, cadence and publishing stay in Growovo."
+    },
+    {
+      "source_id": "growovo.hackernews",
+      "name": "Hacker News",
+      "platform": "hackernews",
+      "access_modes": [
+        "official_api"
+      ],
+      "official": true,
+      "bulk": "limited",
+      "license_terms": "Hacker News API terms.",
+      "bias": "Technical community skew.",
+      "status": "supported",
+      "product_refs": [
+        "growovo"
+      ],
+      "source_refs": [
+        "growovo:core/platform_strategy.py#hackernews"
+      ],
+      "notes": "Growth execution source; quotas, cadence and publishing stay in Growovo."
+    },
+    {
+      "source_id": "growovo.github",
+      "name": "GitHub",
+      "platform": "github",
+      "access_modes": [
+        "official_api",
+        "authorized_export"
+      ],
+      "official": true,
+      "bulk": "yes",
+      "license_terms": "GitHub API terms; repository licenses still apply.",
+      "bias": "OSS self-selection; stars are attention, not demand.",
+      "status": "supported",
+      "product_refs": [
+        "growovo"
+      ],
+      "source_refs": [
+        "growovo:core/platform_strategy.py#github"
+      ],
+      "notes": "Growth execution source; quotas, cadence and publishing stay in Growovo."
+    },
+    {
+      "source_id": "growovo.linkedin",
+      "name": "LinkedIn",
+      "platform": "linkedin",
+      "access_modes": [
+        "cdp_visible_page"
+      ],
+      "official": false,
+      "bulk": "limited",
+      "license_terms": "LinkedIn terms; authorized visible pages only.",
+      "bias": "Professional self-presentation.",
+      "status": "supported",
+      "product_refs": [
+        "growovo"
+      ],
+      "source_refs": [
+        "growovo:core/platform_strategy.py#linkedin"
+      ],
+      "notes": "Growth execution source; quotas, cadence and publishing stay in Growovo."
+    }
+  ],
+  "notes": "Askovo owns research collection. A blocked entry stays blocked; a limited entry keeps its limits. Product refs mean the source is used by that product, not that its data is canonical evidence."
+}
