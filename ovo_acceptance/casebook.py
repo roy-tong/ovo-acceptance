@@ -543,15 +543,20 @@ def render_incidents(incidents):
     ]
     order = {"open": 0, "recurring": 1, "mitigated": 2, "unknown": 3, "external": 4, "fixed": 5}
     for row in sorted(incidents, key=lambda item: (order[item["status"]], item["incident_id"])):
+        # 早期条目把 resolution 写成一句话（如 I-20261129-01..05）。生成器不该
+        # 因此崩掉，也不该替它编造「当时/未解决」两段：整句按当前解法呈现。
+        resolution = row.get("resolution")
+        if not isinstance(resolution, dict):
+            resolution = {"then": "", "current": str(resolution or ""), "unresolved": ""}
         lines.extend([
             f"## {row['incident_id']}｜{row['title']}",
             "",
             f"- 状态：{row['status']}；关联案例：`{row['case_id']}`",
             f"- 症状：{row['symptom']}",
             f"- 根因：{row['root_cause']}",
-            f"- 当时解决：{row['resolution']['then']}",
-            f"- 当前证据：{row['resolution']['current']}",
-            f"- 未解决/边界：{row['resolution']['unresolved']}",
+            f"- 当时解决：{resolution['then'] or '（未单独记录）'}",
+            f"- 当前证据：{resolution['current']}",
+            f"- 未解决/边界：{resolution['unresolved'] or '（未单独记录）'}",
             f"- 下一步：{row.get('next_action') or '保持现有边界并持续复核'}",
             "- 来源会话：" + "、".join(f"{session['host']}:{session['id']}" for session in row["source_sessions"]),
             "",
