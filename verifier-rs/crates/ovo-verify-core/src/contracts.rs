@@ -55,20 +55,28 @@ pub fn schema_id(kind: &str) -> Option<&'static str> {
 
 /// schema URI -> kind.
 pub fn kind_of(schema: &str) -> Option<&'static str> {
-    KINDS.iter().copied().find(|kind| schema_id(kind) == Some(schema))
+    KINDS
+        .iter()
+        .copied()
+        .find(|kind| schema_id(kind) == Some(schema))
 }
 
 pub const TASK_JSON: &str = include_str!("../../../../contracts/task-contract.schema.json");
 pub const TRACE_JSON: &str = include_str!("../../../../contracts/execution-trace.schema.json");
 pub const LEDGER_JSON: &str = include_str!("../../../../contracts/evidence-ledger.schema.json");
-pub const ACCEPTANCE_JSON: &str = include_str!("../../../../contracts/acceptance-record.schema.json");
-pub const ESCALATION_JSON: &str = include_str!("../../../../contracts/escalation-record.schema.json");
+pub const ACCEPTANCE_JSON: &str =
+    include_str!("../../../../contracts/acceptance-record.schema.json");
+pub const ESCALATION_JSON: &str =
+    include_str!("../../../../contracts/escalation-record.schema.json");
 pub const AGENT_E2E_JSON: &str = include_str!("../../../../contracts/agent-e2e-run.schema.json");
-pub const RESULT_RECEIPT_JSON: &str = include_str!("../../../../contracts/result-receipt.schema.json");
-pub const DELEGATED_TASK_JSON: &str = include_str!("../../../../contracts/delegated-task.schema.json");
+pub const RESULT_RECEIPT_JSON: &str =
+    include_str!("../../../../contracts/result-receipt.schema.json");
+pub const DELEGATED_TASK_JSON: &str =
+    include_str!("../../../../contracts/delegated-task.schema.json");
 pub const SERVICE_CAPABILITY_JSON: &str =
     include_str!("../../../../contracts/service-capability.schema.json");
-pub const EXPERIMENT_JSON: &str = include_str!("../../../../contracts/experiment-contract.schema.json");
+pub const EXPERIMENT_JSON: &str =
+    include_str!("../../../../contracts/experiment-contract.schema.json");
 pub const TASK_RESULT_JSON: &str = include_str!("../../../../contracts/task-result.schema.json");
 
 /// Raw schema text for a document kind.

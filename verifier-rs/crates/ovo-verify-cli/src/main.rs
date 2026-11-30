@@ -213,7 +213,11 @@ fn cmd_validate(parsed: &Parsed) -> Result<u8, String> {
     if parsed.json {
         println!("{}", pretty(&payload));
     } else {
-        let label = if kind.is_empty() { "unknown" } else { kind.as_str() };
+        let label = if kind.is_empty() {
+            "unknown"
+        } else {
+            kind.as_str()
+        };
         if ok {
             println!("校验通过：{}（{}）", parsed.target, label);
         } else {
@@ -257,7 +261,11 @@ fn cmd_bundle(parsed: &Parsed) -> Result<u8, String> {
                 text(item.get("deliverable_id")),
                 text(item.get("status")),
                 item.get("records").and_then(Value::as_i64).unwrap_or(0),
-                if verdicts.is_empty() { "—" } else { verdicts.as_str() }
+                if verdicts.is_empty() {
+                    "—"
+                } else {
+                    verdicts.as_str()
+                }
             );
         }
     }

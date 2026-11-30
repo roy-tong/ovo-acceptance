@@ -94,7 +94,10 @@ fn every_recorded_python_run_produces_the_same_output() {
 
         let actual = normalise(&String::from_utf8_lossy(&output.stdout), &root);
         let expected = normalise(
-            vector.get("stdout").and_then(Value::as_str).unwrap_or_default(),
+            vector
+                .get("stdout")
+                .and_then(Value::as_str)
+                .unwrap_or_default(),
             &root,
         );
         let expected_exit = vector.get("exit").and_then(Value::as_i64).unwrap_or(0);

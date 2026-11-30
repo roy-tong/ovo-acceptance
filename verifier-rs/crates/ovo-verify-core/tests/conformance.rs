@@ -10,7 +10,7 @@
 //! are asserted here to return a verdict instead of raising.
 
 use ovo_verify_core::{model, proof, source::MemSource};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::path::PathBuf;
 
 // Shared with the CLI test: the parser-text rule, written once.
@@ -73,7 +73,10 @@ fn bundle_argument(vector: &Value) -> String {
     let files = vector.get("files").and_then(Value::as_object);
     for name in ["bundle.json", "acceptance-bundle.json"] {
         let candidate = joined(&target, name);
-        if files.map(|map| map.contains_key(&candidate)).unwrap_or(false) {
+        if files
+            .map(|map| map.contains_key(&candidate))
+            .unwrap_or(false)
+        {
             return candidate;
         }
     }
@@ -126,7 +129,10 @@ fn kind_argument(vector: &Value) -> Option<String> {
 
 /// The `--json` document each subcommand prints, built from the core.
 fn run_core(vector: &Value) -> Value {
-    let command = vector.get("command").and_then(Value::as_str).unwrap_or_default();
+    let command = vector
+        .get("command")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
     match command {
         "validate" => {
             let file = argument(vector, 0);
@@ -136,9 +142,8 @@ fn run_core(vector: &Value) -> Value {
                 .and_then(Value::as_str)
                 .unwrap_or_default();
             let document: Value = serde_json::from_str(text).unwrap_or(Value::Null);
-            let kind = kind_argument(vector).unwrap_or_else(|| {
-                model::detect_kind(&document).unwrap_or("").to_string()
-            });
+            let kind = kind_argument(vector)
+                .unwrap_or_else(|| model::detect_kind(&document).unwrap_or("").to_string());
             let errors = model::validate_document(&document, &kind);
             let payload = json!({
                 "file": file,
@@ -151,7 +156,7 @@ fn run_core(vector: &Value) -> Value {
         "bundle" => {
             let text = vector
                 .get("files")
-                .and_then(|files| files.get(&bundle_argument(vector)))
+                .and_then(|files| files.get(bundle_argument(vector)))
                 .and_then(Value::as_str)
                 .unwrap_or_default();
             let bundle: Value = serde_json::from_str(text).unwrap_or(Value::Null);
@@ -192,7 +197,9 @@ fn every_recorded_python_answer_is_reproduced() {
                 || result.get("status").is_some()
                 || result.get("ok").is_some();
             if !answered {
-                failures.push(format!("{name}: python crashed ({crash}) and rust did not answer"));
+                failures.push(format!(
+                    "{name}: python crashed ({crash}) and rust did not answer"
+                ));
             }
             continue;
         }

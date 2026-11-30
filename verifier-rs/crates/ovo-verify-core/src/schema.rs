@@ -108,19 +108,22 @@ pub fn py_eq(left: &Value, right: &Value) -> bool {
             let y = b.as_f64().unwrap_or(f64::NAN);
             x == y
         }
-        (Value::Bool(a), Value::Number(b)) => {
-            b.as_f64().map(|v| if *a { 1.0 } else { 0.0 } == v).unwrap_or(false)
-        }
-        (Value::Number(a), Value::Bool(b)) => {
-            a.as_f64().map(|v| v == if *b { 1.0 } else { 0.0 }).unwrap_or(false)
-        }
+        (Value::Bool(a), Value::Number(b)) => b
+            .as_f64()
+            .map(|v| if *a { 1.0 } else { 0.0 } == v)
+            .unwrap_or(false),
+        (Value::Number(a), Value::Bool(b)) => a
+            .as_f64()
+            .map(|v| v == if *b { 1.0 } else { 0.0 })
+            .unwrap_or(false),
         (Value::Array(a), Value::Array(b)) => {
             a.len() == b.len() && a.iter().zip(b.iter()).all(|(x, y)| py_eq(x, y))
         }
         (Value::Object(a), Value::Object(b)) => {
             a.len() == b.len()
-                && a.iter()
-                    .all(|(key, value)| b.get(key).map(|other| py_eq(value, other)).unwrap_or(false))
+                && a.iter().all(|(key, value)| {
+                    b.get(key).map(|other| py_eq(value, other)).unwrap_or(false)
+                })
         }
         _ => left == right,
     }
@@ -225,7 +228,12 @@ pub fn walk(value: &Value, schema: &Value, path: &str, findings: &mut Vec<Findin
         }
         if let Some(item_schema) = schema.get("items").filter(|value| value.is_object()) {
             for (index, item) in items.iter().enumerate() {
-                walk(item, item_schema, &format!("{}[{index}]", at_root(path)), findings);
+                walk(
+                    item,
+                    item_schema,
+                    &format!("{}[{index}]", at_root(path)),
+                    findings,
+                );
             }
         }
     }

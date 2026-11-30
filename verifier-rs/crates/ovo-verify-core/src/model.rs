@@ -24,12 +24,7 @@ use std::sync::OnceLock;
 pub use crate::schema::Finding;
 
 pub const VERDICTS: [&str; 4] = ["PASS", "FAIL", "UNPROVEN", "NOT_APPLICABLE"];
-pub const DECISIONS: [&str; 4] = [
-    "accept_with_gap",
-    "rework",
-    "stop",
-    "external_review",
-];
+pub const DECISIONS: [&str; 4] = ["accept_with_gap", "rework", "stop", "external_review"];
 pub const GENERALIZATIONS: [&str; 3] = ["single_case", "repeated", "multi_context"];
 pub const CONTEXT_FIELDS: [&str; 4] = [
     "product_version",
@@ -70,11 +65,6 @@ fn stripped(value: Option<&Value>) -> String {
     py::strip(&py::str_or_empty(value)).to_string()
 }
 
-/// Python `isinstance(value, str)`.
-fn is_text(value: Option<&Value>) -> bool {
-    matches!(value, Some(Value::String(_)))
-}
-
 /// Python `value is True`.
 fn is_true(value: Option<&Value>) -> bool {
     matches!(value, Some(Value::Bool(true)))
@@ -100,7 +90,9 @@ fn eq_text(value: Option<&Value>, text: &str) -> bool {
 
 /// Python `(value or {}).get(key)` — the `{}` fallback for a missing key.
 fn map_get<'a>(value: Option<&'a Value>, key: &str) -> Option<&'a Value> {
-    value.and_then(Value::as_object).and_then(|map| map.get(key))
+    value
+        .and_then(Value::as_object)
+        .and_then(|map| map.get(key))
 }
 
 /// Python iteration of `value or []` for the shapes these documents hold.
@@ -157,7 +149,8 @@ fn schema_for(kind: &str) -> Option<&'static Value> {
         let mut map = HashMap::new();
         for kind in contracts::KINDS {
             if let Some(text) = contracts::schema_text(kind) {
-                let value: Value = serde_json::from_str(text).expect("embedded schema is valid JSON");
+                let value: Value =
+                    serde_json::from_str(text).expect("embedded schema is valid JSON");
                 map.insert(kind, value);
             }
         }
@@ -427,7 +420,6 @@ fn validate_observation_entry(entry: &Map<String, Value>, path: &str, errors: &m
                     format!("{path}.contexts"),
                     "multi_context needs a contexts list",
                 ));
-                return;
             }
         }
     }
@@ -482,7 +474,11 @@ pub fn validate_acceptance_record(doc: &Value) -> Vec<Finding> {
         ));
     }
     if verdict == "FAIL" && stripped(doc.get("notes")).is_empty() {
-        errors.push(error("FAIL_NEEDS_NOTE", "notes", "FAIL must say what failed"));
+        errors.push(error(
+            "FAIL_NEEDS_NOTE",
+            "notes",
+            "FAIL must say what failed",
+        ));
     }
     if verdict == "NOT_APPLICABLE" && stripped(doc.get("notes")).is_empty() {
         errors.push(error(
@@ -668,9 +664,8 @@ pub fn validate_delegated_task(doc: &Value) -> Vec<Finding> {
     }
     let authorization = stripped(doc.get("authorization_ref"));
     let state = doc.get("state");
-    let permitted = is_none(state)
-        || eq_text(state, "draft")
-        || eq_text(state, "awaiting_authorization");
+    let permitted =
+        is_none(state) || eq_text(state, "draft") || eq_text(state, "awaiting_authorization");
     if authorization.is_empty() && !permitted {
         errors.push(error(
             "AUTH_STATE_CONFLICT",
@@ -702,7 +697,10 @@ pub fn validate_service_capability(doc: &Value) -> Vec<Finding> {
 pub fn experiment_design_hash(doc: &Value) -> String {
     let mut projection = Map::new();
     for key in ["hypothesis", "design", "window", "stop_conditions"] {
-        projection.insert(key.to_string(), doc.get(key).cloned().unwrap_or(Value::Null));
+        projection.insert(
+            key.to_string(),
+            doc.get(key).cloned().unwrap_or(Value::Null),
+        );
     }
     let canonical = crate::canonical_json(&Value::Object(projection));
     crate::sha256_prefixed(canonical.as_bytes())
@@ -746,7 +744,9 @@ pub fn validate_experiment_contract(doc: &Value) -> Vec<Finding> {
         .into_iter()
         .filter(Value::is_object)
         .collect();
-    let arm_ids: Vec<String> = objects(&arms).map(|item| text_of(item.get("arm_id"))).collect();
+    let arm_ids: Vec<String> = objects(&arms)
+        .map(|item| text_of(item.get("arm_id")))
+        .collect();
     let metric_ids: Vec<String> = objects(&metrics)
         .map(|item| text_of(item.get("metric_id")))
         .collect();
@@ -758,7 +758,9 @@ pub fn validate_experiment_contract(doc: &Value) -> Vec<Finding> {
     );
     let arm_id_set: HashSet<&String> = arm_ids.iter().collect();
     let metric_id_set: HashSet<&String> = metric_ids.iter().collect();
-    let roles: HashSet<String> = objects(&arms).map(|item| text_of(item.get("role"))).collect();
+    let roles: HashSet<String> = objects(&arms)
+        .map(|item| text_of(item.get("role")))
+        .collect();
     let has_control_treatment = roles.contains("control") && roles.contains("treatment");
     let experiment_type = text_of(map_get(design, "experiment_type"));
     if experiment_type == "controlled_trial" && !has_control_treatment {
@@ -1197,7 +1199,10 @@ fn deliverable_status(
                 }
             }
         }
-        match escalation.and_then(Value::as_object).and_then(|map| map.get("decision")) {
+        match escalation
+            .and_then(Value::as_object)
+            .and_then(|map| map.get("decision"))
+        {
             Some(Value::String(decision)) if decision == "accept_with_gap" => has_gap = true,
             Some(Value::String(decision)) if decision == "stop" => failed = true,
             // Python reaches `escalation.get("decision")` with `escalation` set
@@ -1434,14 +1439,14 @@ pub fn validate_bundle(bundle: &Value) -> Value {
                 errors.push(error(
                     "UNKNOWN_EVIDENCE",
                     format!("acceptance[{acceptance_id}].evidence_refs"),
-                    format!(
-                        "evidence {} is not in the ledger",
-                        py::py_repr(&reference)
-                    ),
+                    format!("evidence {} is not in the ledger", py::py_repr(&reference)),
                 ));
             }
         }
-        by_deliverable.entry(deliverable_id).or_default().push(record);
+        by_deliverable
+            .entry(deliverable_id)
+            .or_default()
+            .push(record);
     }
 
     for escalation in &escalations {
@@ -1473,7 +1478,10 @@ pub fn validate_bundle(bundle: &Value) -> Value {
     let mut deliverable_results: Vec<Value> = Vec::with_capacity(deliverable_ids.len());
     let mut statuses: Vec<&str> = Vec::with_capacity(deliverable_ids.len());
     for deliverable_id in &deliverable_ids {
-        let records = by_deliverable.get(deliverable_id).cloned().unwrap_or_default();
+        let records = by_deliverable
+            .get(deliverable_id)
+            .cloned()
+            .unwrap_or_default();
         let status = if records.is_empty() {
             errors.push(error(
                 "NO_ACCEPTANCE",
@@ -1485,8 +1493,10 @@ pub fn validate_bundle(bundle: &Value) -> Value {
             deliverable_status(&records, &escalations, &contract_id, &mut errors)
         };
         statuses.push(status);
-        let verdicts: BTreeSet<String> =
-            records.iter().map(|record| text_of(record.get("verdict"))).collect();
+        let verdicts: BTreeSet<String> = records
+            .iter()
+            .map(|record| text_of(record.get("verdict")))
+            .collect();
         deliverable_results.push(serde_json::json!({
             "deliverable_id": deliverable_id,
             "status": status,

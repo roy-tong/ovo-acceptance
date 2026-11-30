@@ -86,8 +86,8 @@ fn error_json(message: &str) -> String {
 }
 
 fn build_source(files_json: &str) -> Result<MemSource, String> {
-    let payload: Value = serde_json::from_str(files_json)
-        .map_err(|error| format!("not valid JSON: {error}"))?;
+    let payload: Value =
+        serde_json::from_str(files_json).map_err(|error| format!("not valid JSON: {error}"))?;
     let mut source = MemSource::new();
     if let Some(files) = payload.get("files").and_then(Value::as_object) {
         for (name, value) in files {
@@ -102,8 +102,8 @@ fn build_source(files_json: &str) -> Result<MemSource, String> {
             let Some(encoded) = value.as_str() else {
                 return Err(format!("{name} must be a base64 string in \"binary\""));
             };
-            let bytes = base64_decode(encoded)
-                .ok_or_else(|| format!("{name} is not valid base64"))?;
+            let bytes =
+                base64_decode(encoded).ok_or_else(|| format!("{name} is not valid base64"))?;
             source.insert_bytes(name, bytes);
         }
     }

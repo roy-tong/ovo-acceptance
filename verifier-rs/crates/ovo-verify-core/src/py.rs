@@ -177,7 +177,12 @@ pub fn num_repr(number: &serde_json::Number) -> String {
 /// digits have to match, not merely the value.
 pub fn float_repr(value: f64) -> String {
     if value == 0.0 {
-        return if value.is_sign_negative() { "-0.0" } else { "0.0" }.to_string();
+        return if value.is_sign_negative() {
+            "-0.0"
+        } else {
+            "0.0"
+        }
+        .to_string();
     }
     if value.is_nan() {
         return "nan".to_string();

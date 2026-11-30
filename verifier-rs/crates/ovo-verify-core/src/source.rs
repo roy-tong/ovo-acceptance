@@ -182,7 +182,11 @@ impl BundleSource for MemSource {
 }
 
 /// A document read from a source, or the finding that replaces it.
-pub fn read_json(source: &dyn BundleSource, rel: &str, errors: &mut Vec<serde_json::Value>) -> serde_json::Value {
+pub fn read_json(
+    source: &dyn BundleSource,
+    rel: &str,
+    errors: &mut Vec<serde_json::Value>,
+) -> serde_json::Value {
     let payload = match source.read(rel) {
         Ok(bytes) => bytes,
         Err(message) => {

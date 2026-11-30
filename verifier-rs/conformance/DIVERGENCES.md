@@ -6,7 +6,7 @@ short version: the Rust verifier answers where Python crashes, prefers the
 installed Python's timestamp semantics over a newer one, and lets the JSON
 parser's own error wording differ — nothing else.
 
-`conformance/generate.py` records what Python says for 459 inputs and
+`conformance/generate.py` records what Python says for 464 inputs and
 `cargo test` replays them. A divergence below is either recorded in a vector
 (the test asserts the documented behaviour) or reported as an uncovered gap.
 
@@ -48,16 +48,24 @@ same packager wording, but the parser's half of the message is the parser's:
 | serde_json | `key must be a string at line 1 column 2` |
 
 Reproducing CPython's message text would mean porting `json`'s error strings,
-which carry no protocol meaning. Both sides therefore replace everything after
-`is not valid JSON: ` with `<parse-error>`:
+which carry no protocol meaning. Both sides therefore replace the parser's half
+of such a message with `<parse-error>`.
 
-```rust
-fn erase_parser_text(value: Value) -> Value   // tests/conformance.rs
-```
+The rule is written once, in [`normalise.rs`](normalise.rs), and applied by both
+tests — the core test to the findings it compares, the CLI test to stdout. The
+same rule is mirrored in `generate.py`, so recording and replaying cannot drift
+apart. It has two arms, because the packager wraps the parser differently:
 
-The Python side normalises the same way in `conformance/generate.py`, so the
-vectors still pin the code, the path, the finding's position in the list, and
-the part of the message the packager wrote.
+| finding | Python's message | normalised |
+| --- | --- | --- |
+| `INVALID_JSON` | `<path> is not valid JSON: <parser>` | `<path> is not valid JSON: <parse-error>` |
+| `INVALID_TRACE` (syntax) | `<parser>` | `<parse-error>` |
+| `INVALID_TRACE` (unreadable) | `[Errno 2] No such file or directory: '...'` | unchanged — see 5 |
+
+Rule: everything the packager itself wrote survives; only the parser's own text
+is replaced, whether that is the tail of a longer message or the whole thing.
+The vectors therefore still pin the code, the path, the finding's position in
+the list, and every byte of wording the verifier chooses.
 
 ## 3. Timestamps follow CPython 3.9, not 3.11
 
@@ -133,3 +141,10 @@ The rules the random mutation families cannot reach — two fields that must
 disagree, or a *valid* value in one field so a second rule is not pre-empted by a
 format error — are written out one per rule in `targeted_vectors()`, which is why
 that function is long and boring.
+
+One family worth naming: the five check verdicts. `proof-check-{pass,fail,
+unchecked,indeterminate,expired}` each set a single check's `status` and record
+what the bundle verdict becomes — PASS, FAIL, BLOCKED, BLOCKED, EXPIRED. Without
+them the two collapsing states were indistinguishable: a mutation that turned
+`INDETERMINATE` into `UNCHECKED` would have changed nothing any other vector
+looked at.

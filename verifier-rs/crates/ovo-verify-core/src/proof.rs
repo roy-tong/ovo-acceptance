@@ -82,11 +82,17 @@ pub struct ProofResult {
 
 impl ProofResult {
     pub fn status(&self) -> &str {
-        self.value.get("status").and_then(Value::as_str).unwrap_or("")
+        self.value
+            .get("status")
+            .and_then(Value::as_str)
+            .unwrap_or("")
     }
 
     pub fn ok(&self) -> bool {
-        self.value.get("ok").and_then(Value::as_bool).unwrap_or(false)
+        self.value
+            .get("ok")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
     }
 
     pub fn to_json(&self) -> &Value {
@@ -116,7 +122,9 @@ fn stripped(value: Option<&Value>) -> String {
 }
 
 fn map_get<'a>(value: Option<&'a Value>, key: &str) -> Option<&'a Value> {
-    value.and_then(Value::as_object).and_then(|map| map.get(key))
+    value
+        .and_then(Value::as_object)
+        .and_then(|map| map.get(key))
 }
 
 fn py_list(value: Option<&Value>) -> Vec<Value> {
@@ -140,13 +148,14 @@ fn py_list_eq(left: &[Value], right: &[Value]) -> bool {
 }
 
 fn contains_text(items: &[&str], value: &str) -> bool {
-    items.iter().any(|item| *item == value)
+    items.contains(&value)
 }
 
 fn check_shape(check: &Map<String, Value>, index: usize, errors: &mut Vec<Value>) {
     let path = format!("checks[{index}]");
     for field in ["check_id", "claim", "scope"] {
-        if !matches!(check.get(field), Some(Value::String(_))) || stripped(check.get(field)).is_empty()
+        if !matches!(check.get(field), Some(Value::String(_)))
+            || stripped(check.get(field)).is_empty()
         {
             errors.push(error(
                 "REQUIRED",
@@ -221,8 +230,7 @@ fn check_shape(check: &Map<String, Value>, index: usize, errors: &mut Vec<Value>
             &format!("{status} must cite registered evidence"),
         ));
     }
-    let needs_reason =
-        status == "UNCHECKED" || status == "INDETERMINATE" || status == "EXPIRED";
+    let needs_reason = status == "UNCHECKED" || status == "INDETERMINATE" || status == "EXPIRED";
     if needs_reason {
         match check.get("reason") {
             Some(Value::String(reason)) => {
@@ -262,7 +270,11 @@ fn result(
 ) -> Map<String, Value> {
     let rows = checks_doc.get("checks");
     let checks: Vec<Value> = match rows {
-        Some(Value::Array(items)) => items.iter().filter(|item| item.is_object()).cloned().collect(),
+        Some(Value::Array(items)) => items
+            .iter()
+            .filter(|item| item.is_object())
+            .cloned()
+            .collect(),
         _ => Vec::new(),
     };
     let mut counts_by_level = Map::new();
@@ -336,9 +348,15 @@ fn result(
     );
     output.insert(
         "contract_id".to_string(),
-        checks_doc.get("contract_id").cloned().unwrap_or(Value::Null),
+        checks_doc
+            .get("contract_id")
+            .cloned()
+            .unwrap_or(Value::Null),
     );
-    output.insert("counts_by_level".to_string(), Value::Object(counts_by_level));
+    output.insert(
+        "counts_by_level".to_string(),
+        Value::Object(counts_by_level),
+    );
     output.insert(
         "counts_by_status".to_string(),
         Value::Object(counts_by_status),
@@ -440,17 +458,17 @@ pub fn validate_proof_bundle(source: &dyn BundleSource) -> ProofResult {
                             // friendlier and would make this the only finding
                             // whose wording the conformance vectors cannot pin.
                             Err(problem) => {
-                                errors.push(error("INVALID_TRACE", "trace.jsonl", &problem.to_string()));
+                                errors.push(error(
+                                    "INVALID_TRACE",
+                                    "trace.jsonl",
+                                    &problem.to_string(),
+                                ));
                                 break;
                             }
                         }
                     }
                 }
-                Err(_) => errors.push(error(
-                    "INVALID_TRACE",
-                    "trace.jsonl",
-                    "must be UTF-8 text",
-                )),
+                Err(_) => errors.push(error("INVALID_TRACE", "trace.jsonl", "must be UTF-8 text")),
             },
             Err(message) => errors.push(error("INVALID_TRACE", "trace.jsonl", &message)),
         }
@@ -602,9 +620,7 @@ pub fn validate_proof_bundle(source: &dyn BundleSource) -> ProofResult {
                     match source.read(&relative) {
                         Ok(bytes) => {
                             let actual = crate::sha256_prefixed(&bytes);
-                            if Some(actual.as_str())
-                                != digest.and_then(Value::as_str)
-                            {
+                            if Some(actual.as_str()) != digest.and_then(Value::as_str) {
                                 errors.push(error(
                                     "ARTIFACT_HASH_MISMATCH",
                                     &format!("{path}.sha256"),
@@ -714,7 +730,12 @@ pub fn validate_proof_bundle(source: &dyn BundleSource) -> ProofResult {
         ));
     }
 
-    let mut output = result(&bundle, &checks_doc, &mut errors, model::time_semantics(&bundle));
+    let mut output = result(
+        &bundle,
+        &checks_doc,
+        &mut errors,
+        model::time_semantics(&bundle),
+    );
     output.insert(
         "proof_id".to_string(),
         proof_doc.get("proof_id").cloned().unwrap_or(Value::Null),
@@ -732,7 +753,9 @@ pub fn validate_proof_bundle(source: &dyn BundleSource) -> ProofResult {
         .and_then(Value::as_str)
         .unwrap_or("")
         .to_string();
-    if errors.is_empty() && acceptance_verdict.as_deref() == Some("FAIL") && current_status != "FAIL"
+    if errors.is_empty()
+        && acceptance_verdict.as_deref() == Some("FAIL")
+        && current_status != "FAIL"
     {
         output.insert("status".to_string(), Value::String("FAIL".to_string()));
         output.insert("ok".to_string(), Value::Bool(false));
@@ -859,13 +882,20 @@ mod tests {
                     .collect()
             })
             .unwrap_or_default();
-        assert!(codes.iter().any(|code| code == "MISSING_BUNDLE"), "{codes:?}");
+        assert!(
+            codes.iter().any(|code| code == "MISSING_BUNDLE"),
+            "{codes:?}"
+        );
     }
 
     #[test]
     fn hash_format_is_strict() {
-        assert!(hash_ok("sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"));
-        assert!(!hash_ok("sha256:E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"));
+        assert!(hash_ok(
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ));
+        assert!(!hash_ok(
+            "sha256:E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        ));
         assert!(!hash_ok("md5:abc"));
         assert!(!hash_ok("sha256:abc"));
     }

@@ -10,8 +10,7 @@
 use crate::py;
 use std::sync::OnceLock;
 
-const DATETIME_PATTERN: &str =
-    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?$";
+const DATETIME_PATTERN: &str = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?$";
 
 fn datetime_regex() -> &'static regex_lite::Regex {
     static RE: OnceLock<regex_lite::Regex> = OnceLock::new();
@@ -98,8 +97,9 @@ fn parse_iso(text: &str) -> Option<Instant> {
     };
 
     let days = days_from_civil(year, month, day);
-    let seconds = days as i128 * 86_400 + hour as i128 * 3600 + minute as i128 * 60 + second as i128
-        - offset_seconds as i128;
+    let seconds =
+        days as i128 * 86_400 + hour as i128 * 3600 + minute as i128 * 60 + second as i128
+            - offset_seconds as i128;
     Some(Instant {
         micros: seconds * 1_000_000 + micros as i128,
     })
@@ -132,7 +132,8 @@ fn days_from_civil(year: i32, month: u32, day: u32) -> i64 {
     let era = if year >= 0 { year } else { year - 399 } / 400;
     let year_of_era = year - era * 400;
     let month = month as i32;
-    let day_of_year = (153 * (if month > 2 { month - 3 } else { month + 9 }) + 2) / 5 + day as i32 - 1;
+    let day_of_year =
+        (153 * (if month > 2 { month - 3 } else { month + 9 }) + 2) / 5 + day as i32 - 1;
     let day_of_era = year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year;
     (era * 146_097 + day_of_era - 719_468) as i64
 }

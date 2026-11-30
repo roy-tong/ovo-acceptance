@@ -34,7 +34,9 @@ fn is_line_not_object(message: &str) -> bool {
     let Some((number, tail)) = rest.split_once(' ') else {
         return false;
     };
-    !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit()) && tail == "is not an object"
+    !number.is_empty()
+        && number.bytes().all(|byte| byte.is_ascii_digit())
+        && tail == "is not an object"
 }
 
 /// The replacement for a finding's message, or `None` to leave it alone.
@@ -112,8 +114,11 @@ mod tests {
     #[test]
     fn keeps_the_packager_prefix() {
         assert_eq!(
-            replaced("INVALID_JSON", "checks.json is not valid JSON: Expecting value: line 1")
-                .unwrap(),
+            replaced(
+                "INVALID_JSON",
+                "checks.json is not valid JSON: Expecting value: line 1"
+            )
+            .unwrap(),
             "checks.json is not valid JSON: <parse-error>"
         );
     }
@@ -135,7 +140,11 @@ mod tests {
 
     #[test]
     fn keeps_trace_messages_that_are_ours() {
-        assert!(replaced("INVALID_TRACE", "[Errno 2] No such file or directory: 'trace.jsonl'").is_none());
+        assert!(replaced(
+            "INVALID_TRACE",
+            "[Errno 2] No such file or directory: 'trace.jsonl'"
+        )
+        .is_none());
         assert!(replaced("INVALID_TRACE", "line 3 is not an object").is_none());
     }
 

@@ -14,7 +14,6 @@ repository = "https://github.com/roy-tong/ovo-acceptance"
 
 [workspace.dependencies]
 ovo-verify-core = { path = "crates/ovo-verify-core" }
-serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
 regex-lite = "0.1"
