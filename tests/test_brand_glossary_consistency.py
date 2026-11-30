@@ -60,10 +60,10 @@ SLOGAN_SURFACES = {
             "website/en.html",
         ],
     },
-    "topicovo": {
-        "zh": ["Topicovo/README.zh-CN.md"],
+    "folovo": {
+        "zh": ["Folovo/README.zh-CN.md"],
         "en": [
-            "Topicovo/README.md",
+            "Folovo/README.md",
             "website/index.html",
             "website/en.html",
         ],
@@ -100,10 +100,10 @@ LIVE_SURFACES = (
     "website/en-start.html",
     "website/cases.html",
     "website/en-cases.html",
-    "Topicovo/README.md",
-    "Topicovo/README.zh-CN.md",
-    "website/topicovo/index.html",
-    "website/topicovo/en.html",
+    "Folovo/README.md",
+    "Folovo/README.zh-CN.md",
+    "website/folovo/index.html",
+    "website/folovo/en.html",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/逐页文案与讲稿.md",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/内部/slides.json",
     "ai输出/研究/ovo-产业研究文章/01-askovo-从信息获取到产品决策-20261129.md",
@@ -163,7 +163,7 @@ class BrandGlossaryTest(unittest.TestCase):
             "结构性缺口的键变了；族级叙事正本是这四条",
         )
         products = {gaps[key]["product"] for key in gaps}
-        self.assertEqual({"Askovo", "Growovo", "Verovo", "Topicovo"}, products)
+        self.assertEqual({"Askovo", "Growovo", "Verovo", "Folovo"}, products)
 
     def test_every_product_slogan_appears_on_its_declared_surfaces(self):
         checked = 0
