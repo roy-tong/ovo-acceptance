@@ -1,0 +1,75 @@
+name: verifier
+
+# The Rust verifier is only worth having if it answers exactly what the Python
+# verifier answers. Two jobs hold that line:
+#
+#   parity     replays conformance/vectors.jsonl through the Rust core and CLI
+#   freshness  fails when the Python verifier changed and the vectors did not
+#
+# A green parity job with stale vectors would be meaningless, so freshness is a
+# separate gate rather than a step inside parity.
+
+on:
+  push:
+    paths:
+      - "verifier-rs/**"
+      - "ovo_acceptance/model.py"
+      - "ovo_acceptance/proof.py"
+      - "ovo_acceptance/cli.py"
+      - "contracts/**"
+      - ".github/workflows/verifier.yml"
+  pull_request:
+    paths:
+      - "verifier-rs/**"
+      - "ovo_acceptance/**"
+      - "contracts/**"
+      - ".github/workflows/verifier.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: verifier-rs
+      - name: Unit tests and conformance vectors
+        working-directory: verifier-rs
+        run: cargo test --workspace
+      - name: The wasm module still builds
+        working-directory: verifier-rs
+        run: cargo build -p ovo-verify-wasm --target wasm32-unknown-unknown --release
+      - name: Binary agrees with the Python CLI on the repository's own examples
+        working-directory: verifier-rs
+        run: |
+          set -euo pipefail
+          cargo build -p ovo-verify-cli
+          BIN="$PWD/target/debug/ovo-verify"
+          cd ..
+          for bundle in examples/valid-bundle.json; do
+            python3 -m ovo_acceptance bundle "$bundle" --json > /tmp/python.json
+            "$BIN" bundle "$bundle" --json > /tmp/rust.json
+            diff /tmp/python.json /tmp/rust.json
+          done
+          for doc in examples/*.json; do
+            python3 -m ovo_acceptance validate "$doc" --json > /tmp/python.json
+            "$BIN" validate "$doc" --json > /tmp/rust.json
+            diff /tmp/python.json /tmp/rust.json
+          done
+
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.9"
+      - name: Vectors match what the Python verifier says today
+        run: python3 verifier-rs/conformance/generate.py --check

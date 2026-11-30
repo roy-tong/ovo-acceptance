@@ -1,0 +1,15 @@
+[package]
+name = "ovo-verify-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The ovo verifier as a WebAssembly module, so a proof bundle can be checked in the browser without uploading it."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ovo-verify-core = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = "0.2"

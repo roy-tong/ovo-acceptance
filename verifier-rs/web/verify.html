@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证明包校验 · ovo-verify</title>
+<meta name="description" content="在浏览器里校验 ovo 证明包与验收包：文件不离开这个页面，没有上传，没有网络请求。">
+<style>
+  :root {
+    --ink: #14161a;
+    --muted: #5c6472;
+    --line: #d9dde5;
+    --paper: #fbfbfc;
+    --pass: #0b7a45;
+    --fail: #a3231d;
+    --warn: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 96px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  p.lede { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+  .drop {
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    padding: 32px 24px;
+    text-align: center;
+    background: #fff;
+    transition: border-color .15s, background .15s;
+  }
+  .drop.over { border-color: var(--ink); background: #f4f6f9; }
+  .drop strong { display: block; margin-bottom: 6px; }
+  .drop small { color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+  button, label.button {
+    font: inherit;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  input[type=file] { display: none; }
+  #report { margin-top: 32px; }
+  .verdict {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .verdict .status { font-size: 22px; font-weight: 650; letter-spacing: .02em; }
+  .verdict.PASS .status { color: var(--pass); }
+  .verdict.FAIL, .verdict.INVALID .status { color: var(--fail); }
+  .verdict.BLOCKED .status, .verdict.EXPIRED .status, .verdict.INDETERMINATE .status { color: var(--warn); }
+  .verdict small { color: var(--muted); }
+  .counts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip {
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  td.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  h2 { font-size: 15px; margin: 30px 0 6px; }
+  ul.findings { list-style: none; padding: 0; margin: 0; }
+  ul.findings li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  ul.findings code {
+    font-size: 12.5px;
+    background: #eef1f5;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .empty { color: var(--muted); font-size: 14px; }
+  .privacy {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .error { color: var(--fail); }
+</style>
+</head>
+<body>
+<main>
+  <h1>证明包校验</h1>
+  <p class="lede">
+    选一个证明包目录，或粘贴一份验收包 JSON。校验在本页运行 ——
+    文件不离开这个页面，没有上传，没有网络请求。
+  </p>
+
+  <div class="drop" id="drop">
+    <strong>把证明包目录拖到这里</strong>
+    <small>需要 <code>bundle.json</code>、<code>contract.json</code>、<code>trace.jsonl</code>、<code>checks.json</code>、<code>proof.json</code> 和重放清单</small>
+    <div class="row">
+      <label class="button" for="dir">选择目录</label>
+      <input type="file" id="dir" webkitdirectory multiple>
+      <button type="button" class="secondary" id="paste-toggle">粘贴单个 JSON</button>
+    </div>
+  </div>
+
+  <div id="paste" hidden style="margin-top:20px">
+    <textarea id="json" rows="10" style="width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:8px" placeholder="粘贴一份 ovo.acceptance-bundle/1 文档"></textarea>
+    <div class="row" style="justify-content:flex-start">
+      <button type="button" id="run-json">校验这份验收包</button>
+    </div>
+  </div>
+
+  <section id="report"></section>
+
+  <p class="privacy">
+    校验逻辑编译进一个 WebAssembly 模块，与 <code>ovo-verify</code> 命令行是同一套规则。
+    页面加载后不再发起任何请求；你用浏览器开发者工具的 Network 面板可以自己确认。
+  </p>
+</main>
+
+<script type="module">
+// Everything below is glue: read files, call the wasm module, draw the answer.
+// No rule is decided here — if a verdict differs from the CLI, that is a bug in
+// this page, not a policy in it.
+
+const TEXT_EXTENSIONS = new Set([
+  "", "json", "jsonl", "ndjson", "md", "markdown", "txt", "csv", "tsv",
+  "yaml", "yml", "xml", "html", "htm", "log", "toml", "ini", "srt", "vtt",
+]);
+
+const report = document.getElementById("report");
+const drop = document.getElementById("drop");
+const dirInput = document.getElementById("dir");
+const jsonBox = document.getElementById("json");
+const paste = document.getElementById("paste");
+
+let wasm = null;
+
+async function module_() {
+  if (wasm) return wasm;
+  const url = new URL("./pkg/ovo_verify_wasm.js", import.meta.url);
+  wasm = await import(url.href);
+  await wasm.default();
+  return wasm;
+}
+
+// A leading dot is a hidden file, not an extension, so `dot > 0` not `>= 0`.
+function extension(name) {
+  const base = name.split("/").pop();
+  const dot = base.lastIndexOf(".");
+  return dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+}
+
+function toBase64(bytes) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + chunk));
+  }
+  return btoa(binary);
+}
+
+/** Read a File into either UTF-8 text or base64, by extension. */
+async function readFile(file, relativePath) {
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  if (TEXT_EXTENSIONS.has(extension(relativePath))) {
+    try {
+      return { kind: "text", value: new TextDecoder("utf-8", { fatal: true }).decode(bytes) };
+    } catch (_) {
+      // Not actually text: fall through and hash the raw bytes.
+    }
+  }
+  return { kind: "binary", value: toBase64(bytes) };
+}
+
+function relativeTo(files, rootName) {
+  return files.map((file) => {
+    const raw = file.webkitRelativePath || file.name;
+    return rootName && raw.startsWith(rootName + "/") ? raw.slice(rootName.length + 1) : raw;
+  });
+}
+
+function show(html) {
+  report.innerHTML = html;
+}
+
+function escapeText(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[ch]);
+}
+
+function renderFindings(findings) {
+  if (!findings || findings.length === 0) {
+    return '<p class="empty">没有发现问题。</p>';
+  }
+  const items = findings
+    .map((item) => {
+      const code = escapeText(item.code || "");
+      const path = escapeText(item.path || "");
+      const message = escapeText(item.message || "");
+      return `<li><code>${code}</code> ${path ? `<code>${path}</code> ` : ""}${message}</li>`;
+    })
+    .join("");
+  return `<ul class="findings">${items}</ul>`;
+}
+
+function renderCounts(counts) {
+  if (!counts) return "";
+  const chips = Object.keys(counts)
+    .filter((key) => Number(counts[key]) > 0)
+    .map((key) => `<span class="chip"><b>${escapeText(key)}</b> ${escapeText(counts[key])}</span>`)
+    .join("");
+  return chips ? `<div class="counts">${chips}</div>` : "";
+}
+
+function renderChecks(checks) {
+  if (!checks || checks.length === 0) return "";
+  const rows = checks
+    .map(
+      (check) => `<tr>
+        <td class="code">${escapeText(check.check_id ?? "")}</td>
+        <td>${escapeText(check.level ?? "")}</td>
+        <td>${escapeText(check.status ?? "")}</td>
+        <td>${escapeText(check.claim ?? "")}</td>
+      </tr>`
+    )
+    .join("");
+  return `<h2>检查项</h2>
+    <table>
+      <thead><tr><th>检查</th><th>等级</th><th>状态</th><th>主张</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function renderProof(result) {
+  const status = escapeText(result.status || "INVALID");
+  const proofId = escapeText(result.proof_id || "—");
+  const contract = escapeText(result.contract_id || "—");
+  const acceptance = escapeText(result.acceptance_verdict || "—");
+  const findings = (result.contract_validation && result.contract_validation.errors) || [];
+  show(`
+    <div class="verdict ${status}">
+      <span class="status">${status}</span>
+      <small>proof ${proofId} · contract ${contract} · 验收结论 ${acceptance}</small>
+    </div>
+    ${renderCounts(result.counts_by_status)}
+    ${renderChecks(result.checks)}
+    <h2>问题（${findings.length}）</h2>
+    ${renderFindings(findings)}
+  `);
+}
+
+function renderBundle(result) {
+  const verdict = escapeText(result.verdict || "INVALID");
+  const errors = result.errors || [];
+  const deliverables = result.deliverables || [];
+  const rows = deliverables
+    .map(
+      (item) => `<tr>
+        <td class="code">${escapeText(item.deliverable_id ?? "")}</td>
+        <td>${escapeText(item.status ?? "")}</td>
+        <td>${escapeText((item.verdicts || []).join(", ") || "—")}</td>
+        <td>${escapeText(item.records ?? 0)}</td>
+      </tr>`
+    )
+    .join("");
+  show(`
+    <div class="verdict ${verdict}">
+      <span class="status">${verdict}</span>
+      <small>contract ${escapeText(result.contract_id || "—")}</small>
+    </div>
+    ${rows ? `<table>
+      <thead><tr><th>交付物</th><th>状态</th><th>记录</th><th>条数</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>` : ""}
+    <h2>问题（${errors.length}）</h2>
+    ${renderFindings(errors)}
+  `);
+}
+
+async function verifyProofDirectory(fileList) {
+  show('<p class="empty">正在读取文件…</p>');
+  const files = Array.from(fileList);
+  const rootName = (files[0].webkitRelativePath || "").split("/")[0];
+  const names = relativeTo(files, rootName);
+  const text = {};
+  const binary = {};
+  for (let index = 0; index < files.length; index += 1) {
+    const { kind, value } = await readFile(files[index], names[index]);
+    if (kind === "text") text[names[index]] = value;
+    else binary[names[index]] = value;
+  }
+  const mod = await module_();
+  const result = JSON.parse(mod.verify_proof_json(JSON.stringify({ files: text, binary })));
+  renderProof(result);
+}
+
+function renderFailure(message) {
+  show(`<div class="verdict INVALID"><span class="status">无法校验</span><small class="error">${escapeText(message)}</small></div>`);
+}
+
+async function verifyBundleJson(text) {
+  if (!text.trim()) {
+    renderFailure("先粘贴一份 JSON。");
+    return;
+  }
+  try {
+    const mod = await module_();
+    renderBundle(JSON.parse(mod.verify_bundle_json(text)));
+  } catch (problem) {
+    renderFailure(problem.message || String(problem));
+  }
+}
+
+dirInput.addEventListener("change", () => {
+  if (dirInput.files.length) verifyProofDirectory(dirInput.files).catch((e) => renderFailure(e.message));
+});
+
+document.getElementById("paste-toggle").addEventListener("click", () => {
+  paste.hidden = !paste.hidden;
+  if (!paste.hidden) jsonBox.focus();
+});
+
+document.getElementById("run-json").addEventListener("click", () => {
+  verifyBundleJson(jsonBox.value);
+});
+
+// Drag and drop: a dropped directory arrives as entries, which have to be
+// walked by hand — DataTransfer.files flattens a directory to nothing.
+async function walkEntry(entry, prefix, out) {
+  if (entry.isFile) {
+    const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+    out.push({ file, path: prefix + entry.name });
+    return;
+  }
+  if (entry.isDirectory) {
+    const reader = entry.createReader();
+    for (;;) {
+      const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+      if (batch.length === 0) break;
+      for (const child of batch) await walkEntry(child, prefix + entry.name + "/", out);
+    }
+  }
+}
+
+drop.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  drop.classList.add("over");
+});
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", async (event) => {
+  event.preventDefault();
+  drop.classList.remove("over");
+  const items = Array.from(event.dataTransfer.items || []);
+  const entries = items.map((item) => item.webkitGetAsEntry && item.webkitGetAsEntry()).filter(Boolean);
+  if (entries.length === 0) {
+    renderFailure("这个浏览器没有给出目录内容；请用「选择目录」。");
+    return;
+  }
+  show('<p class="empty">正在读取文件…</p>');
+  const collected = [];
+  for (const entry of entries) await walkEntry(entry, "", collected);
+  const rootName = entries.length === 1 && entries[0].isDirectory ? entries[0].name : "";
+  const text = {};
+  const binary = {};
+  for (const item of collected) {
+    const name = rootName && item.path.startsWith(rootName + "/") ? item.path.slice(rootName.length + 1) : item.path;
+    const { kind, value } = await readFile(item.file, name);
+    if (kind === "text") text[name] = value;
+    else binary[name] = value;
+  }
+  try {
+    const mod = await module_();
+    renderProof(JSON.parse(mod.verify_proof_json(JSON.stringify({ files: text, binary }))));
+  } catch (problem) {
+    renderFailure(problem.message || String(problem));
+  }
+});
+
+// Load the module on arrival so the first verification is instant.
+module_().catch((problem) => {
+  renderFailure(
+    "找不到 WebAssembly 模块（web/pkg/ovo_verify_wasm.js）。先按 verifier-rs/README.md 构建一次。\n" +
+      (problem.message || String(problem))
+  );
+});
+</script>
+</body>
+</html>

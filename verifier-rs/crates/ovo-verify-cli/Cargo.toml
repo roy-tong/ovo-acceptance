@@ -1,0 +1,15 @@
+[package]
+name = "ovo-verify-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Single-binary verifier for ovo acceptance bundles and proof bundles."
+
+[[bin]]
+name = "ovo-verify"
+path = "src/main.rs"
+
+[dependencies]
+ovo-verify-core = { workspace = true }
+serde_json = { workspace = true }
