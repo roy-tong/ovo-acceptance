@@ -19,9 +19,9 @@ class FamilyVocabularyTests(unittest.TestCase):
     def test_current_map_is_valid(self) -> None:
         self.assertEqual([], vocabulary.validate_vocabulary(self.doc))
 
-    def test_all_three_products_are_mapped(self) -> None:
+    def test_all_four_products_are_mapped(self) -> None:
         products = (self.doc.get("lifecycle") or {}).get("products", {})
-        self.assertEqual({"askovo", "growovo", "verovo"}, set(products))
+        self.assertEqual({"askovo", "growovo", "verovo", "topicovo"}, set(products))
 
     def test_state_and_verdict_translation(self) -> None:
         self.assertEqual("awaiting_authorization",

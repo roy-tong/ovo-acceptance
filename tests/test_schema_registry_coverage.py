@@ -1,4 +1,4 @@
-"""`contracts/family-schemas.json` 必须和三个产品加共同层的源码逐字对齐。
+"""`contracts/family-schemas.json` 必须和四个产品加共同层的源码逐字对齐。
 
 这张表以前不存在：`contracts/` 里 14 份 JSON Schema 是唯一的家族文档类型清单，
 产品在自己代码里宣告的几百种 `xxx.something/1` 家族层一无所知。三产品复审
@@ -50,7 +50,7 @@ MIN_EXPECTED_URIS = 200
 
 # 和 contracts/family-schemas.json 的键同一形状：`<owner>.<kebab-name>/<n>`。
 # 比这个更松会把 `verovo.evidence/2026/1` 之类当 URI，比它更紧会漏掉带点的名字。
-URI = re.compile(r"^(?:ovo|askovo|growovo|verovo)\.[a-z0-9][a-z0-9.\-]*/[0-9]+$")
+URI = re.compile(r"^(?:ovo|askovo|growovo|verovo|topicovo)\.[a-z0-9][a-z0-9.\-]*/[0-9]+$")
 
 
 def _uri_literals(path: Path):

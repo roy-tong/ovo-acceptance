@@ -1,12 +1,13 @@
 {
   "schema": "ovo.family-schemas/1",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "note": "全族的文档类型（schema URI）登记表。ovo-acceptance/tests/test_schema_registry_coverage.py 会扫描三个产品加共同层的 Python 源码，把里头的每个 schema URI 拿来和这张表比对：代码里出现没登记的 URI 就失败，表里登记了代码里已经不用的 URI 也失败。扫的是代码，不是 example/data/测试里的产物 JSON——生产者才是权威，扫产物会让这张表每次跑分析都过期。状态只有三种：schema（contracts/ 里有 JSON Schema，由 ovo_acceptance 的校验器判）、module（定在 ovo_acceptance 的某个模块里，自带校验函数，没有独立 schema 文件）、product-local（产品自用文档类型，家族层不认识也不校验）。ovo. 前缀只属于前两种：产品自定义的文档必须用自己产品的命名空间。",
   "roots": {
     "family": "ovo-acceptance",
     "askovo": "Askovo",
     "growovo": "Growovo/代码仓库/Growovo",
-    "verovo": "Verovo/代码仓库"
+    "verovo": "Verovo/代码仓库",
+    "topicovo": "Topicovo"
   },
   "statuses": {
     "schema": "contracts/<contract> 有 JSON Schema 文件，$id 与本表的键一致",
@@ -16,7 +17,7 @@
   "counts": {
     "schema": 15,
     "module": 18,
-    "product-local": 245
+    "product-local": 257
   },
   "schemas": {
     "ovo.acceptance-record/1": {
@@ -840,6 +841,54 @@
       "status": "product-local"
     },
     "growovo.x-stats/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-handoff/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-intent/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-patterns/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-route/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.campaign-brief/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.diagnosis-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.outreach-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-catalog/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-intake/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-profile/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.research-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.policy-source/1": {
       "owner": "growovo",
       "status": "product-local"
     },

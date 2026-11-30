@@ -1,6 +1,6 @@
 {
   "schema": "ovo.family-vocabulary/1",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-11-30",
   "note": "Declared mapping, not a runtime replacement. Product-internal states stay canonical; this file tells a family reviewer how to read them without inventing a second truth.",
   "product_identifiers": {
     "askovo": {
@@ -14,6 +14,10 @@
     "verovo": {
       "display": "Verovo",
       "aliases": ["verovo", "Verovo", "AgentMeasure", "buyer-ledger"]
+    },
+    "topicovo": {
+      "display": "Topicovo",
+      "aliases": ["topicovo", "Topicovo"]
     },
     "family": {
       "display": "family",
@@ -52,13 +56,27 @@
         "needs_review": "needs_review",
         "ready": "ready",
         "delivered": "delivered"
+      },
+      "topicovo": {
+        "created": "created",
+        "researching": "running",
+        "research_ready": "ready",
+        "topics_ready": "needs_input",
+        "topic_selected": "running",
+        "outline_ready": "needs_input",
+        "outline_confirmed": "running",
+        "draft_ready": "needs_review",
+        "review_passed": "needs_review",
+        "approved": "ready",
+        "exported": "delivered"
       }
     },
     "notes": {
       "askovo.blocked": "C-01 lifecycle has no blocked state; read as failed with a blocked_reason, or needs_review when work can continue.",
       "askovo.interrupted": "Paused, not failed; resume from the same task id.",
       "growovo.ready_to_arm": "Plan is ready but the human arm gate is still closed.",
-      "verovo": "Verovo close states are a subset; UNKNOWN/UNOBSERVABLE are evidence states, not lifecycle states. The five entries in lifecycle.products.verovo are a family-level translation convention: Verovo source has no symbol declaring that set, so this table is a reading aid, not a product contract."
+      "verovo": "Verovo close states are a subset; UNKNOWN/UNOBSERVABLE are evidence states, not lifecycle states. The five entries in lifecycle.products.verovo are a family-level translation convention: Verovo source has no symbol declaring that set, so this table is a reading aid, not a product contract.",
+      "topicovo": "Topicovo writes project status strings directly in projects/research/generate/review; there is no single symbol declaring the set. The mapping is a family-level reading aid: needs_input marks the human topic/outline gates, needs_review marks draft approval, delivered marks export."
     }
   },
   "verdicts": {
@@ -100,6 +118,11 @@
         "FINDING": "FAIL",
         "UNPROVABLE": "UNPROVEN"
       },
+      "topicovo_review": {
+        "PASS": "PASS",
+        "PASS_WITH_GAP": "PASS_WITH_GAP",
+        "FAIL": "FAIL"
+      },
       "escalation_decision": {
         "accept_with_gap": "PASS_WITH_GAP",
         "rework": "BLOCKED",
@@ -133,7 +156,7 @@
   },
   "local_vocabularies": {
     "note": "每个产品自己声明的那套词，按 文件 + 符号 登记。ovo-acceptance/tests/test_family_vocabulary_coverage.py 会读产品源码、按集合比对：产品改了措辞而这张表没跟，家族测试就失败。这张表因此是契约而不是说明。每个条目必须给 values（源码里的原样取值）、maps_to（取值到家族词的映射）、或 mirrors（这条登记的取值就是 lifecycle.products.<product> 那张表的键）三者之一；kind=verdict 的每个取值必须映射到 verdicts.canonical，kind=state 的映射到 lifecycle.canonical，kind=label 是展示文案或产品内属性，不参与映射。Growovo 的生命周期词已在 lifecycle.products.growovo 登记，这里只收各产品的附加词表。",
-    "roots": {"askovo": "Askovo", "growovo": "Growovo/代码仓库/Growovo", "verovo": "Verovo/代码仓库"},
+    "roots": {"askovo": "Askovo", "growovo": "Growovo/代码仓库/Growovo", "verovo": "Verovo/代码仓库", "topicovo": "Topicovo"},
     "entries": {
       "verovo.audit.verdicts": {
         "product": "verovo", "file": "healthcheck/verovo_healthcheck/audit.py", "symbol": "VERDICTS",
