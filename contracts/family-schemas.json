@@ -17,7 +17,7 @@
   "counts": {
     "schema": 21,
     "module": 18,
-    "product-local": 257
+    "product-local": 260
   },
   "schemas": {
     "ovo.acceptance-record/1": {
@@ -1242,6 +1242,18 @@
       "owner": "family",
       "status": "schema",
       "contract": "source-registry.schema.json"
+    },
+    "growovo.plan-feasibility/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.task-state/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "folovo.deck/1": {
+      "owner": "folovo",
+      "status": "product-local"
     }
   }
 }
