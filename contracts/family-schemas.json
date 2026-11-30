@@ -7,7 +7,7 @@
     "askovo": "Askovo",
     "growovo": "Growovo/代码仓库/Growovo",
     "verovo": "Verovo/代码仓库",
-    "topicovo": "Topicovo"
+    "folovo": "Folovo"
   },
   "statuses": {
     "schema": "contracts/<contract> 有 JSON Schema 文件，$id 与本表的键一致",
