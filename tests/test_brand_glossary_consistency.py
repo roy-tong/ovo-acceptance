@@ -76,6 +76,38 @@ BRAND_SLOGAN_SURFACES = {
     "en": ["website/en.html", "website/en-about.html"],
 }
 
+#: 2026-11-30 起对外统一为 OVO Lab。旧名只允许留在历史版本、发布记录和内部契约名里。
+BRAND_NAME = "OVO Lab"
+FORMER_BRAND_NAMES = (
+    "ovo family",
+    "OVO family",
+    "ovo 产品族",
+    "OVO 产品族",
+    "ovo 家族",
+    "OVO 家族",
+)
+
+#: 品牌名必须出现在这些对外面上。产品页保持产品名，不强制出现族名。
+BRAND_NAME_SURFACES = (
+    "README.md",
+    "llms.txt",
+    "website/index.html",
+    "website/en.html",
+    "website/about.html",
+    "website/en-about.html",
+    "website/README.md",
+    "website/llms.txt",
+    "dsh-plugins/README.md",
+    "Askovo/README.md",
+    "Askovo/README.zh-CN.md",
+    "Growovo/代码仓库/Growovo/README.md",
+    "Growovo/代码仓库/Growovo/README.en.md",
+    "Verovo/代码仓库/README.md",
+    "Verovo/代码仓库/README.zh-CN.md",
+    "Folovo/README.md",
+    "Folovo/README.zh-CN.md",
+)
+
 #: 已退役的 Slogan。这些词只允许留在 CHANGELOG、RELEASE 记录和 `90-历史版本/` 里。
 RETIRED_SLOGANS = (
     "Turn products into users",
@@ -104,6 +136,29 @@ LIVE_SURFACES = (
     "Folovo/README.zh-CN.md",
     "website/folovo/index.html",
     "website/folovo/en.html",
+    "README.md",
+    "llms.txt",
+    "website/README.md",
+    "website/llms.txt",
+    "dsh-plugins/README.md",
+    "website/askovo/index.html",
+    "website/askovo/en.html",
+    "website/growovo/index.html",
+    "website/growovo/en.html",
+    "website/verovo/index.html",
+    "website/verovo/en.html",
+    "Askovo/website/faq.html",
+    "Askovo/website/en/faq.html",
+    "Askovo/website/glossary.html",
+    "Askovo/website/en/glossary.html",
+    "Askovo/website/guides/need-validation.html",
+    "Askovo/website/en/guides/need-validation.html",
+    "Growovo/代码仓库/Growovo/docs/cases/README.md",
+    "Growovo/代码仓库/Growovo/docs/cases/README.en.md",
+    "Growovo/代码仓库/Growovo/docs/cases/askovo.md",
+    "Growovo/代码仓库/Growovo/docs/cases/askovo.en.md",
+    "Growovo/代码仓库/Growovo/docs/cases/verovo.md",
+    "Growovo/代码仓库/Growovo/docs/cases/verovo.en.md",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/逐页文案与讲稿.md",
     "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/内部/slides.json",
     "ai输出/研究/ovo-产业研究文章/01-askovo-从信息获取到产品决策-20261129.md",
@@ -113,7 +168,7 @@ LIVE_SURFACES = (
 )
 
 #: 扫到的现行对外面少于这个数，说明路径写错了，不要静默通过。
-MIN_EXPECTED_SURFACES = 18
+MIN_EXPECTED_SURFACES = 30
 
 
 def _load():
@@ -155,6 +210,36 @@ class BrandGlossaryTest(unittest.TestCase):
             for lang in ("zh", "en"):
                 self.assertTrue(block["slogan"][lang].strip(),
                                 "%s 的 %s Slogan 是空的" % (name, lang))
+
+    def test_the_brand_name_is_ovo_lab(self):
+        brand = self.doc["brand"]
+        self.assertEqual(BRAND_NAME, brand["ovo_name"]["zh"])
+        self.assertEqual(BRAND_NAME, brand["ovo_name"]["en"])
+        self.assertEqual("ovo lab", brand["wordmark"]["zh"])
+        self.assertEqual("ovo lab", brand["wordmark"]["en"])
+
+    def test_the_brand_name_appears_on_its_declared_surfaces(self):
+        checked = 0
+        for relative in BRAND_NAME_SURFACES:
+            if not (FAMILY / relative).exists():
+                continue
+            checked += 1
+            self.assertIn(
+                BRAND_NAME, _read(relative),
+                "品牌名 %r 没有出现在 %s；对外面仍在使用旧族名"
+                % (BRAND_NAME, relative),
+            )
+        self.assertGreater(checked, 0, "一条品牌名对外面都没扫到")
+
+    def test_former_brand_names_are_gone_from_live_surfaces(self):
+        offenders = []
+        for relative in self.present:
+            text = _read(relative)
+            for former in FORMER_BRAND_NAMES:
+                if former in text:
+                    offenders.append("%s: %s" % (relative, former))
+        self.assertEqual([], offenders,
+                         "旧族名还留在现行对外面上：%r" % (offenders,))
 
     def test_the_four_gaps_are_declared(self):
         gaps = self.doc["gaps"]
