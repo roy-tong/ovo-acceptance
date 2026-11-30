@@ -9,7 +9,7 @@
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
 
-旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库改名后由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
+旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
 
 > **发布注意**：分发名已改为 `ovo-lab`。tag 会先跑完整测试并创建 GitHub Release；PyPI 发布默认关闭，需先在 PyPI 创建 `ovo-lab` 项目、配置 trusted publisher，再把仓库变量 `PUBLISH_PYPI` 设为 `true`。旧的 `ovo-acceptance` 分发停在 0.3.x，不自动升级。`ovo-acceptance` CLI 与 `ovo_acceptance` 包名保持不变。
 
