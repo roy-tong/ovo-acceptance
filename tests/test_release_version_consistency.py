@@ -31,14 +31,14 @@ VERSION_SOURCES = {
     "askovo": "Askovo/VERSION",
     "growovo": "Growovo/代码仓库/Growovo/pyproject.toml",
     "verovo": "Verovo/代码仓库/healthcheck/verovo_healthcheck/__init__.py",
-    "topicovo": "Topicovo/pyproject.toml",
+    "folovo": "Folovo/pyproject.toml",
 }
 
 CHANGELOGS = {
     "askovo": "Askovo/CHANGELOG.md",
     "growovo": "Growovo/代码仓库/Growovo/CHANGELOG.md",
     "verovo": "Verovo/代码仓库/CHANGELOG.md",
-    "topicovo": "Topicovo/CHANGELOG.md",
+    "folovo": "Folovo/CHANGELOG.md",
 }
 
 #: 参与扫描的现行对外面（相对族根）。
@@ -64,17 +64,17 @@ SURFACES = (
     "website/growovo/en.html",
     "website/verovo/index.html",
     "website/verovo/en.html",
-    "website/topicovo/index.html",
-    "website/topicovo/en.html",
+    "website/folovo/index.html",
+    "website/folovo/en.html",
     "website/llms.txt",
     "website/README.md",
-    "Topicovo/README.md",
-    "Topicovo/README.zh-CN.md",
-    "Topicovo/llms.txt",
+    "Folovo/README.md",
+    "Folovo/README.zh-CN.md",
+    "Folovo/llms.txt",
 )
 
-#: Topicovo has no PyPI package yet; it installs from a Git tag.
-TOPICOVO_TAG_RE = re.compile(r"Topicovo\.git@v(\d+\.\d+\.\d+)")
+#: Folovo has no PyPI package yet; it installs from a Git tag.
+FOLOVO_TAG_RE = re.compile(r"Folovo\.git@v(\d+\.\d+\.\d+)")
 
 #: 扫到的面少于这个数说明路径写错，不要静默通过。
 MIN_EXPECTED_SURFACES = 15
@@ -173,32 +173,32 @@ class VersionSurfacesAgreeTest(unittest.TestCase):
         self.assertGreater(checked, 0, "官网复制按钮的版本没扫到")
         self.assertEqual([], wrong, "复制串与已发布版本不一致：\n  " + "\n  ".join(wrong))
 
-    def test_topicovo_tag_pins_match_the_shipped_version(self):
-        version = self.versions.get("topicovo")
+    def test_folovo_tag_pins_match_the_shipped_version(self):
+        version = self.versions.get("folovo")
         if not version:
-            self.skipTest("Topicovo 不在版本正本里")
+            self.skipTest("Folovo 不在版本正本里")
         checked, wrong = 0, []
         for relative in self.present:
-            for pinned in TOPICOVO_TAG_RE.findall(_read(relative)):
+            for pinned in FOLOVO_TAG_RE.findall(_read(relative)):
                 checked += 1
                 if pinned != version:
                     wrong.append("%s: v%s（已发布 v%s）" % (relative, pinned, version))
-        self.assertGreater(checked, 0, "一条 Topicovo Git tag 安装命令都没扫到")
-        self.assertEqual([], wrong, "Topicovo 安装 tag 与已发布版本不一致：\n  " + "\n  ".join(wrong))
+        self.assertGreater(checked, 0, "一条 Folovo Git tag 安装命令都没扫到")
+        self.assertEqual([], wrong, "Folovo 安装 tag 与已发布版本不一致：\n  " + "\n  ".join(wrong))
 
-    def test_topicovo_stays_preview_only(self):
-        if "topicovo" not in self.versions:
-            self.skipTest("Topicovo 不在版本正本里")
+    def test_folovo_stays_preview_only(self):
+        if "folovo" not in self.versions:
+            self.skipTest("Folovo 不在版本正本里")
         tools_path = FAMILY / "website" / "agent-tools.json"
         if not tools_path.exists():
             self.skipTest("agent-tools.json 不在")
         doc = json.loads(tools_path.read_text(encoding="utf-8"))
-        row = (doc.get("products") or {}).get("topicovo") or {}
+        row = (doc.get("products") or {}).get("folovo") or {}
         installation = row.get("installation") or {}
-        self.assertIn("preview", installation, "agent-tools.json 没有 Topicovo 的 preview 安装命令")
+        self.assertIn("preview", installation, "agent-tools.json 没有 Folovo 的 preview 安装命令")
         self.assertNotIn(
             "stable", installation,
-            "Topicovo 仍是 early preview，不能出现在 stable 渠道（v%s）" % self.versions["topicovo"])
+            "Folovo 仍是 early preview，不能出现在 stable 渠道（v%s）" % self.versions["folovo"])
 
     def test_versions_json_and_agent_tools_agree(self):
         versions_path = FAMILY / "website" / "versions.json"
@@ -208,7 +208,7 @@ class VersionSurfacesAgreeTest(unittest.TestCase):
             for product, version in self.versions.items():
                 block = doc["products"].get(product)
                 if block is None:
-                    if product == "topicovo":
+                    if product == "folovo":
                         continue
                     self.fail("versions.json 缺 %s" % product)
                 for channel in ("stable", "preview"):
