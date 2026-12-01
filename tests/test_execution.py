@@ -32,5 +32,49 @@ class PlatformExecutionTest(unittest.TestCase):
             execution.select([], ["teleport"])
 
 
+class ProductRankTest(unittest.TestCase):
+    """产品用实测证据给的 rank 优先于家族默认偏好；家族层不替产品判定谁能跑。"""
+
+    def test_product_rank_beats_family_preference(self):
+        profiles = [
+            execution.profile("api", "official_api", "x", ["publish"], rank=2),
+            execution.profile("attach", "browser_attested", "x", ["publish"], rank=0),
+            execution.profile("cdp", "browser_attested", "x", ["publish"], rank=1),
+        ]
+        got = execution.select(profiles, ["publish"])
+        self.assertEqual("attach", got["selected"]["adapter_id"])
+        self.assertEqual(["cdp", "api"], [row["adapter_id"] for row in got["fallbacks"]])
+        self.assertEqual("product-ranked", got["ordering"])
+
+    def test_family_preference_applies_only_without_rank(self):
+        profiles = [execution.profile("browser", "browser_attested", "x", ["publish"]),
+                    execution.profile("api", "official_api", "x", ["publish"])]
+        got = execution.select(profiles, ["publish"])
+        self.assertEqual("api", got["selected"]["adapter_id"])
+        self.assertEqual("family-default", got["ordering"])
+
+    def test_ranked_adapters_come_before_unranked_ones(self):
+        # 只有部分适配器带 rank 时，带 rank 的按产品顺序排在前面，
+        # 其余仍按家族偏好排——不把「没 rank」当成 rank 0。
+        profiles = [
+            execution.profile("api", "official_api", "x", ["publish"]),
+            execution.profile("attach", "browser_attested", "x", ["publish"], rank=5),
+        ]
+        got = execution.select(profiles, ["publish"])
+        self.assertEqual("attach", got["selected"]["adapter_id"])
+        self.assertEqual(["api"], [row["adapter_id"] for row in got["fallbacks"]])
+
+    def test_rank_is_absent_unless_a_product_gives_one(self):
+        plain = execution.profile("api", "official_api", "x", ["search"])
+        self.assertNotIn("rank", plain)
+
+    def test_selection_counts_every_declared_adapter(self):
+        profiles = [execution.profile("api", "official_api", "x", ["search"]),
+                    execution.profile("browser", "browser_attested", "x", ["publish"])]
+        got = execution.select(profiles, ["search"])
+        self.assertEqual(2, got["considered"])  # 不能执行的也计入声明总数
+        self.assertEqual("api", got["selected"]["adapter_id"])
+
+
 if __name__ == "__main__":
     unittest.main()
