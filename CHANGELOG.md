@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 — 2026-12-01
+
+### Fixed
+
+- Install the current package before the release workflow's open-source document smoke. The 0.6.0 tag remains immutable; its failed backend job is retained, and 0.6.1 is the release replacement. Runtime behavior is unchanged.
+
 ## 0.6.0 — 2026-12-01
 
 ### Added
