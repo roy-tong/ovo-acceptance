@@ -11,6 +11,10 @@ CATEGORIES = (
     "context_failure", "data_failure", "execution_failure", "recovery_failure",
     "intelligence_failure", "delivery_failure", "intervention_failure", "value_failure",
 )
+ATTRIBUTIONS = (
+    "requirements", "host", "professional_knowledge", "context",
+    "tool", "permission", "harness", "product_design",
+)
 EFFORT_FIELDS = ("total_minutes", "authorization_minutes",
                  "business_input_minutes", "product_issue_minutes")
 
@@ -64,6 +68,12 @@ def summarize(document):
         if run_id in real_ids:
             taxonomy[failure["category"]] += 1
 
+    attribution_counts = {category: 0 for category in ATTRIBUTIONS}
+    for run in real:
+        attribution = run.get("failure_attribution")
+        if attribution:
+            attribution_counts[attribution["category"]] += 1
+
     outcome_counts = {}
     per_case = {}
     missing_effort = 0
@@ -114,5 +124,6 @@ def summarize(document):
         },
         "human_effort_minutes": effort_totals,
         "failure_taxonomy": taxonomy,
+        "failure_attribution": attribution_counts,
         "boundary": "Human-effort records are separate observations. Synthetic runs, missing effort and missing limits never become zero-touch successes; the rate is descriptive, not causal.",
     }

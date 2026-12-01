@@ -16,7 +16,7 @@
     "run_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,80}$"},
     "case_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,80}$"},
     "arm": {"type": "string", "enum": ["product", "baseline"]},
-    "product": {"type": "string", "enum": ["askovo", "growovo", "verovo"]},
+    "product": {"type": "string", "enum": ["askovo", "growovo", "verovo", "folovo"]},
     "input_class": {"type": "string", "enum": ["real_authorized", "synthetic", "demo"]},
     "agent": {
       "type": "object",
@@ -60,6 +60,52 @@
     },
     "defect_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
     "regression_of": {"type": "string", "minLength": 3},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "commit"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "artifact_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "task_class": {"type": "string", "enum": ["historical_regression", "unseen_task", "real_business_delegation"]},
+    "preregistered": {"type": "boolean"},
+    "preregistration_ref": {"type": "string", "minLength": 1},
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency", "source_ref"],
+      "properties": {
+        "amount": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "source_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "major_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "evidence_ref"],
+        "properties": {
+          "description": {"type": "string", "minLength": 1},
+          "evidence_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "failure_attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "evidence_ref"],
+      "properties": {
+        "category": {"type": "string", "enum": ["requirements", "host", "professional_knowledge", "context", "tool", "permission", "harness", "product_design"]},
+        "evidence_ref": {"type": "string", "minLength": 1},
+        "notes": {"type": "string"}
+      }
+    },
+    "second_task_ref": {"type": "string", "minLength": 1},
     "notes": {"type": "string"}
   }
 }

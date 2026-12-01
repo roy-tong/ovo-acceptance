@@ -166,7 +166,7 @@ python3 -m ovo_acceptance model-upgrade examples/valid-model-upgrade.json --json
 python3 -m ovo_acceptance experience examples/experience-summary.json --json
 ```
 
-分母是所有已开始的真实授权运行，包括失败和高人工成功；分子只包含总人工不超过 case 上限的 `REAL_SUCCESS`。缺少耗时或上限保持未决，合成运行单列，不能变成零人工成功。人工记录区分总耗时、授权、必要业务输入和产品问题耗时。失败分类覆盖 discovery、installation、invocation、context、data、execution、recovery、intelligence、delivery、intervention 和 value。输出同时给总体与逐 case 比率、结果分布、人工耗时和失败分类，指标是描述性验收，不证明因果。
+分母是所有已开始的真实授权运行，包括失败和高人工成功；分子只包含总人工不超过 case 上限的 `REAL_SUCCESS`。缺少耗时或上限保持未决，合成运行单列，不能变成零人工成功。人工记录区分总耗时、授权、必要业务输入和产品问题耗时。体验失败分类覆盖 discovery、installation、invocation、context、data、execution、recovery、intelligence、delivery、intervention 和 value；研发归因另按 requirements、host、professional_knowledge、context、tool、permission、harness、product_design 汇总并保留证据引用。输出同时给总体与逐 case 比率、结果分布、人工耗时、失败分类和研发归因，指标是描述性验收，不证明因果。
 
 ## Problem Resolution Contract
 

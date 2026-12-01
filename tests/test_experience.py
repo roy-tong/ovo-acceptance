@@ -81,6 +81,20 @@ class ExperienceSummaryTest(unittest.TestCase):
                 "failures": [{"run_id": "run-01", "category": "unknown", "defect_id": "D1"}],
             })
 
+    def test_failure_attribution_is_summarized_for_real_runs(self):
+        attributed = run("run-01", "INCORRECT_DELIVERY")
+        attributed["failure_attribution"] = {
+            "category": "product_design",
+            "evidence_ref": "defects/D1",
+            "notes": "The workflow accepted an incomplete result.",
+        }
+        result = experience.summarize({
+            "runs": [attributed], "human_limits": {"A-E2E-01": 10},
+            "effort": {"run-01": effort(5)}, "failures": [],
+        })
+        self.assertEqual(1, result.get("failure_attribution", {}).get("product_design"))
+        self.assertEqual(0, result.get("failure_attribution", {}).get("host"))
+
     def test_cli_summarizes_example(self):
         result = subprocess.run([
             sys.executable, "-m", "ovo_acceptance", "experience",
