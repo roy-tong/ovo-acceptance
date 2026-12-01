@@ -76,7 +76,8 @@ jobs:
           - os: macos-14
             target: aarch64-apple-darwin
             python: python3
-          - os: macos-13
+          # macos-13 is retired; cross-build the Intel binary on an arm64 runner.
+          - os: macos-14
             target: x86_64-apple-darwin
             python: python3
           - os: ubuntu-latest

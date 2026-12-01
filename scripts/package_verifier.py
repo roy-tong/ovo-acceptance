@@ -58,8 +58,19 @@ def run(argv: list[str], cwd: Path | None = None) -> str:
 
 
 def package_version() -> str:
-    """The Python package version, which the Cargo version must equal."""
-    return run([sys.executable, "setup.py", "--version"], cwd=REPO).strip()
+    """The Python package version, which the Cargo version must equal.
+
+    Read the literal instead of executing ``setup.py``: the Windows runner's
+    Python has no setuptools, and importing it only to print a version string
+    is a needless environment dependency.
+    """
+    import re
+
+    text = (REPO / "setup.py").read_text(encoding="utf-8")
+    match = re.search(r'version\s*=\s*"([^"]+)"', text)
+    if not match:
+        raise SystemExit("setup.py has no version literal")
+    return match.group(1)
 
 
 def host_target() -> str:

@@ -82,20 +82,26 @@ class CompareTests(unittest.TestCase):
 
 
 class ProductVersionPinningTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.product_files = {name: path for name, path in PRODUCT_FILES.items() if path.is_file()}
+        if not self.product_files:
+            self.skipTest("产品仓库不在，跨产品版本声明不可达")
+
     def test_every_product_declares_a_range_and_current_pack_fits_it(self) -> None:
         version = pack_version()
         self.assertRegex(version, r"^\d{4}\.\d{2}\.\d{2}$")
-        missing = [name for name, path in PRODUCT_FILES.items() if declared_range(path) is None]
+        missing = [name for name, path in self.product_files.items()
+                   if declared_range(path) is None]
         self.assertEqual([], missing,
                          "产品没有声明 KNOWLEDGE_PACK_RANGE：%s" % ", ".join(missing))
-        declared = {name: declared_range(path) for name, path in PRODUCT_FILES.items()}
+        declared = {name: declared_range(path) for name, path in self.product_files.items()}
         report = compat.check(version, declared)
         self.assertEqual([], report["incompatible"],
                          "当前知识包 %s 已不在产品声明区间内，产品需要重新验证并更新声明：%s"
                          % (version, json.dumps(declared, ensure_ascii=False)))
 
     def test_declared_ranges_agree_on_a_shared_current_window(self) -> None:
-        declared = {name: declared_range(path) for name, path in PRODUCT_FILES.items()}
+        declared = {name: declared_range(path) for name, path in self.product_files.items()}
         declared = {name: value for name, value in declared.items() if value}
         self.assertTrue(declared)
         versions = {tuple(sorted(value.items())) for value in declared.values()}
