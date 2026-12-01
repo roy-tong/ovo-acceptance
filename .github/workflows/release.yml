@@ -54,6 +54,7 @@ jobs:
     if: ${{ vars.PUBLISH_PYPI == 'true' }}
     runs-on: ubuntu-latest
     needs: verify
+    environment: pypi
     permissions:
       id-token: write
     steps:
