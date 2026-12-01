@@ -16,7 +16,7 @@
   },
   "counts": {
     "module": 34,
-    "product-local": 269,
+    "product-local": 270,
     "schema": 21
   },
   "schemas": {
@@ -185,6 +185,10 @@
       "status": "product-local"
     },
     "folovo.deck/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.creative-plan/1": {
       "owner": "folovo",
       "status": "product-local"
     },

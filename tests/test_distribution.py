@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionTests(unittest.TestCase):
+    def test_release_smoke_executes_open_source_document_backends(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("open-source-backends:", workflow)
+        self.assertIn("scripts/smoke_document_backends.py", workflow)
+        self.assertIn("markitdown", workflow)
+        self.assertIn("docling", workflow)
+        self.assertIn("trafilatura", workflow)
+
     def test_installed_wheel_validates_cases_and_contracts_outside_source_tree(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

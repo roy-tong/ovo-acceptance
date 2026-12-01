@@ -1,4 +1,4 @@
-"""Document Intelligence: one parse contract for text, HTML, CSV and JSON.
+"""Document Intelligence: one parse contract with optional open-source backends.
 
 The contract is deliberately narrow: structured text, tables and provenance.
 It does not decide semantics, amounts or evidence qualification. Binary
@@ -21,7 +21,12 @@ TEXT_SUFFIXES = {".txt", ".md", ".markdown", ".log"}
 HTML_SUFFIXES = {".html", ".htm"}
 CSV_SUFFIXES = {".csv"}
 JSON_SUFFIXES = {".json", ".jsonl"}
-OPTIONAL_BACKENDS = {"markitdown": "markitdown", "docling": "docling"}
+OPTIONAL_BACKENDS = {
+    "markitdown": "markitdown",
+    "docling": "docling",
+    "trafilatura": "trafilatura",
+}
+PDF_SUFFIXES = {".pdf"}
 
 
 class DocumentError(ValueError):
@@ -123,23 +128,98 @@ def parse_json(text: str, *, source: Any = "") -> Dict[str, Any]:
                      json.dumps(value, ensure_ascii=False, indent=2))
 
 
+def _parse_markitdown(path: Path) -> Dict[str, Any]:
+    from markitdown import MarkItDown
+
+    result = MarkItDown().convert(str(path))
+    text = str(getattr(result, "text_content", "") or "")
+    if not text.strip():
+        raise DocumentError("markitdown returned no text for %s" % path)
+    title = str(getattr(result, "title", "") or path.stem)
+    return _document(path, "markitdown", title, text)
+
+
+def _parse_docling(path: Path) -> Dict[str, Any]:
+    from docling.document_converter import DocumentConverter
+
+    result = DocumentConverter().convert(str(path))
+    document = getattr(result, "document", None)
+    if document is None:
+        raise DocumentError("docling returned no document for %s" % path)
+    text = str(document.export_to_markdown())
+    if not text.strip():
+        raise DocumentError("docling returned no text for %s" % path)
+    return _document(path, "docling", path.stem, text)
+
+
+def _parse_trafilatura(path: Path, text: str) -> Dict[str, Any]:
+    import trafilatura
+
+    extracted = trafilatura.extract(
+        text, include_comments=False, include_tables=True,
+        favor_recall=True, output_format="txt")
+    if not str(extracted or "").strip():
+        raise DocumentError("trafilatura returned no article text for %s" % path)
+    fallback = parse_html(text, source=path)
+    return _document(path, "trafilatura", fallback["title"], str(extracted),
+                     fallback["tables"])
+
+
+def _choose_backend(suffix: str, installed: List[str]) -> str:
+    preferences = ("docling", "markitdown") if suffix in PDF_SUFFIXES else (
+        "trafilatura",) if suffix in HTML_SUFFIXES else ("markitdown", "docling")
+    for name in preferences:
+        if name in installed:
+            return name
+    return ""
+
+
+def parse_web(text: str, *, source: Any = "") -> Dict[str, Any]:
+    if "trafilatura" in available_backends():
+        try:
+            return _parse_trafilatura(Path(str(source or "web.html")), text)
+        except DocumentError:
+            pass
+    return parse_html(text, source=source)
+
+
 def parse(path: Path, *, backend: str = "auto") -> Dict[str, Any]:
     path = Path(path)
     if not path.is_file():
         raise DocumentError("file not found: %s" % path)
+    backend = str(backend or "auto").lower()
+    if backend != "auto" and backend not in OPTIONAL_BACKENDS:
+        raise DocumentError("unknown document backend: %s" % backend)
     suffix = path.suffix.lower()
-    text = path.read_text(encoding="utf-8", errors="replace")
-    if suffix in HTML_SUFFIXES:
-        return parse_html(text, source=path)
-    if suffix in CSV_SUFFIXES:
-        return parse_csv(text, source=path)
-    if suffix in JSON_SUFFIXES:
-        return parse_json(text, source=path)
-    if suffix in TEXT_SUFFIXES:
-        return parse_text(text, source=path, title=path.stem)
     installed = available_backends()
     if backend != "auto" and backend not in installed:
         raise DocumentError("backend %s is not installed" % backend)
-    raise DocumentError(
-        "no built-in parser for %s; install one of %s for binary documents"
-        % (suffix or path.name, ", ".join(sorted(OPTIONAL_BACKENDS)) or "markitdown/docling"))
+
+    lightweight = suffix in TEXT_SUFFIXES | HTML_SUFFIXES | CSV_SUFFIXES | JSON_SUFFIXES
+    if backend == "auto" and lightweight and not (
+            suffix in HTML_SUFFIXES and "trafilatura" in installed):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if suffix in HTML_SUFFIXES:
+            return parse_html(text, source=path)
+        if suffix in CSV_SUFFIXES:
+            return parse_csv(text, source=path)
+        if suffix in JSON_SUFFIXES:
+            return parse_json(text, source=path)
+        return parse_text(text, source=path, title=path.stem)
+
+    chosen = _choose_backend(suffix, installed) if backend == "auto" else backend
+    if not chosen:
+        raise DocumentError(
+            "no parser for %s; install one of %s for binary documents"
+            % (suffix or path.name, ", ".join(sorted(OPTIONAL_BACKENDS))))
+    if chosen == "markitdown":
+        return _parse_markitdown(path)
+    if chosen == "docling":
+        return _parse_docling(path)
+    text = path.read_text(encoding="utf-8", errors="replace")
+    try:
+        return _parse_trafilatura(path, text)
+    except DocumentError:
+        if backend == "auto":
+            return parse_html(text, source=path)
+        raise

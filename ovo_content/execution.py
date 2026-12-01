@@ -1,12 +1,9 @@
 """Platform execution capability contract: search, read, publish, reply, readback.
 
 An adapter declares what it can do and how it is authorized. Selection prefers
-official APIs, then host connectors, then external services, then attested
-browser sessions. A declaration is not a platform permission.
-
-产品可以给 ``rank``：当它用自己的实测证据（某平台 API 写入未验证、浏览器
-会话已跑通）排出的顺序和家族默认偏好不一致时，产品顺序优先，家族偏好只在
-没有 rank 的适配器之间起作用。家族层不替产品判定哪条通道真能跑。
+product evidence through ``rank``; runtime execution additionally requires an
+installed, authorized, healthy route with reliable receipts. A declaration is
+not a platform permission.
 """
 from __future__ import annotations
 
@@ -18,11 +15,16 @@ KINDS = ("official_api", "host_connector", "external_service", "browser_attested
 CAPABILITIES = ("search", "read", "publish", "reply", "readback")
 PREFERENCE = {kind: index for index, kind in enumerate(KINDS)}
 BOUNDARY = "执行能力声明不是平台许可；发布、回复与回读仍需账号授权和平台规则"
+RUNTIME_FIELDS = ("installed", "authorized", "platform_allowed", "healthy", "receipt_reliable")
 
 
 def profile(adapter_id: str, kind: str, platform: str,
             capabilities: List[str], *, permission: str = "unknown",
-            note: str = "", rank: Optional[int] = None) -> Dict[str, Any]:
+            note: str = "", rank: Optional[int] = None,
+            installed: Optional[bool] = None, authorized: Optional[bool] = None,
+            platform_allowed: Optional[bool] = None, healthy: Optional[bool] = None,
+            receipt_reliable: Optional[bool] = None,
+            cost: Optional[float] = None) -> Dict[str, Any]:
     if kind not in KINDS:
         raise ValueError("unknown adapter kind: %s" % kind)
     caps = sorted({str(cap) for cap in capabilities})
@@ -36,12 +38,36 @@ def profile(adapter_id: str, kind: str, platform: str,
            "permission": str(permission), "note": str(note),
            "boundary": BOUNDARY}
     if rank is not None:
-        # 产品给出的实测顺序；只影响候选排序，不改变能力声明本身。
         row["rank"] = int(rank)
+    runtime = {"installed": installed, "authorized": authorized,
+               "platform_allowed": platform_allowed, "healthy": healthy,
+               "receipt_reliable": receipt_reliable}
+    for key, value in runtime.items():
+        if value is not None:
+            row[key] = bool(value)
+    if cost is not None:
+        value = float(cost)
+        if value < 0:
+            raise ValueError("execution cost cannot be negative")
+        row["cost"] = value
     return row
 
 
-def select(profiles: List[Dict[str, Any]], required: List[str]) -> Dict[str, Any]:
+def _runtime_reasons(row: Dict[str, Any]) -> List[str]:
+    reasons = []
+    for key in RUNTIME_FIELDS:
+        value = row.get(key)
+        if value is False:
+            reasons.append("not_" + key)
+        elif value is not True:
+            label = {"platform_allowed": "platform_permission", "healthy": "health",
+                     "receipt_reliable": "receipt_reliability"}.get(key, key)
+            reasons.append(label + "_unknown")
+    return reasons
+
+
+def select(profiles: List[Dict[str, Any]], required: List[str], *,
+           execute: bool = False) -> Dict[str, Any]:
     wanted = {str(cap) for cap in required}
     unknown = [cap for cap in wanted if cap not in CAPABILITIES]
     if unknown:
@@ -50,7 +76,6 @@ def select(profiles: List[Dict[str, Any]], required: List[str]) -> Dict[str, Any
     ranked = any(isinstance(row.get("rank"), int) for row in capable)
 
     def order(row: Dict[str, Any]):
-        # 有 rank 的产品顺序永远排在前面；没有 rank 的按家族偏好。
         rank = row.get("rank")
         if isinstance(rank, int):
             return (0, rank, PREFERENCE.get(row.get("kind"), 99),
@@ -59,11 +84,25 @@ def select(profiles: List[Dict[str, Any]], required: List[str]) -> Dict[str, Any
                 str(row.get("adapter_id") or ""))
 
     capable.sort(key=order)
-    selected = capable[0] if capable else None
+    executable = []
+    unavailable = []
+    for row in capable:
+        reasons = _runtime_reasons(row)
+        if reasons:
+            unavailable.append({"adapter_id": str(row.get("adapter_id") or ""),
+                                "reasons": reasons})
+        else:
+            executable.append(row)
+    candidates = executable if execute else capable
+    selected = candidates[0] if candidates else None
     return {
         "schema": SELECTION_SCHEMA,
         "selected": selected,
-        "fallbacks": capable[1:],
+        "fallbacks": candidates[1:],
+        "candidates": capable,
+        "executable": executable if execute else [],
+        "unavailable": unavailable,
+        "mode": "execution" if execute else "planning",
         "missing": ([] if selected else sorted(wanted)),
         "considered": len(profiles),
         "ordering": ("product-ranked" if ranked else "family-default"),

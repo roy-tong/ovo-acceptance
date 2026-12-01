@@ -165,6 +165,7 @@ def compile_policy(request: Dict[str, Any], pack: Dict[str, Any], *,
                     if entry is not None:
                         applied.append(entry)
                 else:
+                    applied.append(_applied(rule))
                     unresolved.append({"rule_id": rule_id,
                                        "conflict": "official rule is not overridable",
                                        "needs": "owner_decision"})
