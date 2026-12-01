@@ -67,12 +67,13 @@ class AcquisitionVocabularyTest(unittest.TestCase):
         self.assertGreater(len(registry_modes()), 10)
 
     def test_product_access_bases_come_from_the_shared_vocabulary(self):
+        present = {name: path for name, path in PRODUCT_FILES.items() if path.is_file()}
+        if not present:
+            self.skipTest("产品仓库不在，跨产品词表不可达")
         modes = registry_modes()
         seen = 0
-        for product, path in PRODUCT_FILES.items():
+        for product, path in present.items():
             bases = declared_bases(path)
-            if bases is None:
-                continue  # 产品不在这台机器上：不假装验过
             self.assertTrue(bases, msg="%s 没有声明任何 ACCESS_* 常量" % product)
             for name, value in sorted(bases.items()):
                 self.assertIn(value, modes,
