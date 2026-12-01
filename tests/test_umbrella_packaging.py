@@ -24,7 +24,7 @@ class UmbrellaPackagingTest(unittest.TestCase):
         self.assertEqual(declared.group(1), ovo_acceptance.__version__)
 
     def test_both_packages_are_importable(self):
-        self.assertEqual("0.1.0", ovo_content.__version__)
+        self.assertRegex(ovo_content.__version__, r"^\d+\.\d+\.\d+$")
         self.assertTrue(hasattr(ovo_content, "load_pack"))
         self.assertTrue(hasattr(ovo_content, "compile_policy"))
 

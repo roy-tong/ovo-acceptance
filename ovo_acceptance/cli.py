@@ -13,6 +13,7 @@
   python3 -m ovo_acceptance roadmap-coverage FILE [--json]
   python3 -m ovo_acceptance scenario-coverage FILE [--json]
   python3 -m ovo_acceptance experiment-dataset --dataset-id ID --out NEW_DIR FILE...
+  python3 -m ovo_acceptance usage PATH... [--json]
   python3 -m ovo_acceptance case list|show|incidents|index|validate|replay|verify
 
 Exit codes: 0 accepted, 1 validation failed, 2 usage or unreadable input.
@@ -237,6 +238,17 @@ def _cmd_host_matrix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_host_discover(args: argparse.Namespace) -> int:
+    from . import host_matrix
+    try:
+        result = host_matrix.discover(model.load_json(Path(args.file)))
+    except (ValueError, OSError) as exc:
+        print("ERROR: %s" % exc, file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _cmd_roadmap_coverage(args: argparse.Namespace) -> int:
     from . import roadmap_coverage
     try:
@@ -355,6 +367,12 @@ def build_parser() -> argparse.ArgumentParser:
     host_parser.add_argument("--json", action="store_true")
     host_parser.set_defaults(func=_cmd_host_matrix)
 
+    discover_parser = sub.add_parser(
+        "host-discover", help="把宿主声明的搜索/浏览器/文件/连接器能力映射为运行策略")
+    discover_parser.add_argument("file", help="能力声明 JSON")
+    discover_parser.add_argument("--json", action="store_true")
+    discover_parser.set_defaults(func=_cmd_host_discover)
+
     roadmap_parser = sub.add_parser(
         "roadmap-coverage", help="汇总研发工单实现、范围决定与分级验收，不推断外部完成")
     roadmap_parser.add_argument("file", help="ovo.roadmap-work-items/1 JSON")
@@ -373,7 +391,35 @@ def build_parser() -> argparse.ArgumentParser:
     dataset_parser.add_argument("--out", required=True, help="新建或空输出目录")
     dataset_parser.add_argument("files", nargs="+", help="ovo.experiment-contract/1 JSON files")
     dataset_parser.set_defaults(func=_cmd_experiment_dataset)
+
+    usage_parser = sub.add_parser(
+        "usage", help="共享能力接线率：读 ovo.capability-usage/1 记录，给出成功率区间")
+    usage_parser.add_argument("paths", nargs="+",
+                              help="JSONL 记录文件或目录（目录读其下所有 *.jsonl）")
+    usage_parser.add_argument("--json", action="store_true")
+    usage_parser.set_defaults(func=_cmd_usage)
+
+    context_parser = sub.add_parser(
+        "skill-context", help="Skill 上下文重量：四个产品 SKILL.md 的行数/估算 token 与预算")
+    context_parser.add_argument("root", nargs="?", default=".",
+                                help="工作区根目录（含 askovo/ growovo/ verovo/ folovo/）")
+    context_parser.add_argument("--json", action="store_true")
+    context_parser.set_defaults(func=_cmd_skill_context)
     return parser
+
+
+def _cmd_skill_context(args: argparse.Namespace) -> int:
+    from . import skill_context
+
+    argv = [args.root] + (["--json"] if args.json else [])
+    return int(skill_context.main(argv))
+
+
+def _cmd_usage(args: argparse.Namespace) -> int:
+    from . import capability_report
+
+    argv = list(args.paths) + (["--json"] if args.json else [])
+    return int(capability_report.main(argv))
 
 
 def main(argv: List[str] | None = None) -> int:

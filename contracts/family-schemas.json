@@ -1,6 +1,6 @@
 {
   "schema": "ovo.family-schemas/1",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "note": "全族的文档类型（schema URI）登记表。ovo-lab/tests/test_schema_registry_coverage.py 会扫描三个产品加共同层的 Python 源码，把里头的每个 schema URI 拿来和这张表比对：代码里出现没登记的 URI 就失败，表里登记了代码里已经不用的 URI 也失败。扫的是代码，不是 example/data/测试里的产物 JSON——生产者才是权威，扫产物会让这张表每次跑分析都过期。状态只有三种：schema（contracts/ 里有 JSON Schema，由 ovo_acceptance 的校验器判）、module（定在 ovo_acceptance 的某个模块里，自带校验函数，没有独立 schema 文件）、product-local（产品自用文档类型，家族层不认识也不校验）。ovo. 前缀只属于前两种：产品自定义的文档必须用自己产品的命名空间。",
   "roots": {
     "family": "ovo-lab",
@@ -15,171 +15,11 @@
     "product-local": "产品自用，家族层不校验"
   },
   "counts": {
-    "schema": 21,
-    "module": 18,
-    "product-local": 260
+    "module": 34,
+    "product-local": 269,
+    "schema": 21
   },
   "schemas": {
-    "ovo.acceptance-record/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "acceptance-record.schema.json"
-    },
-    "ovo.agent-e2e-run/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "agent-e2e-run.schema.json"
-    },
-    "ovo.delegated-task/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "delegated-task.schema.json"
-    },
-    "ovo.escalation-record/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "escalation-record.schema.json"
-    },
-    "ovo.evidence-ledger/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "evidence-ledger.schema.json"
-    },
-    "ovo.execution-trace/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "execution-trace.schema.json"
-    },
-    "ovo.experiment-contract/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "experiment-contract.schema.json"
-    },
-    "ovo.proof-checks/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "proof-checks.schema.json"
-    },
-    "ovo.proof/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "proof.schema.json"
-    },
-    "ovo.replay-manifest/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "replay-manifest.schema.json"
-    },
-    "ovo.result-receipt/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "result-receipt.schema.json"
-    },
-    "ovo.service-capability/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "service-capability.schema.json"
-    },
-    "ovo.task-contract/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "task-contract.schema.json"
-    },
-    "ovo.task-result/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "task-result.schema.json"
-    },
-    "ovo.acceptance-bundle/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/model.py"
-    },
-    "ovo.business-scenario-catalog/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/scenario_coverage.py"
-    },
-    "ovo.business-scenario-coverage/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/scenario_coverage.py"
-    },
-    "ovo.experience-summary/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/experience.py"
-    },
-    "ovo.experiment-dataset/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/experiment_dataset.py"
-    },
-    "ovo.family-schemas/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/schema_registry.py"
-    },
-    "ovo.family-vocabulary/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/vocabulary.py"
-    },
-    "ovo.host-compatibility-result/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/host_matrix.py"
-    },
-    "ovo.host-compatibility/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/host_matrix.py"
-    },
-    "ovo.model-upgrade-result/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/model_upgrade.py"
-    },
-    "ovo.model-upgrade-test/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/model_upgrade.py"
-    },
-    "ovo.problem-resolution-result/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/resolution.py"
-    },
-    "ovo.problem-resolution/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/resolution.py"
-    },
-    "ovo.proof-validation/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/proof.py"
-    },
-    "ovo.public-proof/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/publish.py"
-    },
-    "ovo.roadmap-coverage/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/roadmap_coverage.py"
-    },
-    "ovo.roadmap-work-items/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/roadmap_coverage.py"
-    },
-    "ovo.task-template/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_acceptance/publish.py"
-    },
     "askovo.cdp-session/1": {
       "owner": "askovo",
       "status": "product-local"
@@ -260,6 +100,10 @@
       "owner": "askovo",
       "status": "product-local"
     },
+    "askovo.method-selection/1": {
+      "owner": "askovo",
+      "status": "product-local"
+    },
     "askovo.opportunity-map/1": {
       "owner": "askovo",
       "status": "product-local"
@@ -336,6 +180,22 @@
       "owner": "askovo",
       "status": "product-local"
     },
+    "folovo.capability-report/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.deck/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.host-context/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.production-plan/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
     "growovo.action-claim/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -368,6 +228,22 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.brief-handoff/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-intent/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-patterns/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.brief-route/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.business-action-plan/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -388,6 +264,10 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.campaign-brief/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.channel-efficiency/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -404,6 +284,10 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.cycle-feasibility/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.cycle-readiness/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -413,6 +297,10 @@
       "status": "product-local"
     },
     "growovo.daily-card/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.diagnosis-plan/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -624,6 +512,14 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.outreach-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.plan-feasibility/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.platform-authorization/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -633,6 +529,18 @@
       "status": "product-local"
     },
     "growovo.platform-strategy/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.policy-lifecycle/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.cycle-postmortem/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.policy-source/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -652,11 +560,23 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.product-catalog/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.product-event/1": {
       "owner": "growovo",
       "status": "product-local"
     },
     "growovo.product-feedback/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-intake/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.product-profile/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -717,6 +637,10 @@
       "status": "product-local"
     },
     "growovo.repository-intake/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.research-plan/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -812,6 +736,10 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.task-state/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.validation-plan/1": {
       "owner": "growovo",
       "status": "product-local"
@@ -844,53 +772,280 @@
       "owner": "growovo",
       "status": "product-local"
     },
-    "growovo.brief-handoff/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.acceptance-bundle/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model.py"
     },
-    "growovo.brief-intent/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.acceptance-record/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "acceptance-record.schema.json"
     },
-    "growovo.brief-patterns/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.acquisition-adapter/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/acquisition.py"
     },
-    "growovo.brief-route/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.acquisition-record/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/acquisition.py"
     },
-    "growovo.campaign-brief/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.agent-e2e-run/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "agent-e2e-run.schema.json"
     },
-    "growovo.diagnosis-plan/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.business-scenario-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/scenario_coverage.py"
     },
-    "growovo.outreach-plan/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.business-scenario-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/scenario_coverage.py"
     },
-    "growovo.product-catalog/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.capability-usage-report/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/capability_report.py"
     },
-    "growovo.product-intake/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.capability-usage-summary/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/capability_usage.py"
     },
-    "growovo.product-profile/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.capability-usage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/capability_usage.py"
     },
-    "growovo.research-plan/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.content-artifact/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "content-artifact.schema.json"
     },
-    "growovo.policy-source/1": {
-      "owner": "growovo",
-      "status": "product-local"
+    "ovo.delegated-task/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "delegated-task.schema.json"
+    },
+    "ovo.document/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/documents.py"
+    },
+    "ovo.effective-content-policy/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "effective-content-policy.schema.json"
+    },
+    "ovo.escalation-record/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "escalation-record.schema.json"
+    },
+    "ovo.evidence-ledger/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "evidence-ledger.schema.json"
+    },
+    "ovo.execution-trace/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "execution-trace.schema.json"
+    },
+    "ovo.experience-summary/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/experience.py"
+    },
+    "ovo.experiment-contract/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "experiment-contract.schema.json"
+    },
+    "ovo.experiment-dataset/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/experiment_dataset.py"
+    },
+    "ovo.experiment-two-arm/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/experiment_stats.py"
+    },
+    "ovo.family-schemas/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/schema_registry.py"
+    },
+    "ovo.family-vocabulary/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/vocabulary.py"
+    },
+    "ovo.host-capability-profile/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.host-compatibility-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.host-compatibility/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.mcp-sdk-probe/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/mcp_probe.py"
+    },
+    "ovo.model-upgrade-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model_upgrade.py"
+    },
+    "ovo.model-upgrade-test/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/model_upgrade.py"
+    },
+    "ovo.pack-compatibility/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/compat.py"
+    },
+    "ovo.platform-execution-profile/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/execution.py"
+    },
+    "ovo.platform-execution-selection/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/execution.py"
+    },
+    "ovo.platform-pack/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "platform-pack.schema.json"
+    },
+    "ovo.platform-rule/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "platform-rule.schema.json"
+    },
+    "ovo.problem-resolution-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/resolution.py"
+    },
+    "ovo.problem-resolution/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/resolution.py"
+    },
+    "ovo.proof-checks/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "proof-checks.schema.json"
+    },
+    "ovo.proof-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/proof.py"
+    },
+    "ovo.proof/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "proof.schema.json"
+    },
+    "ovo.public-proof/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/publish.py"
+    },
+    "ovo.render-profile/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/rendering.py"
+    },
+    "ovo.replay-manifest/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "replay-manifest.schema.json"
+    },
+    "ovo.result-receipt/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "result-receipt.schema.json"
+    },
+    "ovo.roadmap-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/roadmap_coverage.py"
+    },
+    "ovo.roadmap-work-items/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/roadmap_coverage.py"
+    },
+    "ovo.service-capability/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "service-capability.schema.json"
+    },
+    "ovo.skill-context-budget/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/skill_context.py"
+    },
+    "ovo.source-registry-check/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/acquisition.py"
+    },
+    "ovo.source-registry/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "source-registry.schema.json"
+    },
+    "ovo.task-contract/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "task-contract.schema.json"
+    },
+    "ovo.task-result/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "task-result.schema.json"
+    },
+    "ovo.task-template/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_acceptance/publish.py"
+    },
+    "ovo.verovo-handoff/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "verovo-handoff.schema.json"
+    },
+    "ovo.voice-capabilities/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/voice_modules.py"
+    },
+    "ovo.voice-profile/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "voice-profile.schema.json"
     },
     "verovo.agent-task-registry/1": {
       "owner": "verovo",
@@ -1192,6 +1347,14 @@
       "owner": "verovo",
       "status": "product-local"
     },
+    "verovo.telemetry-batch/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
+    "verovo.telemetry-observation/1": {
+      "owner": "verovo",
+      "status": "product-local"
+    },
     "verovo.tool-review-queue/1": {
       "owner": "verovo",
       "status": "product-local"
@@ -1206,53 +1369,6 @@
     },
     "verovo.usage-rule-map/1": {
       "owner": "verovo",
-      "status": "product-local"
-    },
-    "ovo.verovo-handoff/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "verovo-handoff.schema.json"
-    },
-    "ovo.platform-rule/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "platform-rule.schema.json"
-    },
-    "ovo.platform-pack/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "platform-pack.schema.json"
-    },
-    "ovo.voice-profile/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "voice-profile.schema.json"
-    },
-    "ovo.content-artifact/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "content-artifact.schema.json"
-    },
-    "ovo.effective-content-policy/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "effective-content-policy.schema.json"
-    },
-    "ovo.source-registry/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "source-registry.schema.json"
-    },
-    "growovo.plan-feasibility/1": {
-      "owner": "growovo",
-      "status": "product-local"
-    },
-    "growovo.task-state/1": {
-      "owner": "growovo",
-      "status": "product-local"
-    },
-    "folovo.deck/1": {
-      "owner": "folovo",
       "status": "product-local"
     }
   }

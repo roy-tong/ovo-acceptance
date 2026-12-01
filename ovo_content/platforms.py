@@ -135,7 +135,9 @@ def select(pack: Dict[str, Any], *, platform: Optional[str] = None,
             continue
         if scope and rule["scope"] != scope:
             continue
-        if intent and rule.get("intent") and intent not in rule["intent"]:
+        # 带意图的规则只在任务意图明确且匹配时生效；缺意图时不能把
+        # 产品推广与编辑洞察两套长度同时选进来。
+        if rule.get("intent") and (not intent or intent not in rule["intent"]):
             continue
         if allowed is not None and rule["kind"] not in allowed:
             continue

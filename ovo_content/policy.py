@@ -45,6 +45,16 @@ def _topic(rule_id: str) -> str:
     return ".".join(parts[2:]) if len(parts) > 2 else rule_id
 
 
+def _override_entry(rule: Dict[str, Any], override: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """把用户覆盖后的新值写回生效规则，而不是只留下一条 overridden 记录。"""
+    value = override.get("value")
+    if value is None:
+        return None
+    payload = value if isinstance(value, dict) else {"value": value}
+    return {"rule_id": rule["rule_id"], "kind": "override",
+            "source": "user_request", "value": payload}
+
+
 def _business_entries(business: Dict[str, Any]) -> List[Dict[str, Any]]:
     entries = []
     for key in ("cta_required", "product_mention", "disclosure_required"):
@@ -86,10 +96,22 @@ def _hard_conflicts(rules: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
     conflicts = []
     for (platform, topic), group in sorted(groups.items()):
         values = {_canonical(rule["value"]) for rule in group}
-        if len(values) > 1 and all(rule.get("official_limit") for rule in group):
+        if len(values) <= 1:
+            continue
+        if all(rule.get("official_limit") for rule in group):
             conflicts.append({"rule_id": group[0]["rule_id"],
                               "conflict": "%s/%s has %d incompatible official values"
                                           % (platform, topic, len(values)),
+                              "needs": "owner_decision"})
+            continue
+        # 同一层（同为 hard 或同为 official）出现不同值也是冲突；跨层
+        # 由优先级裁决，不在这里报成冲突。
+        kinds = {rule["kind"] for rule in group}
+        if len(kinds) == 1:
+            kind = next(iter(kinds))
+            conflicts.append({"rule_id": group[0]["rule_id"],
+                              "conflict": "%s/%s has %d incompatible %s values"
+                                          % (platform, topic, len(values), kind),
                               "needs": "owner_decision"})
     return conflicts
 
@@ -112,23 +134,36 @@ def compile_policy(request: Dict[str, Any], pack: Dict[str, Any], *,
     overridden: List[Dict[str, Any]] = []
     dropped: List[Dict[str, Any]] = []
     unresolved: List[Dict[str, Any]] = []
+    if not intent:
+        # 缺意图时被排除的意图规则要显式记账，不能静默少一批规则。
+        for rule in platforms.iter_rules(pack):
+            if rule["platform"] != platform or rule["scope"] != "content":
+                continue
+            if artifact_type and rule["artifact_type"] not in ("any", artifact_type):
+                continue
+            if rule.get("intent"):
+                dropped.append({"rule_id": rule["rule_id"], "reason": "intent_required"})
 
     for rule in selected:
         rule_id = rule["rule_id"]
         override = overrides.get(rule_id) or overrides.get(_topic(rule_id))
         kind = rule["kind"]
         if kind == "hard":
+            # 硬规则永远保留在生效集合里；用户尝试覆盖只记未决，不把
+            # 安全约束从 effective policy 中删掉。
+            applied.append(_applied(rule))
             if override is not None:
                 unresolved.append({"rule_id": rule_id,
                                    "conflict": "user request cannot override a hard rule",
                                    "needs": "owner_decision"})
-            else:
-                applied.append(_applied(rule))
         elif kind == "official":
             if override is not None:
                 if rule["overridable"]:
                     overridden.append({"rule_id": rule_id, "by": "user_request",
                                        "reason": override["reason"]})
+                    entry = _override_entry(rule, override)
+                    if entry is not None:
+                        applied.append(entry)
                 else:
                     unresolved.append({"rule_id": rule_id,
                                        "conflict": "official rule is not overridable",
@@ -139,6 +174,9 @@ def compile_policy(request: Dict[str, Any], pack: Dict[str, Any], *,
             if override is not None:
                 overridden.append({"rule_id": rule_id, "by": "user_request",
                                    "reason": override["reason"]})
+                entry = _override_entry(rule, override)
+                if entry is not None:
+                    applied.append(entry)
             else:
                 applied.append(_applied(rule))
         elif kind == "growth_heuristic":
@@ -162,10 +200,21 @@ def compile_policy(request: Dict[str, Any], pack: Dict[str, Any], *,
     requirements = request.get("requirements") or {}
     marketing = requirements.get("marketing")
     cta = requirements.get("cta")
+    # CTA 三态：明确要求 / 明确禁止 / 没有表达。只有明确禁止（cta=none 或
+    # 明确非营销）才覆盖业务侧的 CTA 要求；没表达时保留业务要求。
+    explicit_no_cta = marketing is False or cta == "none"
     for entry in business_entries:
-        if entry["rule_id"] == "business.cta_required" and (marketing is False or cta in (None, "", "none")):
-            overridden.append({"rule_id": entry["rule_id"], "by": "user_request",
-                               "reason": "request says this is not a marketing piece"})
+        if entry["rule_id"] == "business.cta_required" and explicit_no_cta:
+            if marketing is False and isinstance(cta, str) and cta.strip() and cta != "none":
+                unresolved.append({"rule_id": entry["rule_id"],
+                                   "conflict": "non-marketing request carries a CTA string",
+                                   "needs": "user_decision"})
+            overridden.append({
+                "rule_id": entry["rule_id"], "by": "user_request",
+                "reason": ("request says this is not a marketing piece"
+                           if marketing is False else "user explicitly set cta to none")})
+            applied.append({"rule_id": entry["rule_id"], "kind": "override",
+                            "source": "user_request", "value": {"value": False}})
             continue
         applied.append(entry)
 

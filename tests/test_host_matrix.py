@@ -66,3 +66,30 @@ class HostCompatibilityMatrixTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HostDiscoveryTest(unittest.TestCase):
+    def test_capable_host_prefers_mcp_and_host_services(self):
+        got = host_matrix.discover({
+            "skill": True, "cli": True, "mcp": True, "web_search": True,
+            "browser": True, "file_access": True, "document_render": True,
+            "scheduler": True,
+        })
+        self.assertEqual("ovo.host-capability-profile/1", got["schema"])
+        self.assertEqual("mcp", got["run_strategy"]["entry"])
+        self.assertEqual("host", got["run_strategy"]["search"])
+        self.assertEqual("host", got["run_strategy"]["browser"])
+        self.assertEqual([], got["missing"])
+
+    def test_minimal_host_falls_back_to_skill_and_product_services(self):
+        got = host_matrix.discover({"skill": True})
+        self.assertEqual("skill", got["run_strategy"]["entry"])
+        self.assertEqual("product", got["run_strategy"]["search"])
+        self.assertEqual("product_cdp", got["run_strategy"]["browser"])
+        self.assertEqual("external", got["run_strategy"]["scheduling"])
+        self.assertIn("mcp", got["missing"])
+        self.assertIn("不构成", got["boundary"])
+
+
+if __name__ == "__main__":
+    unittest.main()

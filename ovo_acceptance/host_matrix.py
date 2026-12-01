@@ -99,3 +99,36 @@ def summarize(document):
         "continuous_runtime_rule": "CAPABILITY_ONLY never becomes PASS; background_execution needs its own measured evidence",
         "boundary": "A matrix projection, not a new test run. NOT_RUN and UNSUPPORTED stay distinct. Linked agent-e2e evidence must independently satisfy fresh-session, real-input and human-acceptance rules before claiming real L3 or L4 success.",
     }
+
+
+CAPABILITY_KEYS = ("skill", "cli", "mcp", "web_search", "browser",
+                   "file_access", "document_render", "scheduler")
+DISCOVERY_SCHEMA = "ovo.host-capability-profile/1"
+
+
+def discover(observed):
+    """Project declared host capabilities into a run strategy.
+
+    This is pre-run discovery, not a compatibility result: a declared
+    capability is not measured evidence and grants no platform permission.
+    """
+    if not isinstance(observed, dict):
+        raise ValueError("observed must be an object")
+    flags = {key: bool(observed.get(key)) for key in CAPABILITY_KEYS}
+    entry = "mcp" if flags["mcp"] else ("cli" if flags["cli"] else "skill")
+    strategy = {
+        "entry": entry,
+        "professional_knowledge": "skill_on_demand",
+        "search": "host" if flags["web_search"] else "product",
+        "browser": "host" if flags["browser"] else "product_cdp",
+        "files": "host" if flags["file_access"] else "none",
+        "document_render": "host" if flags["document_render"] else "product_adapter",
+        "scheduling": "host" if flags["scheduler"] else "external",
+    }
+    return {
+        "schema": DISCOVERY_SCHEMA,
+        "observed": flags,
+        "run_strategy": strategy,
+        "missing": [key for key, value in flags.items() if not value],
+        "boundary": "能力发现只反映宿主声明；账号、授权、平台规则与真实权限仍需执行时校验，不构成本地实测证据",
+    }

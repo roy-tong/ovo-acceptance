@@ -16,7 +16,7 @@ from .policy import compile_policy
 from .research import coverage, load_registry, validate_registry
 from .voice import describe, load_local_profile, load_profile, profile_digest, validate_profile
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "CONTENT_ARTIFACT_SCHEMA", "EFFECTIVE_CONTENT_POLICY_SCHEMA",

@@ -78,22 +78,78 @@ class PolicyResolverTest(unittest.TestCase):
         record = policy.compile_policy(
             request(requirements={"marketing": False, "cta": ""}), self.pack,
             business={"cta_required": True})
-        applied = {item["rule_id"] for item in record["applied"]}
+        applied = {item["rule_id"]: item for item in record["applied"]}
         overridden = {item["rule_id"] for item in record["overridden"]}
-        self.assertNotIn("business.cta_required", applied)
+        self.assertEqual("override", applied["business.cta_required"]["kind"])
+        self.assertEqual({"value": False}, applied["business.cta_required"]["value"])
         self.assertIn("business.cta_required", overridden)
         self.assertEqual("user_request", next(item["by"] for item in record["overridden"]
                                               if item["rule_id"] == "business.cta_required"))
 
-    def test_hard_rule_cannot_be_overridden(self):
+    def test_unspecified_cta_keeps_the_business_requirement(self):
+        record = policy.compile_policy(
+            request(requirements={"marketing": True}), self.pack,
+            business={"cta_required": True})
+        applied = {item["rule_id"]: item for item in record["applied"]}
+        self.assertEqual("business_task", applied["business.cta_required"]["kind"])
+        self.assertNotIn("business.cta_required",
+                         {item["rule_id"] for item in record["overridden"]})
+
+    def test_explicit_cta_none_overrides_with_the_new_value(self):
+        record = policy.compile_policy(
+            request(requirements={"marketing": True, "cta": "none"}), self.pack,
+            business={"cta_required": True})
+        applied = {item["rule_id"]: item for item in record["applied"]}
+        self.assertEqual("override", applied["business.cta_required"]["kind"])
+        self.assertEqual({"value": False}, applied["business.cta_required"]["value"])
+
+    def test_hard_rule_stays_applied_when_override_is_refused(self):
         pack = tiny_pack([rule()])
         record = policy.compile_policy(
             request(overrides={"demo.xiaohongshu.hard.contact": {"reason": "test"}}), pack)
-        applied = {item["rule_id"] for item in record["applied"]}
+        applied = {item["rule_id"]: item for item in record["applied"]}
         unresolved = {item["rule_id"] for item in record["unresolved"]}
-        self.assertNotIn("demo.xiaohongshu.hard.contact", applied)
+        self.assertEqual("hard", applied["demo.xiaohongshu.hard.contact"]["kind"])
         self.assertIn("demo.xiaohongshu.hard.contact", unresolved)
         self.assertEqual("owner_decision", next(item["needs"] for item in record["unresolved"]))
+
+    def test_override_value_is_written_into_effective_rules(self):
+        editorial = rule(rule_id="demo.xiaohongshu.limit.body",
+                         kind="editorial_default", value={"min": 300, "max": 700},
+                         overridable=True)
+        record = policy.compile_policy(
+            request(overrides={"demo.xiaohongshu.limit.body": {
+                "reason": "shorter", "value": {"max": 500}}}), tiny_pack([editorial]))
+        applied = {item["rule_id"]: item for item in record["applied"]}
+        self.assertEqual("override", applied["demo.xiaohongshu.limit.body"]["kind"])
+        self.assertEqual({"max": 500}, applied["demo.xiaohongshu.limit.body"]["value"])
+        self.assertIn("demo.xiaohongshu.limit.body",
+                      {item["rule_id"] for item in record["overridden"]})
+
+    def test_missing_intent_drops_intent_scoped_rules(self):
+        record = policy.compile_policy(request(intent=""), self.pack)
+        applied = {item["rule_id"] for item in record["applied"]}
+        dropped = {item["rule_id"]: item["reason"] for item in record["dropped"]}
+        self.assertNotIn("folovo.xiaohongshu.limit.body", applied)
+        self.assertEqual("intent_required", dropped["folovo.xiaohongshu.limit.body"])
+        self.assertIn("growovo.xiaohongshu.limit.body", applied)
+
+    def test_same_kind_constraint_conflict_is_flagged(self):
+        one = rule(rule_id="demo.xiaohongshu.official.contact", kind="official",
+                   value={"level": "error"}, overridable=True, official_limit=False)
+        two = rule(rule_id="other.xiaohongshu.official.contact", kind="official",
+                   value={"level": "warning"}, overridable=True, official_limit=False)
+        record = policy.compile_policy(request(), tiny_pack([one, two]))
+        self.assertEqual(1, len(record["unresolved"]))
+        self.assertEqual("owner_decision", record["unresolved"][0]["needs"])
+
+    def test_cross_layer_constraint_difference_is_not_a_conflict(self):
+        hard = rule(rule_id="demo.xiaohongshu.contact", kind="hard",
+                    value={"forbidden": True})
+        official = rule(rule_id="other.xiaohongshu.contact", kind="official",
+                        value={"level": "error"})
+        record = policy.compile_policy(request(), tiny_pack([hard, official]))
+        self.assertEqual([], record["unresolved"])
 
     def test_growth_heuristic_is_dropped_unless_requested(self):
         growth = rule(rule_id="demo.xiaohongshu.growth.cadence",
