@@ -7,10 +7,13 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+# Tracks the `ovo-lab` package version in ../../../setup.py, because a release
+# of this binary claims byte-identical answers to one specific package version.
+# `crates/ovo-verify-core/tests/version.rs` fails when the two drift apart.
+version = "0.4.2"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/roy-tong/ovo-acceptance"
+repository = "https://github.com/roy-tong/ovo-lab"
 
 [workspace.dependencies]
 ovo-verify-core = { path = "crates/ovo-verify-core" }

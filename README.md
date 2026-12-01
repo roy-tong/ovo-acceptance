@@ -8,6 +8,7 @@
 | `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记 |
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
+| `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（464 条一致性向量） |
 
 旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
 

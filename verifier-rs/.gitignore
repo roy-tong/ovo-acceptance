@@ -1,5 +1,7 @@
 target/
-Cargo.lock
 conformance/out/
+dist/
 
+# web/pkg/ is built, not committed. The wasm package that ships lives inside
+# the release zip produced by scripts/package_verifier.py.
 web/pkg/

@@ -244,13 +244,15 @@ function renderChecks(checks) {
         <td class="code">${escapeText(check.check_id ?? "")}</td>
         <td>${escapeText(check.level ?? "")}</td>
         <td>${escapeText(check.status ?? "")}</td>
-        <td>${escapeText(check.claim ?? "")}</td>
+        <td>${escapeText(check.claim ?? "")}${
+          check.reason ? `<br><small class="empty">${escapeText(check.reason)}</small>` : ""
+        }</td>
       </tr>`
     )
     .join("");
   return `<h2>检查项</h2>
     <table>
-      <thead><tr><th>检查</th><th>等级</th><th>状态</th><th>主张</th></tr></thead>
+      <thead><tr><th>检查</th><th>等级</th><th>状态</th><th>主张 / 原因</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }

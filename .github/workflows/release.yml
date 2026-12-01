@@ -50,6 +50,138 @@ jobs:
           /tmp/ovo-lab-wheel/bin/python -m ovo_content platforms validate
           /tmp/ovo-lab-wheel/bin/python -c 'from ovo_acceptance import model; assert model.load_schema("task_result").get("$id") == "ovo.task-result/1"'
 
+  rust:
+    # The verifier ships in the same release and carries the same version, so it
+    # is gated here rather than in its own workflow: a tag must not produce
+    # binaries that disagree with the package the tag names.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: verifier-rs
+      - name: Parity with the Python verifier
+        working-directory: verifier-rs
+        run: cargo test --workspace
+
+  binaries:
+    needs: rust
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            target: aarch64-apple-darwin
+            python: python3
+          - os: macos-13
+            target: x86_64-apple-darwin
+            python: python3
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            python: python3
+          # Static, so the download runs on any distribution rather than only
+          # on one whose glibc is at least as new as this runner's.
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            python: python3
+            apt: musl-tools
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            python: python3
+            apt: gcc-aarch64-linux-gnu
+            linker: aarch64-linux-gnu-gcc
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            python: python
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: verifier-rs
+          key: ${{ matrix.target }}
+      - name: Cross linker
+        if: matrix.apt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ${{ matrix.apt }}
+      - name: Point cargo at the cross linker
+        if: matrix.linker
+        run: echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=${{ matrix.linker }}" >> "$GITHUB_ENV"
+      - name: Package
+        run: ${{ matrix.python }} scripts/package_verifier.py cli --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cli-${{ matrix.target }}
+          path: verifier-rs/dist/*
+          if-no-files-found: error
+
+  web:
+    needs: rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: verifier-rs
+          key: wasm
+      - name: Install the wasm-bindgen CLI the lockfile expects
+        run: |
+          VERSION="$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import package_verifier as p; print(p.locked_wasm_bindgen())')"
+          echo "wasm-bindgen $VERSION"
+          cargo install wasm-bindgen-cli --version "$VERSION" --locked
+      - name: Package
+        run: python3 scripts/package_verifier.py wasm
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: web
+          path: verifier-rs/dist/*
+          if-no-files-found: error
+
+  release-assets:
+    # Title says what happened; the checksums say whether the bytes are the ones
+    # this run built. Both are needed: a signature proves who built it, a digest
+    # proves what that someone built.
+    needs: [github-release, binaries, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: "*"
+          merge-multiple: true
+          path: dist
+      - name: Merge the per-artifact checksums into one file
+        run: |
+          set -euo pipefail
+          cd dist
+          ls -l
+          cat ./*.sha256 | sort -k2 > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          # One canonical checksum file ships; the sidecars were its input.
+          rm -f ./*.sha256
+          cat SHA256SUMS
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          gh release upload "$TAG" dist/* --clobber --repo "${{ github.repository }}"
+
   pypi-publish:
     if: ${{ vars.PUBLISH_PYPI == 'true' }}
     runs-on: ubuntu-latest

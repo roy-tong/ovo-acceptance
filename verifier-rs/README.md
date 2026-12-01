@@ -76,6 +76,42 @@ cargo run -p ovo-verify-cli -- bundle examples/valid-bundle.json
 cargo run -p ovo-verify-cli -- proof path/to/proof-bundle
 ```
 
+## Installing
+
+Prebuilt binaries are attached to each `v*` release of `ovo-lab`. Nothing needs
+to be installed first — the binary is statically linked against the Rust
+standard library and carries its contract schemas inside itself:
+
+```bash
+curl -LO https://github.com/roy-tong/ovo-lab/releases/latest/download/SHA256SUMS
+curl -LO https://github.com/roy-tong/ovo-lab/releases/latest/download/ovo-verify-0.4.2-aarch64-apple-darwin.tar.gz
+shasum -a 256 -c SHA256SUMS --ignore-missing
+tar xzf ovo-verify-0.4.2-aarch64-apple-darwin.tar.gz
+./ovo-verify-0.4.2-aarch64-apple-darwin/ovo-verify --version
+```
+
+Replace the archive name with the one for your platform: `aarch64-apple-darwin`,
+`x86_64-apple-darwin`, `x86_64-unknown-linux-gnu`,
+`x86_64-unknown-linux-musl` (static, any distribution),
+`aarch64-unknown-linux-gnu`, `x86_64-pc-windows-msvc` (`.zip`). Every archive
+holds the binary, this README, the licence and a `MANIFEST.txt` naming the
+version, target and commit it was built from.
+
+`--ignore-missing` is not decoration: `SHA256SUMS` lists every platform, and
+without it `-c` fails on the archives you deliberately did not download.
+
+From a checkout, if you would rather build it:
+
+```bash
+cargo install --path verifier-rs/crates/ovo-verify-cli
+```
+
+A release of this binary makes one claim — *this build answers exactly what
+`ovo-lab` X answers* — so the two versions are not independent. The Cargo
+version tracks `setup.py`, and `crates/ovo-verify-core/tests/version.rs` fails
+the build when they drift apart, which is why `cargo test` gates the release
+rather than running after it.
+
 ## The browser module
 
 ```bash
@@ -124,6 +160,12 @@ It cannot be opened as a `file://` URL: ES modules and `fetch` for the `.wasm`
 both need an origin. Nothing on the page talks to a server — after the module
 loads, the Network panel stays quiet, which is the point.
 
+Checked in a browser, not assumed: a five-file proof bundle dropped through the
+page's real handler returns `PASS` with the same findings, in the same order, as
+the CLI on the same directory; a bundle with a caught check returns `EXPIRED`
+and shows the check's `reason`. The only requests the page makes are for itself,
+the JS glue and the `.wasm`, all same-origin.
+
 ## Testing
 
 ```bash
@@ -152,6 +194,30 @@ around them still is. A schema finding keeps its `bundle.json is not valid
 JSON: ` prefix; a `trace.jsonl` syntax error, where Python reports the parser's
 message with no prefix of its own, reduces to the placeholder alone.
 
+## Releasing
+
+One script builds both artifacts, and CI runs that script rather than
+reimplementing it — the bytes a user downloads are the bytes
+`scripts/package_verifier.py` produces:
+
+```bash
+python3 scripts/package_verifier.py cli                      # host target
+python3 scripts/package_verifier.py cli --target X           # cross build
+python3 scripts/package_verifier.py wasm                     # browser zip
+```
+
+Pushing a tag `v*` runs `.github/workflows/release.yml`, which tests the Rust
+workspace, cross-builds six targets, builds the browser zip, and attaches
+everything plus a merged `SHA256SUMS` to the GitHub Release. Each job writes a
+`.sha256` sidecar beside its own artifact and the release job concatenates them,
+so two parallel builds never write the same checksum file.
+
+The archives are reproducible: entries are sorted, timestamps pinned to the
+epoch (`gzip` included), ownership zeroed and modes fixed. Rebuilding from the
+same commit yields the same digest — checked by building the tarball twice and
+comparing bytes, which is the only way a published checksum says anything about
+the thing you just downloaded.
+
 ## Status
 
 - Every error code the Python verifier can raise has a recorded vector; the
@@ -161,6 +227,28 @@ message with no prefix of its own, reduces to the placeholder alone.
 - `web/verify.html` is a local page, not a published one. Promoting it to
   `website/` would mean committing the built `.wasm` and its JS glue to the
   marketing site, which is a publishing decision rather than an engineering one.
-- Start-up cost of the Python CLI (roughly half a second, mostly imports) is
-  what makes the browser path feel instant: verification itself is sub-millisecond
-  on the examples in this repository, in both languages.
+  The package is 338 KB after `wasm-bindgen`, built with `strip = true`.
+
+### Measured, not estimated
+
+Both CLIs on the same inputs, 15 runs each, median wall clock, macOS/arm64,
+Python 3.9.6, `cargo build --release`:
+
+| | Python | Rust |
+| --- | --- | --- |
+| `proof` on a passing bundle | 31.6 ms | 4.4 ms |
+| `proof` on a bundle with four findings | 30.4 ms | 2.8 ms |
+| `bundle` on `examples/valid-bundle.json` | 32.0 ms | 2.6 ms |
+
+That is 7–12×, and almost all of it is interpreter start-up: bare `python3 -c
+pass` is 13.6 ms and `import ovo_acceptance` costs another 11 ms before a single
+byte is read. An earlier version of this file claimed "roughly half a second of
+imports"; measured here it is 31 ms. The honest version of the argument is that
+the Python CLI costs about 30 ms and the Rust one about 3 ms — the Rust port
+buys a startup that does not care how the user got there, which is what makes it
+usable from a keystroke and in a browser, not a transformation of throughput.
+
+`wasm-bindgen` warns that the `target_features` section is missing because the
+release profile strips it. The consequence is only that the glue targets
+baseline WebAssembly instead of exploiting newer features; the module is
+checked in browsers by loading it, not by trusting that warning either way.
