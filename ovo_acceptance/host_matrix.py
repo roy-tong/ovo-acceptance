@@ -5,7 +5,7 @@ import copy
 
 SCHEMA = "ovo.host-compatibility/1"
 RESULT_SCHEMA = "ovo.host-compatibility-result/1"
-PRODUCTS = ("askovo", "growovo", "verovo")
+PRODUCTS = ("askovo", "growovo", "verovo", "folovo")
 CAPABILITIES = ("skill_discovery", "cli_install_execute", "mcp_call", "high_level_task",
                 "file_data_access", "multi_session_recovery", "background_execution",
                 "natural_language_delivery")
@@ -28,7 +28,7 @@ def _validate(document):
             if not str(row.get(key) or "").strip():
                 raise ValueError("host observation.%s is required" % key)
         if row.get("product") not in PRODUCTS:
-            raise ValueError("host observation product must be askovo, growovo or verovo")
+            raise ValueError("host observation product must be one of %s" % ", ".join(PRODUCTS))
         if row["capability"] not in CAPABILITIES:
             raise ValueError("host capability is not registered")
         if row["status"] not in STATUSES:
@@ -106,28 +106,86 @@ CAPABILITY_KEYS = ("skill", "cli", "mcp", "web_search", "browser",
 DISCOVERY_SCHEMA = "ovo.host-capability-profile/1"
 
 
-def discover(observed):
-    """Project declared host capabilities into a run strategy.
+def _boolean(value, default=False):
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in ("true", "1", "yes"):
+            return True
+        if text in ("false", "0", "no", ""):
+            return False
+    if isinstance(value, (int, float)) and value in (0, 1):
+        return bool(value)
+    raise ValueError("host capability values must be booleans or state objects")
 
-    This is pre-run discovery, not a compatibility result: a declared
-    capability is not measured evidence and grants no platform permission.
+
+def _capability(value):
+    if not isinstance(value, dict):
+        declared = _boolean(value, False)
+        available = declared
+        authorized = None
+        proven = False
+    else:
+        declared = _boolean(value.get("declared"), False)
+        available_value = value.get("available")
+        available = _boolean(available_value, declared) if available_value is not None else declared
+        authorized_value = value.get("authorized")
+        authorized = (_boolean(authorized_value, False)
+                      if authorized_value is not None else None)
+        proven = _boolean(value.get("proven"), False)
+    usable = available is True and authorized is not False
+    if usable and proven:
+        state = "proven"
+    elif usable and authorized is True:
+        state = "authorized"
+    elif usable:
+        state = "available"
+    elif declared:
+        state = "declared"
+    else:
+        state = "unknown"
+    return {"declared": declared, "available": available,
+            "authorized": authorized, "proven": bool(usable and proven),
+            "state": state, "usable": usable}
+
+
+def discover(observed, product_capabilities=None):
+    """Project declared, available, authorized and proven capabilities.
+
+    Boolean input remains a compact declared+available declaration. State
+    objects make authorization and real proof explicit. Missing product
+    adapters stay unavailable instead of becoming imaginary fallbacks.
     """
     if not isinstance(observed, dict):
         raise ValueError("observed must be an object")
-    flags = {key: bool(observed.get(key)) for key in CAPABILITY_KEYS}
-    entry = "mcp" if flags["mcp"] else ("cli" if flags["cli"] else "skill")
+    capabilities = {key: _capability(observed.get(key, False)) for key in CAPABILITY_KEYS}
+    flags = {key: value["usable"] for key, value in capabilities.items()}
+    product_capabilities = product_capabilities or {}
+    product = {key: _capability(value) for key, value in product_capabilities.items()}
+    entry = "mcp" if flags["mcp"] else ("cli" if flags["cli"] else (
+        "skill" if flags["skill"] else "none"))
+
+    def fallback(name):
+        return bool((product.get(name) or {}).get("usable"))
+
     strategy = {
         "entry": entry,
-        "professional_knowledge": "skill_on_demand",
-        "search": "host" if flags["web_search"] else "product",
-        "browser": "host" if flags["browser"] else "product_cdp",
+        "professional_knowledge": "skill_on_demand" if flags["skill"] else "none",
+        "search": "host" if flags["web_search"] else ("product" if fallback("web_search") else "none"),
+        "browser": "host" if flags["browser"] else ("product_cdp" if fallback("browser_cdp") else "none"),
         "files": "host" if flags["file_access"] else "none",
-        "document_render": "host" if flags["document_render"] else "product_adapter",
-        "scheduling": "host" if flags["scheduler"] else "external",
+        "document_render": "host" if flags["document_render"] else (
+            "product_adapter" if fallback("document_render") else "none"),
+        "scheduling": "host" if flags["scheduler"] else (
+            "external" if fallback("external_scheduler") else "none"),
     }
     return {
         "schema": DISCOVERY_SCHEMA,
         "observed": flags,
+        "capabilities": capabilities,
         "run_strategy": strategy,
         "missing": [key for key, value in flags.items() if not value],
         "boundary": "能力发现只反映宿主声明；账号、授权、平台规则与真实权限仍需执行时校验，不构成本地实测证据",

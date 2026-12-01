@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0 — 2026-12-01
+
+### Added
+
+- **Executable shared capabilities.** MarkItDown, Docling and Trafilatura adapters now execute real DOCX/PDF/HTML parsing; binary files are no longer read as UTF-8 before backend selection. Bounded web/RSS/JSON acquisition produces provenance records and is consumed by product runtimes.
+- **Runtime-aware execution selection.** Products keep rank precedence while execution mode filters installation, authorization, platform allowance, health and receipt reliability. Planning candidates remain distinct from executable routes.
+- **Host capability states and My Voice modules.** Folovo joins the compatibility matrix; capabilities separate declared/available/authorized/proven. My Voice loads four independently versioned modules from `manifest.json`, not filename guesses.
+
+### Fixed
+
+- An attempted override of a non-overridable official rule leaves the original rule in `applied` and records the conflict separately.
+
+### Verification
+
+- 318 tests and installed-wheel validation pass; release CI executes real DOCX/PDF/HTML through the optional backends. Shared execution does not grant platform permission or prove business outcomes.
+
 ## 0.5.1 — 2026-12-01
 
 ### Added

@@ -113,6 +113,19 @@ class PolicyResolverTest(unittest.TestCase):
         self.assertIn("demo.xiaohongshu.hard.contact", unresolved)
         self.assertEqual("owner_decision", next(item["needs"] for item in record["unresolved"]))
 
+    def test_non_overridable_official_rule_stays_applied_when_override_is_refused(self):
+        official = rule(kind="official", overridable=False,
+                        rule_id="demo.xiaohongshu.official.contact")
+        record = policy.compile_policy(
+            request(overrides={"demo.xiaohongshu.official.contact": {
+                "reason": "test", "value": {"forbidden": False}}}), tiny_pack([official]))
+        applied = {item["rule_id"]: item for item in record["applied"]}
+        self.assertEqual("official", applied["demo.xiaohongshu.official.contact"]["kind"])
+        self.assertEqual({"forbidden": True},
+                         applied["demo.xiaohongshu.official.contact"]["value"])
+        self.assertIn("demo.xiaohongshu.official.contact",
+                      {item["rule_id"] for item in record["unresolved"]})
+
     def test_override_value_is_written_into_effective_rules(self):
         editorial = rule(rule_id="demo.xiaohongshu.limit.body",
                          kind="editorial_default", value={"min": 300, "max": 700},

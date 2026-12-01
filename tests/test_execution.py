@@ -68,6 +68,33 @@ class ProductRankTest(unittest.TestCase):
         plain = execution.profile("api", "official_api", "x", ["search"])
         self.assertNotIn("rank", plain)
 
+    def test_execution_skips_candidates_that_are_not_installed_or_authorized(self):
+        profiles = [
+            execution.profile("ranked", "official_api", "x", ["publish"], rank=0,
+                              installed=False, authorized=True, platform_allowed=True,
+                              healthy=True, receipt_reliable=True),
+            execution.profile("working", "browser_attested", "x", ["publish"], rank=1,
+                              installed=True, authorized=True, platform_allowed=True,
+                              healthy=True, receipt_reliable=True),
+        ]
+        planned = execution.select(profiles, ["publish"])
+        self.assertEqual("ranked", planned["selected"]["adapter_id"])
+        self.assertEqual([], planned["executable"])
+        got = execution.select(profiles, ["publish"], execute=True)
+        self.assertEqual("working", got["selected"]["adapter_id"])
+        self.assertEqual(["working"], [row["adapter_id"] for row in got["executable"]])
+        self.assertEqual("not_installed", got["unavailable"][0]["reasons"][0])
+
+    def test_execution_refuses_unknown_health_and_receipts(self):
+        row = execution.profile("api", "official_api", "x", ["publish"],
+                                installed=True, authorized=True, platform_allowed=True)
+        got = execution.select([row], ["publish"], execute=True)
+        self.assertIsNone(got["selected"])
+        self.assertEqual(["publish"], got["missing"])
+        reasons = got["unavailable"][0]["reasons"]
+        self.assertIn("health_unknown", reasons)
+        self.assertIn("receipt_reliability_unknown", reasons)
+
     def test_selection_counts_every_declared_adapter(self):
         profiles = [execution.profile("api", "official_api", "x", ["search"]),
                     execution.profile("browser", "browser_attested", "x", ["publish"])]

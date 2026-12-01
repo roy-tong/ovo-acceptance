@@ -81,14 +81,45 @@ class HostDiscoveryTest(unittest.TestCase):
         self.assertEqual("host", got["run_strategy"]["browser"])
         self.assertEqual([], got["missing"])
 
-    def test_minimal_host_falls_back_to_skill_and_product_services(self):
+    def test_minimal_host_does_not_invent_product_services(self):
         got = host_matrix.discover({"skill": True})
         self.assertEqual("skill", got["run_strategy"]["entry"])
-        self.assertEqual("product", got["run_strategy"]["search"])
-        self.assertEqual("product_cdp", got["run_strategy"]["browser"])
-        self.assertEqual("external", got["run_strategy"]["scheduling"])
+        self.assertEqual("none", got["run_strategy"]["search"])
+        self.assertEqual("none", got["run_strategy"]["browser"])
+        self.assertEqual("none", got["run_strategy"]["scheduling"])
         self.assertIn("mcp", got["missing"])
         self.assertIn("不构成", got["boundary"])
+
+    def test_no_entry_and_no_skill_stay_unavailable(self):
+        got = host_matrix.discover({})
+        self.assertEqual("none", got["run_strategy"]["entry"])
+        self.assertEqual("none", got["run_strategy"]["professional_knowledge"])
+        self.assertIn("skill", got["missing"])
+
+    def test_false_string_is_not_an_available_capability(self):
+        got = host_matrix.discover({"skill": "false", "cli": "false"})
+        self.assertFalse(got["observed"]["skill"])
+        self.assertFalse(got["observed"]["cli"])
+        self.assertEqual("none", got["run_strategy"]["entry"])
+
+    def test_capability_states_separate_declaration_availability_authorization_and_proof(self):
+        got = host_matrix.discover({
+            "skill": {"declared": True, "available": True, "authorized": True, "proven": True},
+            "mcp": {"declared": True, "available": True, "authorized": False, "proven": False},
+            "cli": {"declared": True, "available": False, "authorized": True, "proven": False},
+        })
+        self.assertEqual("skill", got["run_strategy"]["entry"])
+        self.assertEqual("declared", got["capabilities"]["mcp"]["state"])
+        self.assertEqual("declared", got["capabilities"]["cli"]["state"])
+        self.assertEqual("proven", got["capabilities"]["skill"]["state"])
+        self.assertFalse(got["capabilities"]["mcp"]["usable"])
+
+    def test_folovo_is_a_registered_compatibility_product(self):
+        row = observation()
+        row["product"] = "folovo"
+        result = host_matrix.summarize({
+            "schema": "ovo.host-compatibility/1", "matrix_id": "m1", "observations": [row]})
+        self.assertEqual("folovo", result["hosts"][0]["product"])
 
 
 if __name__ == "__main__":
