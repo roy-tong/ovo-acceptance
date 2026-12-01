@@ -84,10 +84,10 @@ standard library and carries its contract schemas inside itself:
 
 ```bash
 curl -LO https://github.com/roy-tong/ovo-lab/releases/latest/download/SHA256SUMS
-curl -LO https://github.com/roy-tong/ovo-lab/releases/latest/download/ovo-verify-0.5.0-aarch64-apple-darwin.tar.gz
+curl -LO https://github.com/roy-tong/ovo-lab/releases/latest/download/ovo-verify-0.5.1-aarch64-apple-darwin.tar.gz
 shasum -a 256 -c SHA256SUMS --ignore-missing
-tar xzf ovo-verify-0.5.0-aarch64-apple-darwin.tar.gz
-./ovo-verify-0.5.0-aarch64-apple-darwin/ovo-verify --version
+tar xzf ovo-verify-0.5.1-aarch64-apple-darwin.tar.gz
+./ovo-verify-0.5.1-aarch64-apple-darwin/ovo-verify --version
 ```
 
 Replace the archive name with the one for your platform: `aarch64-apple-darwin`,

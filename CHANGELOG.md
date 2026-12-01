@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.1 — 2026-12-01
+
+### Added
+
+- **Acquisition vocabulary guard.** `tests/test_acquisition_vocabulary.py` reads a product's `ACCESS_*` constants with AST and compares them against `knowledge/research/registry.json` access modes, so a product cannot invent a parallel access vocabulary. The guard skips products that are not checked out.
+
+### Verification
+
+- 301 tests OK.
+
 ## 0.5.0 — 2026-12-01
 
 ### Added
