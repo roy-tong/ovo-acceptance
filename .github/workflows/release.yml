@@ -205,6 +205,9 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
+          # Re-running a release workflow must not fail on files this version
+          # already published; the artifact hashes are what users verify.
+          skip-existing: true
 
   github-release:
     runs-on: ubuntu-latest
