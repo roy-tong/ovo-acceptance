@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.8.0 — 2026-12-02
+
+### Added
+
+- **Deck review (`ovo_content/deck.py`, `ovo.deck-review/1`).** Deterministic checks for claim counts vs rendered items, type-size floor, per-page text budget, light/dark flip rate, stage centering and canvas bleed, measured page and column fill, card mid-gaps, footer overlap, broken media, narrative beats (investor ten beats / product seven-node chain), chart coverage, anchor coverage, spine order and evidence-boundary placement. Dimensions without input are reported as `UNCHECKED`; a deck that was never measured does not receive a free PASS.
+- **Deck revision diff.** `diff_documents()` and `ovo-content deck diff` list removed, added and changed pages, claims, roles and item counts between two revisions.
+- **Business-language audit (`ovo_content/language.py`).** AI filler, translationese, slogans, internal artefact names and topic-only titles are flagged for reports and deck pages; the CLI exposes the same audit. The module is shared by Folovo's draft review and the deck reviewer.
+- **Evidence-boundary policy (`ovo_content/boundary.py`).** One compact boundary page at the end; caveat language leaking into the body is flagged.
+- **CLI surfaces.** `ovo-content deck review|diff` and `ovo-content language audit`.
+
+### Changed
+
+- `contracts/family-schemas.json` now holds 374 document types (24 family schemas / 73 module kinds / 277 product-local); the new modules are registered.
+- The family casebook accepts `Folovo` as a product name; existing `Topicovo` records remain valid.
+- Deck review integrates the language and boundary policies instead of keeping separate checklists.
+
+### Verification
+
+- 475 unit tests pass, including deck layout/region/narrative/diff, language and boundary suites.
+- `ovo-content deck review` reports the four observed failure classes on a real deck document; `deck diff` reports page removals and claim changes.
+- `ovo-acceptance bundle examples/valid-bundle.json` and `ovo-eval validate` still pass.
+
+### Boundary
+
+- The review is mechanical: PASS is not a design review, a fact check or a business verdict.
+- Real task cases live in the external `ai输出/ovo-真实任务资产库` registry, not in this package; the package only ships the checker and CLI.
+
 ## 0.7.0 — 2026-12-01
 
 ### Added

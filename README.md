@@ -5,7 +5,7 @@
 | 目录 | 作用 |
 | --- | --- |
 | `ovo_acceptance/` | 交付验收：任务合同、执行轨迹、证据账本、结果回执、案例重放（原 `ovo-acceptance` 仓库，保留同名 CLI 与包名） |
-| `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记 |
+| `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记、deck 版式审查（`ovo.deck-review/1`） |
 | `ovo_eval/` | 研发期评测引擎：能力/场景/用例注册、真实宿主运行、独立评分、失败归因与 EADR；不进入产品生产运行时 |
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
@@ -22,12 +22,18 @@
 - Voice Profile：`ovo.voice-profile/1`，本地 `~/.ovo/profiles/<id>/voice.json`，不入库。
 - 内容工件：`ovo.content-artifact/1`，`draft_ready` 不代表发布或业务结果。
 - 有效策略：`ovo.effective-content-policy/1`，只加载 scope 匹配的规则。
+- Deck 审查：`ovo.deck-review/1` 由 `ovo_content/deck.py` 声明并校验；只判可机械判定的版式、对账、证据边界位置与页面语言问题（含左右栏字号/版心、卡片中部空洞、页脚重叠、图片加载失败、叙事节拍缺失与长篇无图表）；`deck diff` 对比两版删页、加页与主张变化。创意档缺实测数据时判 `UNCHECKED` 并列出 `unchecked` 维度，不把「没测」当「通过」；PASS 不等于设计评审。
+- 证据边界：`ovo_content/boundary.py` 要求报告只在文末保留一个不超过 5 行的边界块，deck 只保留最后一页；正文散落「未验证 / 不证明 / 缺口」会报红。
+- 业务语言：`ovo_content/language.py` 检查空话、翻译腔、口号式表达和内部术语；`deck` 页面标题写主题名、页面出现 `context_key` 等内部词会被指出。
 
 ```bash
 python3 -m ovo_content platforms validate
 python3 -m ovo_content platforms diff
 python3 -m ovo_content research validate
 python3 -m ovo_content policy compile --request request.json --profile profile.json
+python3 -m ovo_content deck review deck-review.json
+python3 -m ovo_content boundary check report.md
+python3 -m ovo_content language check report.md
 ```
 
 ## 研究来源（Askovo owner）
