@@ -29,7 +29,20 @@ jobs:
       - name: Install
         run: python3 -m pip install -e .
       - name: Unit tests
-        run: python3 -m unittest discover -s tests
+        run: |
+          set +e
+          python3 -m unittest discover -s tests -v > /tmp/ovo-eval-tests.log 2>&1
+          code=$?
+          if [ "$code" -ne 0 ]; then
+            {
+              echo "### Failed tests"
+              grep -E "^(FAIL|ERROR):" /tmp/ovo-eval-tests.log || true
+              echo '```'
+              tail -n 120 /tmp/ovo-eval-tests.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$code"
+          fi
       - name: Validate assets and policies
         run: python3 -m ovo_eval validate
       - name: Audit provenance, leakage and coverage
