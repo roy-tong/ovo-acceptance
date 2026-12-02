@@ -512,9 +512,10 @@ def validate_incidents(incidents, *, root, check_paths=True):
             errors.append(f"{label}: source_sessions must not be empty")
         for evidence in incident.get("current_evidence", []):
             path = evidence.get("path") if isinstance(evidence, dict) else evidence
+            needed = evidence.get("required", True) if isinstance(evidence, dict) else True
             if not path:
                 errors.append(f"{label}: invalid current evidence")
-            elif check_paths and not _is_external_ref(path) \
+            elif check_paths and needed and not _is_external_ref(path) \
                     and not _resolve(root, path).exists():
                 errors.append(f"{label}: missing current evidence {path}")
         serialized = json.dumps(incident, ensure_ascii=False)

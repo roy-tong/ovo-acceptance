@@ -296,6 +296,11 @@ def _review_page(page: Dict[str, Any], floor_body: float, floor_title: float,
             "文案写了 %d 个内容单元，本页只排了 %d 个；标题与页面必须对得上"
             % (promised, items), index,
             claimed=promised, rendered=items, matched=matched))
+    elif promised is not None and items is None:
+        findings.append(_finding(
+            "claim_count_unverified", "warning",
+            "文案写了 %d 个内容单元，但本页没有实际条目数；无法对账，不能算通过"
+            % promised, index, claimed=promised))
 
     text_chars = _as_int(page.get("text_chars")) or 0
     if text_chars:
@@ -714,6 +719,20 @@ def review(doc: Dict[str, Any]) -> Dict[str, Any]:
     dimensions = checked_dimensions(doc, pages)
     core = CREATIVE_CORE if doc.get("mode") == "creative" else ("text_budget",)
     unchecked = [name for name in core if not dimensions.get(name)]
+    claim_unverified = any(
+        page.get("items") is None and (
+            _as_int(page.get("claim_items")) is not None
+            or claim_count(_text(page.get("title"), 120))
+            or claim_count(_text(page.get("claim"), 200)))
+        for page in pages)
+    if claim_unverified or (
+            any(claim_count(_text(page.get("title"), 120))
+                or claim_count(_text(page.get("claim"), 200)) for page in pages)
+            and not dimensions.get("claim_counts")):
+        unchecked.append("claim_counts")
+    if doc.get("mode") == "creative" and len(pages) >= 4 and not dimensions.get("theme"):
+        unchecked.append("theme")
+    unchecked = list(dict.fromkeys(unchecked))
     if not doc.get("spine") and not doc.get("anchors") and not doc.get("type_scale"):
         findings.append(_finding(
             "contract_missing", "warning",
