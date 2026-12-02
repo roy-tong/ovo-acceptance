@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: python3 -m pip install -e .
+        run: python3 -m pip install -e . zstandard
       - name: Unit tests
         run: |
           set +e
@@ -69,7 +69,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: python3 -m pip install -e .
+        run: python3 -m pip install -e . zstandard
       - name: Adapter status
         run: python3 -m ovo_eval adapters
       - name: Plan
