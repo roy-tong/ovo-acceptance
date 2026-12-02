@@ -44,6 +44,12 @@ jobs:
           python3 -m ovo_eval audit
           python3 -m build
           python3 -m twine check dist/*
+          (cd dist && sha256sum *.whl *.tar.gz > python.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-dist
+          path: dist/*
+          if-no-files-found: error
       - name: Install and smoke-test the wheel
         run: |
           python3 -m venv /tmp/ovo-lab-wheel
