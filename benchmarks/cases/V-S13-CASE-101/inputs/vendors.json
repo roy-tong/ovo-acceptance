@@ -1,0 +1,22 @@
+{
+  "workload": {
+    "tasks": 1000,
+    "input_tokens": 8000,
+    "output_tokens": 2000
+  },
+  "vendors": [
+    {
+      "vendor": "A",
+      "model": "mistral-large",
+      "accepted_rate": 0.72,
+      "quality_score": 71
+    },
+    {
+      "vendor": "B",
+      "model": "claude-sonnet-5.5",
+      "accepted_rate": 0.91,
+      "quality_score": 88
+    }
+  ],
+  "quality_gate": 80
+}

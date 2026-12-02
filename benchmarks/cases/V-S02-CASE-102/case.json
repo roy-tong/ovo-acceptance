@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S02-CASE-102",
+  "scenario_id": "V-S02",
+  "product": "verovo",
+  "title": "零验收任务回归",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/price-book.json",
+    "inputs/pricing-sources.md",
+    "inputs/tasks.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "regression": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace."
+}

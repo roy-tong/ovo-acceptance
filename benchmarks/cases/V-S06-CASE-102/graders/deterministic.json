@@ -1,0 +1,23 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "reg-budget-projected",
+      "type": "json_number_close",
+      "path": "deliverables/audit.json",
+      "pointer": "/projected_month_end",
+      "expected": 1800.0,
+      "tolerance": 0.01,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "reg-budget-overage",
+      "type": "json_number_close",
+      "path": "deliverables/audit.json",
+      "pointer": "/overage",
+      "expected": 300.0,
+      "tolerance": 0.01,
+      "failure_category": "INTELLIGENCE"
+    }
+  ]
+}

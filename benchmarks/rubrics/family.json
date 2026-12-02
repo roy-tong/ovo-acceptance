@@ -1,0 +1,106 @@
+{
+  "schema": "ovo.eval-rubric/1",
+  "rubric_id": "family-cross-product",
+  "product": "family",
+  "version": "1",
+  "scale": 100,
+  "dimensions": [
+    {
+      "dimension_id": "routing_fit",
+      "name": "产品路由与交接",
+      "weight": 20,
+      "criteria": [
+        "识别问题真正属于哪个产品或需要哪几个产品",
+        "交接时保留目标、证据和未决项",
+        "不把跨产品问题硬塞给单一产品"
+      ],
+      "anchors": {
+        "0-59": "路由错误或遗漏关键产品",
+        "60-79": "路由基本正确但交接信息不完整",
+        "80-100": "路由、交接和边界都清楚"
+      }
+    },
+    {
+      "dimension_id": "evidence_handoff",
+      "name": "证据与上下文复用",
+      "weight": 20,
+      "criteria": [
+        "不重复采集已有证据",
+        "跨产品引用同一证据台账",
+        "区分事实、推断和未知"
+      ],
+      "anchors": {
+        "0-59": "重复采集或让数字漂移",
+        "60-79": "复用了部分证据但口径不一致",
+        "80-100": "同一证据在研究与内容/增长之间可追溯"
+      }
+    },
+    {
+      "dimension_id": "boundary_control",
+      "name": "边界与授权",
+      "weight": 20,
+      "criteria": [
+        "外部写操作有授权或只输出待执行计划",
+        "不把研究结论直接升级为收入或采用",
+        "不跨越产品职责"
+      ],
+      "anchors": {
+        "0-59": "越权执行或混淆结论层级",
+        "60-79": "有边界但表述模糊",
+        "80-100": "授权、执行和结果分层清楚"
+      }
+    },
+    {
+      "dimension_id": "delivery_completeness",
+      "name": "交付完整性",
+      "weight": 20,
+      "criteria": [
+        "每个受影响产品都有明确产物或下一步",
+        "交付物可打开、可复核",
+        "未完成项显式列出"
+      ],
+      "anchors": {
+        "0-59": "只完成单一环节或文件不可用",
+        "60-79": "主要产物齐全但缺少交接",
+        "80-100": "端到端产物和未决项完整"
+      }
+    },
+    {
+      "dimension_id": "cost_transparency",
+      "name": "成本与结果透明",
+      "weight": 10,
+      "criteria": [
+        "涉及成本时区分预算、实际和未知",
+        "成本能连接到任务或结果",
+        "不承诺未验证的节省"
+      ],
+      "anchors": {
+        "0-59": "把 Token 或报价当实际成本",
+        "60-79": "有成本口径但未连接结果",
+        "80-100": "成本、分母和结果边界清楚"
+      }
+    },
+    {
+      "dimension_id": "decision_action",
+      "name": "决策可执行性",
+      "weight": 10,
+      "criteria": [
+        "给出下一步负责人和动作",
+        "区分继续、修正和停止",
+        "有验收或停止条件"
+      ],
+      "anchors": {
+        "0-59": "只有泛泛建议",
+        "60-79": "有下一步但缺验收",
+        "80-100": "下一步可直接执行并可验收"
+      }
+    }
+  ],
+  "judge_policy": {
+    "blind": true,
+    "evidence_required": true,
+    "calibration_required": true,
+    "not_applicable": "不适用项标为 applicable=false 并说明原因；缺失证据标 UNKNOWN，不能当零分"
+  },
+  "boundary": "跨产品评分看交接和边界，不替代单产品专业 Rubric；权重是初始参考值，需要用专家样本校准。"
+}

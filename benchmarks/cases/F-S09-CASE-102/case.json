@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S09-CASE-102",
+  "scenario_id": "F-S09",
+  "product": "folovo",
+  "title": "报告结构与证据回归",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/platform-rules.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "regression": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_ids": [
+        "hn:45277521",
+        "hn:39137430",
+        "hn:42913123",
+        "hn:44747181",
+        "hn:45731369",
+        "hn:46924371",
+        "hn:45214705",
+        "hn:41012615"
+      ]
+    }
+  ]
+}

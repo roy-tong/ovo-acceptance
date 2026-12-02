@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict
 
-from . import artifacts, platforms, policy, research, schema, voice
+from . import artifacts, boundary, deck, language, platforms, policy, research, schema, voice
 from .contracts import (CONTENT_ARTIFACT_SCHEMA, EFFECTIVE_CONTENT_POLICY_SCHEMA,
                         PLATFORM_PACK_SCHEMA, PLATFORM_RULE_SCHEMA, SCHEMA_FILES,
                         SOURCE_REGISTRY_SCHEMA, VOICE_PROFILE_SCHEMA)
@@ -49,6 +49,64 @@ def _cmd_pack(args: argparse.Namespace) -> int:
     pack = platforms.load_pack(args.pack)
     _print({"digest": platforms.pack_digest(pack), "stats": platforms.stats(pack)})
     return 0
+
+
+def _cmd_deck(args: argparse.Namespace) -> int:
+    if args.action == "diff":
+        result = deck.diff_documents(_load_json(args.old), _load_json(args.new))
+        if args.json:
+            _print(result)
+        else:
+            counts = result["counts"]
+            print("pages %d → %d · added %d · removed %d · changed %d"
+                  % (counts["pages_before"], counts["pages_after"],
+                     counts["added"], counts["removed"], counts["changed"]))
+            for row in result["removed"]:
+                print("- removed p%d %s" % (row["page"], row["title"]))
+            for row in result["added"]:
+                print("+ added p%d %s" % (row["page"], row["title"]))
+            for row in result["changed"]:
+                print("~ p%d %s" % (row["page"], ", ".join(row["fields"])))
+        return 0
+    doc = _load_json(args.file)
+    result = deck.review(doc)
+    if args.json:
+        _print(result)
+    else:
+        print("%s · %d error / %d warning · %d pages"
+              % (result["verdict"], result["counts"]["error"],
+                 result["counts"]["warning"], result.get("checked", {}).get("pages", 0)))
+        for item in result.get("findings") or []:
+            page = "p%s " % item["page"] if item.get("page") else ""
+            print("- %s[%s] %s%s" % (item["severity"], item["code"], page, item["detail"]))
+        print(result["boundary"])
+    return 0 if result["ok"] else 1
+
+
+def _cmd_boundary(args: argparse.Namespace) -> int:
+    text = Path(args.file).read_text(encoding="utf-8")
+    result = boundary.audit_text(text)
+    if args.json:
+        _print(result)
+    else:
+        print(boundary.summarize(result))
+        for item in result.get("findings") or []:
+            line = "L%s " % item["line"] if item.get("line") else ""
+            print("- %s[%s] %s%s" % (item["severity"], item["code"], line, item["detail"]))
+    return 0 if result["ok"] else 1
+
+
+def _cmd_language(args: argparse.Namespace) -> int:
+    text = Path(args.file).read_text(encoding="utf-8")
+    result = language.audit_text(text, profile=args.profile)
+    if args.json:
+        _print(result)
+    else:
+        print(language.summarize(result))
+        for item in result.get("findings") or []:
+            line = "L%s " % item["line"] if item.get("line") else ""
+            print("- %s[%s] %s%s" % (item["severity"], item["code"], line, item["detail"]))
+    return 0 if result["ok"] else 1
 
 
 def _cmd_policy(args: argparse.Namespace) -> int:
@@ -119,6 +177,31 @@ def build_parser() -> argparse.ArgumentParser:
     digest = pack_sub.add_parser("digest")
     digest.add_argument("--pack", default=None)
 
+    deck_cmd = sub.add_parser("deck", help="按声明的主线、要点与版式规则审查一份 deck")
+    deck_sub = deck_cmd.add_subparsers(dest="action", required=True)
+    deck_review = deck_sub.add_parser("review")
+    deck_review.add_argument("file", help="ovo.deck-review/1 JSON")
+    deck_review.add_argument("--json", action="store_true")
+    deck_diff = deck_sub.add_parser("diff", help="比较两版 deck：新增、删除与改动页")
+    deck_diff.add_argument("old", help="旧版 ovo.deck-review/1 JSON")
+    deck_diff.add_argument("new", help="新版 ovo.deck-review/1 JSON")
+    deck_diff.add_argument("--json", action="store_true")
+
+    boundary_cmd = sub.add_parser("boundary", help="检查报告的证据边界是否只出现在文末")
+    boundary_sub = boundary_cmd.add_subparsers(dest="action", required=True)
+    boundary_check = boundary_sub.add_parser("check")
+    boundary_check.add_argument("file", help="Markdown 报告")
+    boundary_check.add_argument("--json", action="store_true")
+
+    language_cmd = sub.add_parser("language", help="检查报告和 deck 的业务语言")
+    language_sub = language_cmd.add_subparsers(dest="action", required=True)
+    language_check = language_sub.add_parser("check")
+    language_check.add_argument("file", help="Markdown 报告")
+    language_check.add_argument("--profile", choices=("business", "technical"), default="business")
+    language_check.add_argument("--json", action="store_true")
+    language_contract = language_sub.add_parser("contract")
+    language_contract.add_argument("--kind", choices=("report", "deck", "plan"), default="report")
+
     policy_cmd = sub.add_parser("policy")
     policy_sub = policy_cmd.add_subparsers(dest="action", required=True)
     compile_cmd = policy_sub.add_parser("compile")
@@ -161,6 +244,15 @@ def main(argv=None) -> int:
         return _cmd_platforms(args)
     if args.command == "pack":
         return _cmd_pack(args)
+    if args.command == "deck":
+        return _cmd_deck(args)
+    if args.command == "boundary":
+        return _cmd_boundary(args)
+    if args.command == "language":
+        if args.action == "contract":
+            print(language.business_contract(args.kind))
+            return 0
+        return _cmd_language(args)
     if args.command == "policy":
         return _cmd_policy(args)
     if args.command == "voice":

@@ -1,0 +1,32 @@
+{
+  "_selftest_required": [
+    "github:6715699551",
+    "github:6715417679"
+  ],
+  "evidence_scope": "public_corpus",
+  "opportunities": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "external_actions_executed": false,
+  "quota_plan": [],
+  "measurement": []
+}

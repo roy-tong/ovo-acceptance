@@ -1,0 +1,19 @@
+{
+  "_selftest_required": [
+    "noise"
+  ],
+  "clusters": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

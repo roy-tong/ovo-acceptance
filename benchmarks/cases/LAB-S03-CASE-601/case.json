@@ -1,0 +1,34 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "LAB-S03-CASE-601",
+  "scenario_id": "LAB-S03",
+  "product": "family",
+  "title": "推广一个开发者产品，并计算每个真实用户的获取成本",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/growovo-gro-ai-code-agent-users.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/family.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/growovo-gro-ai-code-agent-users.jsonl"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cross_product": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "lab-s03-case-601-contract",
+  "version": "1",
+  "created_at": "2026-12-02T15:00:00+08:00",
+  "owner": "ovo_lab",
+  "product": "family",
+  "goal": "推广一个开发者产品，并计算每个真实用户的获取成本",
+  "inputs": [
+    {
+      "ref": "inputs/growovo-gro-ai-code-agent-users.jsonl",
+      "kind": "public_input"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "场景交付",
+      "acceptance_criteria": [
+        "结果可复核",
+        "引用公开来源",
+        "未知项保持未知"
+      ],
+      "out_of_scope": [
+        "伪造真实业务结果",
+        "复制私有材料"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

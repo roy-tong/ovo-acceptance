@@ -1,0 +1,37 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S01-CASE-509",
+  "scenario_id": "F-S01",
+  "product": "folovo",
+  "title": "中文金融、医疗与消费简报（中文语料）",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/brief.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/cjk/corpus.jsonl",
+      "topics": [
+        "finance",
+        "healthcare",
+        "consumer"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cjk_corpus": true
+  },
+  "notes": "Chinese-language public-signal briefing; convenience sample."
+}

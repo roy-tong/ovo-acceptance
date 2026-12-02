@@ -1,0 +1,16 @@
+{
+  "case_id": "F-S01-CASE-509",
+  "topics": [
+    "finance",
+    "healthcare",
+    "consumer"
+  ],
+  "required_sources": [
+    "cjk:github:1144987142",
+    "cjk:github:1159163813"
+  ],
+  "boundaries": [
+    "中文媒体便利样本",
+    "不是市场总体"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "askovo-public-corpus",
+  "product": "askovo",
+  "collected_at": "2026-12-01T14:06:23+00:00",
+  "corpus_ref": "benchmarks/datasets/askovo/corpus.jsonl",
+  "record_count": 3940,
+  "by_platform": {
+    "hackernews": 3538,
+    "github": 402
+  },
+  "by_split": {
+    "capability": 3311,
+    "generalization": 629
+  },
+  "by_topic": {
+    "ask-ai-billing": 530,
+    "ask-ai-code-review": 348,
+    "ask-ai-content-repurpose": 242,
+    "ask-ai-finance": 255,
+    "ask-ai-fitness": 224,
+    "ask-ai-legal": 346,
+    "ask-ai-meeting-notes": 337,
+    "ask-ai-recruiting": 349,
+    "ask-ai-support": 332,
+    "ask-gen-construction-safety": 137,
+    "ask-gen-oss-observability": 200,
+    "ask-gen-pet-health": 292,
+    "ask-text-to-sql": 348
+  },
+  "sha256": "sha256:2986daf8b736451b3dfa538924ba232081443d758504f717f0276f24c0c8550b",
+  "source_policy": {
+    "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+    "author_identity": "HN and GitHub author identifiers are salted hashes",
+    "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+  },
+  "coverage_gaps": [
+    "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+    "X was not collected: it requires an authorized session and is limited in the source registry.",
+    "arXiv was not collected: the export endpoint timed out during collection."
+  ],
+  "notes": "Public snapshot for evaluation inputs. It is not a representative market sample."
+}

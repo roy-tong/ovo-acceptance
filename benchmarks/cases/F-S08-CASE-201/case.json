@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S08-CASE-201",
+  "scenario_id": "F-S08",
+  "product": "folovo",
+  "title": "What Does HN Recommend for Presentation Slide Creation",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "source_refs": [
+    "RR-FOLOVO-hnask1463979"
+  ],
+  "source_type": "ask_hn",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/request.json",
+    "inputs/question.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Real user request; private tasks use curated summaries, public Q&A is verbatim."
+}

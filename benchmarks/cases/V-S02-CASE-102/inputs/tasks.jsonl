@@ -1,0 +1,2 @@
+{"accepted": false, "input_tokens": 100000, "model": "claude-sonnet-5.5", "output_tokens": 10000, "task_id": "T-101"}
+{"accepted": false, "input_tokens": 200000, "model": "claude-haiku-5.5", "output_tokens": 20000, "task_id": "T-102"}

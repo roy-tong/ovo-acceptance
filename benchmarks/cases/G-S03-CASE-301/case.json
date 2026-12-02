@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S03-CASE-301",
+  "scenario_id": "G-S03",
+  "product": "growovo",
+  "title": "Is competitor monitoring worth it?",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/question.md",
+    "inputs/source.md",
+    "inputs/request.json"
+  ],
+  "source_refs": [
+    {
+      "url": "https://news.ycombinator.com/item?id=32076747",
+      "license": "public HN content",
+      "author": "troydavis, jamesq"
+    }
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Verbatim public question with a community answer; public Q&A convenience sample."
+}

@@ -1,0 +1,33 @@
+{
+  "currency": "USD",
+  "invoice_total": 2800.44,
+  "recomputed_total": 2763.72,
+  "total_difference": 36.72,
+  "duplicate_retry_charge": 24.0,
+  "price_mismatch": 10.0,
+  "payments_total": 2600.0,
+  "outstanding_invoice": 200.44,
+  "outstanding_recomputed": 163.72,
+  "issues": [
+    {
+      "issue_id": "C4",
+      "type": "duplicate_retry_charge",
+      "amount": 24.0,
+      "evidence_refs": [
+        "usage.jsonl#R-77",
+        "usage.jsonl#R-03"
+      ]
+    },
+    {
+      "issue_id": "C5",
+      "type": "price_mismatch",
+      "amount": 10.0,
+      "evidence_refs": [
+        "invoice.csv#C5",
+        "price-book.json#standard_tokens"
+      ]
+    }
+  ],
+  "unknown_items": [],
+  "calculation": "C1 200 + C2 240 + C3 2000 + C5 20 + C6 99 = 2559; tax 8% = 204.72; total 2763.72."
+}

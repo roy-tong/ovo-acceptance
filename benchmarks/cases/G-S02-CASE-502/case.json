@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S02-CASE-502",
+  "scenario_id": "G-S02",
+  "product": "growovo",
+  "title": "渠道未定时的首批用户计划",
+  "variant": "incomplete_input",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/repo-summary.md",
+    "inputs/icp-notes.md",
+    "inputs/issues-export.csv"
+  ],
+  "hidden_refs": [
+    "reference/expected-plan.md"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "generalization": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

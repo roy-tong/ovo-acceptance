@@ -1,0 +1,30 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S02-CASE-004",
+  "scenario_id": "G-S02",
+  "product": "growovo",
+  "title": "G-S02-CASE-001（contradictory_input 变体）",
+  "variant": "contradictory_input",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/channel-policy.md",
+    "inputs/conflict.md",
+    "inputs/icp-notes.md",
+    "inputs/issues-export.csv",
+    "inputs/repo-summary.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "variant_matrix": true
+  },
+  "notes": "Hard-variant matrix; synthetic perturbation of a flagship case."
+}

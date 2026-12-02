@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S04-CASE-002",
+  "scenario_id": "F-S04",
+  "product": "folovo",
+  "title": "F-S04-CASE-001（ambiguous_intent 变体）",
+  "variant": "ambiguous_intent",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/materials.md",
+    "inputs/platform-rules.md",
+    "inputs/voice-profile.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "variant_matrix": true
+  },
+  "notes": "Hard-variant matrix; synthetic perturbation of a flagship case."
+}

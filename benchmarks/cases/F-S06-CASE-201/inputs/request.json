@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-FOLOVO-hnask20476919",
+  "product": "folovo",
+  "capability": "FOL-C06",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=20476919",
+  "title": "Ask HN: Why is programming editing text?",
+  "user_need": "回答这个问题：Ask HN: Why is programming editing text?",
+  "question": "Ask HN: Why is programming editing text?",
+  "user_role": "创业者/开发者",
+  "context": "Stack Exchange: news.ycombinator.com",
+  "pain": "Ask HN: Why is programming editing text?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "What you care about as a programmer is what your code does, right? Basically whatever the compiler has after lexical analysis (except for comments maybe).So why do we bother with all that coding style stuff if we could make an IDE that edits the program itself instead of text? (I get that text is a universal format, but that doesn't mean we have to edit it directly.)Instead of editing text you could choose to \"declare a function\", \"rename this identifier\" or \"call function x with y and z arguments\" and then save it with some coding style.Is there such an IDE? I know what I'm describing is pretty much visual programming, but I mean for \"text\" languages.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Because smarter people than I have answered this question:> Programs must be written for people to read, and only incidentally for machines to execute. - AbelsonAs to why that might be the case: when the bugs you wrote are found; the edge-cases you missed are discovered; or the vulnerabilities you didn’t know about it are unearthed, another person, sometimes future you, will have to read your intentions; try to interpret them; and address the above. When you code, you are telling a story and are in control of the narrative. When you paint a picture (I.e. graphical) you have less control over the narrative and interpretation.Or at least that’s my hot-take. Previous related discussions that may contain insights:https://news.ycombinator.com/item?id=6964369https://news.ycombinator.com/item?id=9495836https://news.ycombinator.com/item?id=10099611https://news.ycombinator.com/item?id=13578256https://news.ycombinator.com/item?id=13773813https://news.ycombinator.com/item?id=14278605https://news.ycombinator.com/item?id=14609215https://news.ycombinator.com/item?id=15160030 \"we\" tried that 15-20 years ago, and while there was a lot of hype around the so called 4th gen languages (https://en.wikipedia.org/wiki/Fourth-generation_programming_...).It turned out, at least with that iteration of tools, that smaller programs were somewhat easier to write, but larger ones took about the same time, and (at least where i worked) people agreed that it was very hard to understand the flow of the program for new people, or even if you had to maintain something after an extended period of time.Another problem is that you're somewhat limited to what the language designer envisioned, and if the IDE doesn't have a \"building block\" for what you're trying to do, you will spend a lot of time working around it.We had maybe a couple hundred large \"point and click programmed\" programs, and they've all been replaced by something written in a traditional programming language. Maybe it's because it has already been \"prototyped\", but rewriting it in the traditional programming language has actually been faster than writing the original program Some of these programs have been untouched for 15 years, so i doubt anyone remembers much about how it was implemented to begin with. Great area to think about. Now is probably the best time ever to try something in this space.Rationale: The modern Apple-using programmer wants something to do with their touch bar, there are more meta keys than they can use, they are running a machine with huge graphics capabilities that are underutilized.Some ideas: Full screen, keyboard-driven navigation (meta-arrow = codeblock, meta-arrow = window/file), meta keys for compile/test/git commit/diff. Combine tmux, vi/emacs, Visual Studio, FileMerge.Try it and see. Don't listen to others. Sometimes rethinking things for the ground up is for the best. Worst case you learn. Supportive wisdom:To be original you don't have to be first - you just have to be different and better. - Adam GrantExperience doesn't matter. The rate of learning matters. First principles thinking matters. - Vinod KhoslaLight speed analysis: What is the best theoretical performance I could achieve with this design? What is the real information content being transferred and at what rate of change? What is the underlying latency and bandwidth between components? Could the approach ever achieve the performance goals or does it need a rethink? Understand the true performance characteristics of your building blocks rather than focusing on functional characteristics. - Terry Crowley",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "0kl, mehrdadn, 8fingerlouie, contingencies",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

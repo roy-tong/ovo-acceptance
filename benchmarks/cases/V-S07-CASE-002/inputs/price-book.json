@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "effective_from": "2026-11-01",
+  "services": {
+    "standard_tokens": {
+      "unit": "1k_tokens",
+      "unit_price": 0.002
+    },
+    "premium_tokens": {
+      "unit": "1k_tokens",
+      "unit_price": 0.012
+    },
+    "vector_requests": {
+      "unit": "1k_requests",
+      "unit_price": 0.4
+    },
+    "support_plan": {
+      "unit": "month",
+      "unit_price": 99.0
+    }
+  },
+  "tax_rate": 0.08,
+  "notes": "C5 使用了 0.003 的旧价，正确价格是 0.002；C4 是 R-03 的供应商错误重试，不应重复计费。"
+}

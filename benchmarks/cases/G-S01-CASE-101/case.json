@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S01-CASE-101",
+  "scenario_id": "G-S01",
+  "product": "growovo",
+  "title": "开源开发工具的零基础 GTM",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/policy.json",
+    "inputs/product.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:45395952",
+        "hn:46058597",
+        "github:6722218419",
+        "hn:46826133",
+        "hn:45750725",
+        "hn:49429279",
+        "hn:44490355",
+        "hn:43608827"
+      ]
+    }
+  ]
+}

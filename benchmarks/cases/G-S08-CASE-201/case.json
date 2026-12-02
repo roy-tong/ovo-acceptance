@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S08-CASE-201",
+  "scenario_id": "G-S08",
+  "product": "growovo",
+  "title": "Ask HN: Please review my startup Wingify - Realtime Conversion Optimization",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "source_refs": [
+    "RR-GROWOVO-hnask876141"
+  ],
+  "source_type": "ask_hn",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/request.json",
+    "inputs/question.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Real user request; private tasks use curated summaries, public Q&A is verbatim."
+}

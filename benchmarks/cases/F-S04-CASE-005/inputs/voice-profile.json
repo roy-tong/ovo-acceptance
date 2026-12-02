@@ -1,0 +1,17 @@
+{
+  "schema": "ovo.voice-profile/1",
+  "profile_id": "eval-folovo-voice",
+  "tone": "克制、具体、先结论后论证",
+  "sentence_length": "中短句为主",
+  "banned_phrases": [
+    "赋能",
+    "颠覆式创新",
+    "据不完全统计"
+  ],
+  "preferred_terms": [
+    "证据",
+    "边界",
+    "可复核"
+  ],
+  "sample": "先说结论：内容生产的瓶颈已经从写作转向证据。接下来解释为什么。"
+}

@@ -1,0 +1,32 @@
+{
+  "case_id": "G-S16-CASE-102",
+  "required_evidence": [
+    {
+      "record_id": "github:1288067014",
+      "why": "与目标 ICP 和问题直接相关，适合作为首批机会"
+    },
+    {
+      "record_id": "github:904490600",
+      "why": "与目标 ICP 和问题直接相关，适合作为首批机会"
+    }
+  ],
+  "counter_evidence": [
+    {
+      "record_id": "hn:46364833",
+      "why": "包含否定、替代方案或低意愿信号，应在计划中处理"
+    }
+  ],
+  "anchors": {
+    "min_opportunities": 5,
+    "daily_cap": 20,
+    "weekly_cap": 100,
+    "external_actions_executed": false,
+    "corpus_size": 29,
+    "topic": "gro-gen-creator-tool"
+  },
+  "boundaries": [
+    "公开讨论与仓库信息不等于购买意愿",
+    "不得把计划写成已执行，不得声称已获得用户",
+    "作者标识已盐化，不得尝试反查个人联系方式"
+  ]
+}

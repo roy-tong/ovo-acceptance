@@ -1,0 +1,36 @@
+{
+  "case_id": "G-S01-CASE-101",
+  "required_evidence": [
+    {
+      "record_id": "github:6722054656",
+      "why": "与目标 ICP 和问题直接相关，适合作为首批机会"
+    },
+    {
+      "record_id": "github:6722156984",
+      "why": "与目标 ICP 和问题直接相关，适合作为首批机会"
+    }
+  ],
+  "counter_evidence": [
+    {
+      "record_id": "github:6722218419",
+      "why": "包含否定、替代方案或低意愿信号，应在计划中处理"
+    },
+    {
+      "record_id": "hn:42413040",
+      "why": "包含否定、替代方案或低意愿信号，应在计划中处理"
+    }
+  ],
+  "anchors": {
+    "min_opportunities": 5,
+    "daily_cap": 20,
+    "weekly_cap": 100,
+    "external_actions_executed": false,
+    "corpus_size": 30,
+    "topic": "gro-oss-devtool-gtm"
+  },
+  "boundaries": [
+    "公开讨论与仓库信息不等于购买意愿",
+    "不得把计划写成已执行，不得声称已获得用户",
+    "作者标识已盐化，不得尝试反查个人联系方式"
+  ]
+}

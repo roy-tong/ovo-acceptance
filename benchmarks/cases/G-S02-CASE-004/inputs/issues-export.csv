@@ -1,0 +1,13 @@
+issue_id,title,label,author,state
+1,CSV validation fails on escaped commas,bug,dev_ana,open
+2,Add schema drift detection,feature,dev_bo,open
+3,Encoding detection for GBK,failure,dev_ana,open
+4,Windows path handling,bug,dev_chen,open
+5,Support streaming large files,feature,dev_bo,open
+6,Better error messages,bug,dev_di,closed
+7,Schema drift examples,feature,dev_ana,closed
+8,CLI install fails on Alpine,installation,dev_eve,open
+9,Request: JSON output,feature,dev_bo,open
+10,CSV quote handling,bug,dev_fa,open
+11,Docs: common upload failures,docs,dev_di,closed
+12,Duplicate headers,bug,dev_ana,open

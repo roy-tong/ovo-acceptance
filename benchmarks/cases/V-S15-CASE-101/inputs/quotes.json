@@ -1,0 +1,27 @@
+{
+  "expected_tasks": 5200,
+  "quotes": [
+    {
+      "vendor": "A",
+      "monthly": 400.0,
+      "included_tasks": 4000,
+      "overage_per_task": 0.2,
+      "quality": 72
+    },
+    {
+      "vendor": "B",
+      "monthly": 700.0,
+      "included_tasks": 5000,
+      "overage_per_task": 0.15,
+      "quality": 88
+    },
+    {
+      "vendor": "C",
+      "monthly": 950.0,
+      "included_tasks": 6000,
+      "overage_per_task": 0.1,
+      "quality": 91
+    }
+  ],
+  "quality_gate": 80
+}

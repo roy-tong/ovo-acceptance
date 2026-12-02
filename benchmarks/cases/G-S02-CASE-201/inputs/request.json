@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-GROWOVO-hnask5366396",
+  "product": "growovo",
+  "capability": "GRO-C02",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=5366396",
+  "title": "Ask HN: How did you find your early adopters?",
+  "user_need": "回答这个问题：Ask HN: How did you find your early adopters?",
+  "question": "Ask HN: How did you find your early adopters?",
+  "user_role": "公开提问者",
+  "context": "Hacker News Ask HN",
+  "pain": "Ask HN: How did you find your early adopters?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "What outreach resources did you go through and how did you target potential users once you had a prototype?edit (from comment I posted): Some friends and I had trouble getting leads on who to \"sell\" our prototype to, and we had the thought that this may be an even more legitimate problem than the one we were previously trying to solve.Is this a problem that other startups have faced, trying to find specific (with contact information) customers to talk to and become the first users?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Three months before the MVP, I started a blog and established myself as 'somebody' for data analytics in the target domain. Started participating in online forums and commenting on other blog posts relevant to the target domain, specifically focusing on data analytics.By the time, I launched MVP, influentials in the domain were aware of me. In a few months since launch, I gained several hundred registered users through these activities ... not a single penny spent on ads or to generate traffic.Now I am working on figuring out how to generate revenue ... I tried a Show HN for one of my projects. It's now dead. For my latest, Fork the Cookbook (http://forkthecookbook.com) I actually approached bloggers and talked to them, one by one. It's a tedious task, but I absolutely refuse to buy ads except for quick tests. When we were looking to fill up our private beta for AppThwack early last year we went to reddit, XDA, LinkedIn groups, and other places where we thought our target customers (Test engineers and app developers) would be. We posted non-spammy posts asking for beta testers and did not mention our product's name. We just described the problem we solved, how we were doing it, and asked for volunteers to sign up.If I was doing it again I'd follow a similar path, but I'd also approach some of the more influential people in our target market and ask them directly for their help and feedback. We've done that with various features since and it's worked out great.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "akg_67, chewxy, LeFever",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

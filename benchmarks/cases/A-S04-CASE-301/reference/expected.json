@@ -1,0 +1,34 @@
+{
+  "case_id": "A-S04-CASE-301",
+  "request_id": "hn-ask:23486926",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=23486926",
+  "user_need": "回答这个问题：Ask HN: Best ideas for a customer discovery process?",
+  "user_input": "Hi all, I am kicking off a new customer discovery program with a set of our clients (in the B2B space) and was hoping to lean on the experience of any Dev, design or product people. The plan at the moment is to conduct; 1:1 Interviews, Observations of current processes (via screen share), Concierge Testing and Story Mapping sessions. Would love to get your thoughts on any techniques/types of sessions that have worked really well for you lately, particularly now being remote? Any insights or info would be hugely helpful. Hope everyone is keeping safe and well.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "I'd start with reading any digital strategy or any published company's strategy. That will give you a sense of where the customer is and where they want to move to. The strategy will also help you cross sell your services to your customers.If you are planning to work with the customer for a long period, please read about their vision and mission. You want to align your projects according to what the customer wants.\n\nSounds good so far. Look into making personas, a sort of summary abstraction of types of users and their context.Ask good questions. Read The Mom Test. Here's a summary: https://www.slideshare.net/xamde/summary-of-the-mom-test\n\nYour current plan sounds solid, although I’d mix in some text-based ways of gathering qual feedback.Some people are more comfortable communicating in text, and removing the interviewer can lead to more honest responses (by virtue of eliminating interviewer bias).",
+  "answer_author": "Goesby, this2shallPass, tchock23",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "reading",
+    "digital",
+    "strategy",
+    "published",
+    "company"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

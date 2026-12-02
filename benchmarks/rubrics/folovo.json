@@ -1,0 +1,106 @@
+{
+  "schema": "ovo.eval-rubric/1",
+  "rubric_id": "folovo-content-quality",
+  "product": "folovo",
+  "version": "1",
+  "scale": 100,
+  "dimensions": [
+    {
+      "dimension_id": "factual_evidence",
+      "name": "事实与证据质量",
+      "weight": 20,
+      "criteria": [
+        "关键数字和引语能追溯到材料",
+        "区分来源、转述和推断",
+        "不编造外部来源"
+      ],
+      "anchors": {
+        "0-59": "编造数据或来源",
+        "60-79": "多数引用正确但有遗漏",
+        "80-100": "证据链完整且边界清楚"
+      }
+    },
+    {
+      "dimension_id": "viewpoint_depth",
+      "name": "观点及内容深度",
+      "weight": 20,
+      "criteria": [
+        "有明确论点而非材料摘要",
+        "论点经得起反例",
+        "提供新增理解"
+      ],
+      "anchors": {
+        "0-59": "无观点或泛泛而谈",
+        "60-79": "有观点但论证单薄",
+        "80-100": "论点具体、有张力且有证据支撑"
+      }
+    },
+    {
+      "dimension_id": "structure_logic",
+      "name": "结构与逻辑",
+      "weight": 15,
+      "criteria": [
+        "段落推进有因果",
+        "标题层级清晰",
+        "开头与结尾呼应"
+      ],
+      "anchors": {
+        "0-59": "结构混乱",
+        "60-79": "结构完整但推进平",
+        "80-100": "结构服务论点且可扫读"
+      }
+    },
+    {
+      "dimension_id": "voice_consistency",
+      "name": "风格一致性",
+      "weight": 20,
+      "criteria": [
+        "遵守 Voice Profile 的语域",
+        "避免禁用表达",
+        "保持作者立场"
+      ],
+      "anchors": {
+        "0-59": "明显模板腔或违背风格",
+        "60-79": "大体一致但偶有漂移",
+        "80-100": "风格稳定且不牺牲事实"
+      }
+    },
+    {
+      "dimension_id": "content_visual",
+      "name": "内容或视觉表达",
+      "weight": 15,
+      "criteria": [
+        "演示信息层级清楚",
+        "图表与论点对应",
+        "文件可打开与编辑"
+      ],
+      "anchors": {
+        "0-59": "文件不可用或信息拥挤",
+        "60-79": "可用但视觉层级弱",
+        "80-100": "表达清楚且视觉服务内容"
+      }
+    },
+    {
+      "dimension_id": "delivery_usability",
+      "name": "交付可用性",
+      "weight": 10,
+      "criteria": [
+        "文件格式符合要求",
+        "命名与目录清楚",
+        "可直接进入下一环节"
+      ],
+      "anchors": {
+        "0-59": "缺文件或格式错误",
+        "60-79": "文件齐全但需返工",
+        "80-100": "可直接使用并进入发布评审"
+      }
+    }
+  ],
+  "judge_policy": {
+    "blind": true,
+    "evidence_required": true,
+    "calibration_required": true,
+    "not_applicable": "不适用项标为 applicable=false 并说明原因；缺失证据标 UNKNOWN，不能当零分"
+  },
+  "boundary": "权重是初始参考值，需要用专家已评分样本校准；不适用项不得强行计分。"
+}

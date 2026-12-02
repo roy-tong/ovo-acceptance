@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S04-CASE-102",
+  "scenario_id": "A-S04",
+  "product": "askovo",
+  "title": "需求假设的可证伪条件回归",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/source-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "regression": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_ids": [
+        "hn:42451968",
+        "hn:48571851",
+        "hn:46770484",
+        "hn:42197403",
+        "hn:48490591",
+        "hn:50258729",
+        "hn:45264392",
+        "github:6701814777"
+      ]
+    }
+  ]
+}

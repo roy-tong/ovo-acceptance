@@ -1,0 +1,41 @@
+{
+  "_selftest_required": [
+    "hn:50544095",
+    "hn:48949953",
+    "github:6706323297"
+  ],
+  "evidence_scope": "public_corpus",
+  "key_findings": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "counter_evidence": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "recommendation": [],
+  "next_validation": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

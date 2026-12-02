@@ -1,0 +1,15 @@
+{
+  "_selftest_required": [],
+  "claim_amount": 100.0,
+  "net_due": 899.0,
+  "evidence_refs": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

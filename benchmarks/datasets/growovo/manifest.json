@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "growovo-public-corpus",
+  "product": "growovo",
+  "collected_at": "2026-12-01T14:11:35+00:00",
+  "corpus_ref": "benchmarks/datasets/growovo/corpus.jsonl",
+  "record_count": 4002,
+  "by_platform": {
+    "github": 478,
+    "hackernews": 3524
+  },
+  "by_split": {
+    "capability": 3297,
+    "generalization": 705
+  },
+  "by_topic": {
+    "gro-activation": 192,
+    "gro-ai-code-agent-users": 345,
+    "gro-ai-eval-tool": 377,
+    "gro-community-ops": 349,
+    "gro-conversion": 296,
+    "gro-gen-creator-tool": 204,
+    "gro-gen-dental-saas": 156,
+    "gro-gen-devsec-scanner": 345,
+    "gro-managed-growth": 345,
+    "gro-mcp-distribution": 377,
+    "gro-oss-devtool-gtm": 354,
+    "gro-retention": 346,
+    "gro-seo-geo": 316
+  },
+  "sha256": "sha256:8b2848cf4b99344472d9d300f0f9428a7919da6237c329c6068e5cb073a41ccc",
+  "source_policy": {
+    "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+    "author_identity": "HN and GitHub author identifiers are salted hashes",
+    "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+  },
+  "coverage_gaps": [
+    "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+    "X was not collected: it requires an authorized session and is limited in the source registry.",
+    "arXiv was not collected: the export endpoint timed out during collection."
+  ],
+  "notes": "Public snapshot for evaluation inputs. It is not a representative market sample."
+}

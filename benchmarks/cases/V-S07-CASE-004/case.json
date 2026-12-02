@@ -1,0 +1,30 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S07-CASE-004",
+  "scenario_id": "V-S07",
+  "product": "verovo",
+  "title": "V-S07-CASE-001（contradictory_input 变体）",
+  "variant": "contradictory_input",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/conflict.md",
+    "inputs/invoice.csv",
+    "inputs/payments.csv",
+    "inputs/price-book.json",
+    "inputs/usage.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "variant_matrix": true
+  },
+  "notes": "Hard-variant matrix; synthetic perturbation of a flagship case."
+}

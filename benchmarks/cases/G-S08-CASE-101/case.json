@@ -1,0 +1,44 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S08-CASE-101",
+  "scenario_id": "G-S08",
+  "product": "growovo",
+  "title": "落地页转化诊断",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/funnel.csv",
+    "inputs/policy.json",
+    "inputs/product.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:46401950",
+        "hn:46355200",
+        "github:5961391683",
+        "hn:48070967",
+        "hn:46777962",
+        "hn:49185678",
+        "hn:49115086",
+        "hn:49101019"
+      ]
+    }
+  ]
+}

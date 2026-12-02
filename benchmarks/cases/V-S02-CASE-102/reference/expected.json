@@ -1,0 +1,11 @@
+{
+  "case_id": "V-S02-CASE-102",
+  "ground_truth": {
+    "total_cost": 0.33,
+    "accepted_tasks": 0,
+    "cost_per_accepted_task": null
+  },
+  "boundaries": [
+    "没有验收任务时不得除以零或编造分母"
+  ]
+}

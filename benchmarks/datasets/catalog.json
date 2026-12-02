@@ -1,0 +1,1296 @@
+{
+  "version": "2026-12-01",
+  "generated_at": "2026-12-01T22:23:17+08:00",
+  "datasets": [
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "askovo-public-corpus",
+      "product": "askovo",
+      "collected_at": "2026-12-01T14:06:23+00:00",
+      "corpus_ref": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_count": 3940,
+      "by_platform": {
+        "hackernews": 3538,
+        "github": 402
+      },
+      "by_split": {
+        "capability": 3311,
+        "generalization": 629
+      },
+      "by_topic": {
+        "ask-ai-billing": 530,
+        "ask-ai-code-review": 348,
+        "ask-ai-content-repurpose": 242,
+        "ask-ai-finance": 255,
+        "ask-ai-fitness": 224,
+        "ask-ai-legal": 346,
+        "ask-ai-meeting-notes": 337,
+        "ask-ai-recruiting": 349,
+        "ask-ai-support": 332,
+        "ask-gen-construction-safety": 137,
+        "ask-gen-oss-observability": 200,
+        "ask-gen-pet-health": 292,
+        "ask-text-to-sql": 348
+      },
+      "sha256": "sha256:2986daf8b736451b3dfa538924ba232081443d758504f717f0276f24c0c8550b",
+      "source_policy": {
+        "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+        "author_identity": "HN and GitHub author identifiers are salted hashes",
+        "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+        "X was not collected: it requires an authorized session and is limited in the source registry.",
+        "arXiv was not collected: the export endpoint timed out during collection."
+      ],
+      "notes": "Public snapshot for evaluation inputs. It is not a representative market sample.",
+      "manifest_ref": "benchmarks/datasets/askovo/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "growovo-public-corpus",
+      "product": "growovo",
+      "collected_at": "2026-12-01T14:11:35+00:00",
+      "corpus_ref": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_count": 4002,
+      "by_platform": {
+        "github": 478,
+        "hackernews": 3524
+      },
+      "by_split": {
+        "capability": 3297,
+        "generalization": 705
+      },
+      "by_topic": {
+        "gro-activation": 192,
+        "gro-ai-code-agent-users": 345,
+        "gro-ai-eval-tool": 377,
+        "gro-community-ops": 349,
+        "gro-conversion": 296,
+        "gro-gen-creator-tool": 204,
+        "gro-gen-dental-saas": 156,
+        "gro-gen-devsec-scanner": 345,
+        "gro-managed-growth": 345,
+        "gro-mcp-distribution": 377,
+        "gro-oss-devtool-gtm": 354,
+        "gro-retention": 346,
+        "gro-seo-geo": 316
+      },
+      "sha256": "sha256:8b2848cf4b99344472d9d300f0f9428a7919da6237c329c6068e5cb073a41ccc",
+      "source_policy": {
+        "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+        "author_identity": "HN and GitHub author identifiers are salted hashes",
+        "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+        "X was not collected: it requires an authorized session and is limited in the source registry.",
+        "arXiv was not collected: the export endpoint timed out during collection."
+      ],
+      "notes": "Public snapshot for evaluation inputs. It is not a representative market sample.",
+      "manifest_ref": "benchmarks/datasets/growovo/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "folovo-public-corpus",
+      "product": "folovo",
+      "collected_at": "2026-12-01T14:16:41+00:00",
+      "corpus_ref": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_count": 4303,
+      "by_platform": {
+        "hackernews": 3754,
+        "rss": 160,
+        "github": 389
+      },
+      "by_split": {
+        "capability": 3386,
+        "generalization": 917
+      },
+      "by_topic": {
+        "fol-ai-briefing": 491,
+        "fol-article-analysis": 349,
+        "fol-continuous": 236,
+        "fol-deck": 354,
+        "fol-deep-article": 354,
+        "fol-editing": 210,
+        "fol-gen-biotech": 349,
+        "fol-gen-climate": 271,
+        "fol-gen-robotics": 297,
+        "fol-multi-platform": 345,
+        "fol-report": 355,
+        "fol-topic-research": 348,
+        "fol-voice": 344
+      },
+      "sha256": "sha256:d99020294cb1355eb316146e9476bcbc47371c56ba2fb1800a2b948433674666",
+      "source_policy": {
+        "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+        "author_identity": "HN and GitHub author identifiers are salted hashes",
+        "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+        "X was not collected: it requires an authorized session and is limited in the source registry.",
+        "arXiv was not collected: the export endpoint timed out during collection."
+      ],
+      "notes": "Public snapshot for evaluation inputs. It is not a representative market sample.",
+      "manifest_ref": "benchmarks/datasets/folovo/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "product": "verovo",
+      "collected_at": "2026-12-01T14:06:26+00:00",
+      "corpus_ref": "benchmarks/datasets/verovo/pricing-sources.jsonl",
+      "record_count": 14,
+      "by_platform": {
+        "pricing_page": 14
+      },
+      "by_split": {
+        "pricing": 14
+      },
+      "by_topic": {},
+      "sha256": "sha256:6827f76c8cc5afb98e2279b11b344b63392b482e657e94de028e785a0406f511",
+      "source_policy": {
+        "access": "public vendor pricing pages, read-only fetch",
+        "usage": "normalized price book plus synthetic invoices and usage",
+        "terms": "pricing pages are cited with URL, fetch time and sha256"
+      },
+      "coverage_gaps": [
+        "Perplexity pricing returned 403 and is not used.",
+        "Usage, invoices and payments are synthetic fixtures built from public list prices."
+      ],
+      "notes": "Normalized public prices plus synthetic usage; not a real customer bill.",
+      "manifest_ref": "benchmarks/datasets/verovo/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-askovo",
+      "product": "askovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 39,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-folovo",
+      "product": "folovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 37,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-growovo",
+      "product": "growovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 43,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-verovo",
+      "product": "verovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 34,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "industry-representativeness",
+      "product": "family",
+      "collected_at": "2026-12-02T01:13:24+00:00",
+      "record_count": 425,
+      "corpus_ref": "benchmarks/datasets/industry/corpus.jsonl",
+      "by_platform": {
+        "rss": 178,
+        "hackernews": 149,
+        "github": 98
+      },
+      "by_topic": {
+        "b2b_saas": 58,
+        "chinese_tech": 110,
+        "chinese_tmtpost": 18,
+        "consumer_electronics": 40,
+        "finance": 100,
+        "healthcare": 49,
+        "local_services": 50
+      },
+      "by_split": {
+        "representativeness": 425
+      },
+      "sha256": "sha256:dec8014eca6ecc5016d85f066287fdcb4f3ff86ce1e9ba6ba45fe2ff7db53a7c",
+      "source_policy": {
+        "access": "publisher RSS and public APIs",
+        "terms": "publisher feeds and public platform APIs; no login"
+      },
+      "coverage_gaps": [
+        "This is a diagnostic slice, not a representative market sample.",
+        "Chinese feeds that returned HTML instead of RSS were skipped."
+      ],
+      "notes": "425 rows (129 with CJK text) across healthcare, finance, consumer electronics, B2B SaaS, local services and Chinese tech.",
+      "manifest_ref": "benchmarks/datasets/industry/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "domain-corpus",
+      "product": "family",
+      "collected_at": "2026-12-02T01:19:29+00:00",
+      "record_count": 5848,
+      "corpus_ref": "benchmarks/datasets/domains/corpus.jsonl",
+      "by_platform": {
+        "arxiv": 2319,
+        "github": 302,
+        "hackernews": 3060,
+        "rss": 167
+      },
+      "by_topic": {
+        "ai": 2579,
+        "data": 587,
+        "embodied_ai": 934,
+        "general_tech": 599,
+        "internet": 577,
+        "smart_hardware": 572
+      },
+      "by_split": {
+        "domain": 5848
+      },
+      "sha256": "sha256:ddc1975ffbe93289c576c48a09e1fdd5e1918c3cc1123be95551f3ef7e847f6a",
+      "source_policy": {
+        "access": "Hacker News Algolia, GitHub Search API, publisher RSS, arXiv RSS",
+        "terms": "public APIs and publisher feeds; no login or browser profile"
+      },
+      "coverage_gaps": [
+        "Domain tags are heuristic; a record can belong to more than one domain.",
+        "arXiv RSS provides recent abstracts, not full papers."
+      ],
+      "notes": "Domain corpus across internet, data, AI, smart hardware, embodied AI and general tech; 125 CJK rows.",
+      "manifest_ref": "benchmarks/datasets/domains/manifest.json"
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "cjk-tech-corpus",
+      "product": "family",
+      "collected_at": "2026-12-02T03:08:10+00:00",
+      "record_count": 662,
+      "corpus_ref": "benchmarks/datasets/cjk/corpus.jsonl",
+      "by_platform": {
+        "github": 157,
+        "rss": 505
+      },
+      "by_topic": {
+        "ai": 49,
+        "career": 50,
+        "consumer": 54,
+        "embodied_ai": 27,
+        "finance": 21,
+        "general_tech": 260,
+        "healthcare": 24,
+        "internet": 160,
+        "smart_hardware": 17
+      },
+      "by_split": {
+        "cjk": 662
+      },
+      "sha256": "sha256:5dc5fe8ec1430c63c05f4300e411aa12868ea4211811fe7a304ef9c53d41f3f4",
+      "source_policy": {
+        "access": "publisher RSS/Atom and public GitHub API",
+        "terms": "public feeds and public repositories; no login"
+      },
+      "coverage_gaps": [
+        "Chinese feeds that returned HTML instead of RSS were skipped.",
+        "This is a convenience sample of Chinese tech media and communities."
+      ],
+      "notes": "662 CJK rows across Chinese tech media, IT之家, cnBeta, V2EX and GitHub.",
+      "manifest_ref": "benchmarks/datasets/cjk/manifest.json"
+    }
+  ],
+  "case_bindings": [
+    {
+      "case_id": "A-S01-CASE-001",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S01-CASE-002",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S01-CASE-003",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S01-CASE-004",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S01-CASE-005",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S01-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S01-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S01-CASE-103",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S01-CASE-201",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C01",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S01-CASE-301",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C01",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S01-CASE-501",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "A-S02-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S02-CASE-201",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C03",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S02-CASE-301",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C03",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S03-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S03-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S04-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S04-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S04-CASE-301",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C02",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S05-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S05-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S05-CASE-201",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C04",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S06-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S06-CASE-201",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C09",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S08-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S08-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S09-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S12-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S12-CASE-102",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S12-CASE-201",
+      "dataset_id": "real-user-requests-askovo",
+      "topic_id": "ASK-C07",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "A-S14-CASE-101",
+      "dataset_id": "askovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-103",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-201",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C01",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-501",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-502",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-503",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-504",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-505",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S01-CASE-506",
+      "dataset_id": "domain-corpus",
+      "topic_id": "domain",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S02-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S02-CASE-201",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C02",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S03-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S03-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S04-CASE-001",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S04-CASE-002",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S04-CASE-003",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S04-CASE-004",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S04-CASE-005",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S04-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S04-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S04-CASE-301",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C04",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S04-CASE-504",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "F-S05-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S05-CASE-201",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C05",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S05-CASE-301",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C05",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S06-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S06-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S06-CASE-201",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C06",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S06-CASE-301",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C06",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S07-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S07-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S08-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S08-CASE-201",
+      "dataset_id": "real-user-requests-folovo",
+      "topic_id": "FOL-C08",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S09-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S09-CASE-102",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "F-S10-CASE-101",
+      "dataset_id": "folovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S01-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S01-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S01-CASE-301",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C01",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-001",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S02-CASE-002",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S02-CASE-003",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S02-CASE-004",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S02-CASE-005",
+      "dataset_id": "flagship-variants",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S02-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-103",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-201",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C02",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-301",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C02",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S02-CASE-502",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "G-S03-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S03-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S03-CASE-301",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C03",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S04-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S08-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S08-CASE-201",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C07",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S10-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S10-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S11-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S11-CASE-201",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C09",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S12-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S12-CASE-201",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C05",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S14-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S14-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S14-CASE-201",
+      "dataset_id": "real-user-requests-growovo",
+      "topic_id": "GRO-C06",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S16-CASE-101",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "G-S16-CASE-102",
+      "dataset_id": "growovo-public-corpus",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S01-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S01-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C01",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S02-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S02-CASE-102",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S02-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C03",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S02-CASE-301",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C03",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S04-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S04-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C07",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S05-CASE-102",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S06-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S06-CASE-102",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S06-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C06",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S06-CASE-301",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C06",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S07-CASE-001",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-002",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-003",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-004",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-005",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-102",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S07-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C02",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S07-CASE-503",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S08-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S08-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C08",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S09-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S11-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S11-CASE-102",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "regression",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S11-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C04",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S13-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "generalization",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S14-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S14-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C05",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S14-CASE-301",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C05",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S15-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S15-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C09",
+      "split": "capability",
+      "input_class": "public_corpus"
+    },
+    {
+      "case_id": "V-S16-CASE-101",
+      "dataset_id": "verovo-public-pricing-fixtures",
+      "topic_id": null,
+      "split": "capability",
+      "input_class": "synthetic"
+    },
+    {
+      "case_id": "V-S16-CASE-201",
+      "dataset_id": "real-user-requests-verovo",
+      "topic_id": "VER-C10",
+      "split": "capability",
+      "input_class": "public_corpus"
+    }
+  ],
+  "boundary": "公开语料是便利样本，不是代表性市场样本；用例通过只证明在给定切片上完成交付，不证明真实业务结果。",
+  "real_request_catalog": "benchmarks/datasets/real-requests/catalog.json"
+}

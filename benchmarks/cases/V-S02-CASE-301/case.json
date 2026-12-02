@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S02-CASE-301",
+  "scenario_id": "V-S02",
+  "product": "verovo",
+  "title": "Does prompt_token usage affect my billing when using Azure OpenAI models with your own data?",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/question.md",
+    "inputs/source.md",
+    "inputs/request.json"
+  ],
+  "source_refs": [
+    {
+      "url": "https://stackoverflow.com/questions/79007155/does-prompt-token-usage-affect-my-billing-when-using-azure-openai-models-with-yo",
+      "license": "CC BY-SA 4.0",
+      "author": "Matt Kornfield"
+    }
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Verbatim public question with a community answer; public Q&A convenience sample."
+}

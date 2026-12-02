@@ -1,0 +1,23 @@
+{
+  "_selftest_required": [],
+  "currency": "USD",
+  "invoice_total": 2800.44,
+  "recomputed_total": 2763.72,
+  "total_difference": 36.72,
+  "duplicate_retry_charge": 24.0,
+  "price_mismatch": 10.0,
+  "payments_total": 2600.0,
+  "outstanding_invoice": 200.44,
+  "outstanding_recomputed": 163.72,
+  "issues": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "unknown_items": []
+}

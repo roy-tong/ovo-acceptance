@@ -1,0 +1,6 @@
+{"accepted": true, "input_tokens": 200000, "model": "claude-sonnet-5.5", "output_tokens": 20000, "task_id": "T-01"}
+{"accepted": true, "input_tokens": 150000, "model": "claude-sonnet-5.5", "output_tokens": 15000, "task_id": "T-02"}
+{"accepted": true, "input_tokens": 60000, "model": "claude-opus-5.5", "output_tokens": 10000, "task_id": "T-03"}
+{"accepted": true, "input_tokens": 500000, "model": "claude-haiku-5.5", "output_tokens": 50000, "task_id": "T-04"}
+{"accepted": false, "input_tokens": 100000, "model": "claude-sonnet-5.5", "output_tokens": 10000, "task_id": "T-05"}
+{"accepted": false, "input_tokens": 40000, "model": "claude-opus-5.5", "output_tokens": 5000, "task_id": "T-06"}

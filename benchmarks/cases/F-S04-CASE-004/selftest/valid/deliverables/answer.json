@@ -1,0 +1,22 @@
+{
+  "_selftest_required": [],
+  "need": [],
+  "assumptions": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "conflict": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

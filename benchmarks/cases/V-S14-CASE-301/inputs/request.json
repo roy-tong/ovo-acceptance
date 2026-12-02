@@ -1,0 +1,11 @@
+{
+  "request_id": "hn-ask:39698707",
+  "product": "verovo",
+  "capability": "VER-C05",
+  "source_type": "ask_hn",
+  "source_url": "https://news.ycombinator.com/item?id=39698707",
+  "title": "Ask HN: AI projects that have hit the trifecta of Benefit, Cost and Time",
+  "question": "Looking at many of the ongoing AI projects, I wonder if they are consistently hitting the trifecta of Cost, Time and Benefits. Even something like chatGPT is a loss maker.https://finance.yahoo.com/news/chatgpt-cost-bomb-openais-losses-125101043.htmlAre there any strong examples I can cite where AI has delivered/over delivered? Or majority of them vaporware?",
+  "user_need": "回答这个问题：Ask HN: AI projects that have hit the trifecta of Benefit, Cost and Time",
+  "expected_result": "一个被社区接受的可执行答案"
+}

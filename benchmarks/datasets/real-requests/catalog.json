@@ -1,0 +1,91 @@
+{
+  "version": "2026-12-01",
+  "generated_at": "2026-12-01T23:00:00+08:00",
+  "datasets": [
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-askovo",
+      "product": "askovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 39,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-folovo",
+      "product": "folovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 37,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-growovo",
+      "product": "growovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 43,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    },
+    {
+      "schema": "ovo.eval-dataset/1",
+      "dataset_id": "real-user-requests-verovo",
+      "product": "verovo",
+      "collected_at": "2026-12-01T23:00:00+08:00",
+      "record_count": 34,
+      "corpus_ref": "benchmarks/datasets/real-requests/requests.jsonl",
+      "source_policy": {
+        "access": "family real-task registry (curated summaries) and public APIs",
+        "privacy": "private sessions keep curated summaries; public Q&A keeps attribution and license",
+        "terms": "Stack Overflow CC BY-SA 4.0; HN public content; blocked sources stay blocked"
+      },
+      "coverage_gaps": [
+        "Private sessions do not expose raw prompts by registry policy.",
+        "Public Q&A is a convenience sample of questions, not a representative user panel."
+      ],
+      "notes": "Real user needs, real inputs and desired results; not a representative market sample."
+    }
+  ],
+  "layers": [
+    "user_need",
+    "user_input",
+    "expected_result",
+    "reference_answer"
+  ],
+  "boundary": "Real request does not equal real business outcome; delivery_status is historical.",
+  "case_bindings": [],
+  "private_split": {
+    "private_cases": 37,
+    "private_requests": 37,
+    "private_root": "benchmarks-private"
+  }
+}

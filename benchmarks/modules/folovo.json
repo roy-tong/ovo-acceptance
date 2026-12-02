@@ -1,0 +1,32 @@
+{
+  "schema": "ovo.eval-module-registry/1",
+  "product": "folovo",
+  "version": "1",
+  "modules": [
+    {
+      "module_id": "content-router",
+      "name": "内容路线选择",
+      "hypothesis": "材料充分时跳过研究可减少人工确认",
+      "metric": "unnecessary_research_rate"
+    },
+    {
+      "module_id": "voice-profile",
+      "name": "Voice Profile",
+      "hypothesis": "个性化风格提高稿件采用率",
+      "metric": "first_acceptance_rate"
+    },
+    {
+      "module_id": "evidence-gate",
+      "name": "证据门",
+      "hypothesis": "固定证据门槛减少事实错误",
+      "metric": "unsupported_claim_rate"
+    },
+    {
+      "module_id": "creative-direction",
+      "name": "Creative Direction",
+      "hypothesis": "视觉方向提高演示质量",
+      "metric": "visual_quality_score"
+    }
+  ],
+  "boundary": "候选模块清单，用于消融计划；未安装变体前没有消融结果。"
+}

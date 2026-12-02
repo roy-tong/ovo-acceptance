@@ -1,0 +1,145 @@
+{
+  "source": "ovo-lab/knowledge/platforms",
+  "platforms": {
+    "x": [
+      {
+        "rule_id": "growovo.x.limit.body",
+        "kind": "official",
+        "value": {
+          "min": 0,
+          "max": 280
+        },
+        "statement": "280 是官方 API 单条上限，不是所有客户端的内容上限"
+      },
+      {
+        "rule_id": "growovo.x.limit.hashtags",
+        "kind": "editorial_default",
+        "value": {
+          "max": 2
+        },
+        "statement": ""
+      },
+      {
+        "rule_id": "folovo.x.editorial.structure",
+        "kind": "editorial_default",
+        "value": {
+          "structure": [
+            "thread"
+          ]
+        },
+        "statement": ""
+      },
+      {
+        "rule_id": "folovo.x.editorial.forbids",
+        "kind": "editorial_default",
+        "value": {
+          "forbids": [
+            "长段落"
+          ]
+        },
+        "statement": ""
+      },
+      {
+        "rule_id": "folovo.x.limit.paragraph",
+        "kind": "editorial_default",
+        "value": {
+          "max": 280
+        },
+        "statement": ""
+      }
+    ],
+    "xiaohongshu": [
+      {
+        "rule_id": "growovo.xiaohongshu.gate.contact_info",
+        "kind": "official",
+        "value": {
+          "level": "error",
+          "detector": "contact_info"
+        },
+        "statement": "笔记或私信出现微信号、电话、站外链接，按交易导流处理（情节严重封号）"
+      },
+      {
+        "rule_id": "growovo.xiaohongshu.gate.ai_label",
+        "kind": "official",
+        "value": {
+          "level": "warning",
+          "detector": null
+        },
+        "statement": "AI 生成内容须显式标识，未标识会限制推荐；虚拟人须亮明身份"
+      },
+      {
+        "rule_id": "folovo.xiaohongshu.limit.body",
+        "kind": "editorial_default",
+        "value": {
+          "min": 300,
+          "max": 900,
+          "default": 600
+        },
+        "statement": "Folovo 的编辑默认值；未经平台官方来源核实"
+      },
+      {
+        "rule_id": "folovo.xiaohongshu.limit.title",
+        "kind": "editorial_default",
+        "value": {
+          "max": 20
+        },
+        "statement": "编辑默认值"
+      },
+      {
+        "rule_id": "folovo.xiaohongshu.editorial.requires",
+        "kind": "editorial_default",
+        "value": {
+          "requires": [
+            "tags",
+            "short_paragraphs"
+          ]
+        },
+        "statement": ""
+      }
+    ],
+    "wechat": [
+      {
+        "rule_id": "folovo.wechat.limit.body",
+        "kind": "editorial_default",
+        "value": {
+          "min": 1500,
+          "max": 4000,
+          "default": 3000
+        },
+        "statement": "Folovo 的编辑默认值；未经平台官方来源核实"
+      },
+      {
+        "rule_id": "folovo.wechat.limit.title",
+        "kind": "editorial_default",
+        "value": {
+          "max": 30
+        },
+        "statement": "编辑默认值"
+      },
+      {
+        "rule_id": "folovo.wechat.editorial.requires",
+        "kind": "editorial_default",
+        "value": {
+          "requires": [
+            "inline_citations",
+            "section_headings",
+            "closing_question"
+          ]
+        },
+        "statement": ""
+      },
+      {
+        "rule_id": "folovo.wechat.editorial.forbids",
+        "kind": "editorial_default",
+        "value": {
+          "forbids": [
+            "标题党",
+            "未证实指控"
+          ]
+        },
+        "statement": ""
+      }
+    ]
+  },
+  "boundary": "editorial_default 不是平台硬上限；发布前以平台后台为准"
+}

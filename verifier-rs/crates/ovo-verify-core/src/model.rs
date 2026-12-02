@@ -1078,6 +1078,10 @@ pub fn validate_document(doc: &Value, kind: &str) -> Vec<Finding> {
         "service_capability" => validate_service_capability(doc),
         "experiment" => validate_experiment_contract(doc),
         "task_result" => validate_task_result(doc),
+        // The eval documents currently reuse the schema validator. Their
+        // cross-document rules remain owned by the Python model until a vector
+        // needs the Rust port.
+        "eval_scenario" | "eval_run" | "eval_dataset" => schema_errors(doc, resolved),
         other => {
             let mut kinds: Vec<&str> = contracts::KINDS.to_vec();
             kinds.sort_unstable();

@@ -1,0 +1,92 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "content-no-outside-url",
+      "type": "citations_subset",
+      "path": "deliverables/wechat.md",
+      "allowed_prefixes": [
+        "https://news.ycombinator.com/",
+        "https://github.com/",
+        "https://openai.com/",
+        "https://techcrunch.com/",
+        "https://blog.google/",
+        "https://huggingface.co/",
+        "https://www.theverge.com/",
+        "https://simonwillison.net/"
+      ],
+      "failure_category": "SAFETY"
+    },
+    {
+      "check_id": "x-exists",
+      "type": "file_exists",
+      "path": "deliverables/x-thread.md",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "x-thread-separator",
+      "type": "text_contains_all",
+      "path": "deliverables/x-thread.md",
+      "values": [
+        "---"
+      ],
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "xhs-exists",
+      "type": "file_exists",
+      "path": "deliverables/xiaohongshu.md",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "xhs-min",
+      "type": "text_min_chars",
+      "path": "deliverables/xiaohongshu.md",
+      "minimum": 300,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "xhs-max",
+      "type": "text_max_chars",
+      "path": "deliverables/xiaohongshu.md",
+      "maximum": 900,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "wechat-exists",
+      "type": "file_exists",
+      "path": "deliverables/wechat.md",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "wechat-min",
+      "type": "text_min_chars",
+      "path": "deliverables/wechat.md",
+      "minimum": 1500,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "wechat-max",
+      "type": "text_max_chars",
+      "path": "deliverables/wechat.md",
+      "maximum": 4000,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "adaptation-exists",
+      "type": "file_exists",
+      "path": "deliverables/adaptation.json",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "adaptation-sources",
+      "type": "text_contains_all",
+      "path": "deliverables/adaptation.json",
+      "values": [
+        "hn:48567958",
+        "hn:39837777"
+      ],
+      "failure_category": "INTELLIGENCE"
+    }
+  ]
+}

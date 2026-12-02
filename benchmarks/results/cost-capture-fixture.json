@@ -1,0 +1,27 @@
+{
+  "schema": "ovo.eval-cost-ledger/1",
+  "source": "benchmarks/results/cost-capture-fixture.jsonl",
+  "currency": "USD",
+  "rows": 3,
+  "input_tokens": 250000,
+  "output_tokens": 25000,
+  "total_cost": 0.4845,
+  "by_model": {
+    "claude-haiku-5.5": {
+      "input_tokens": 80000,
+      "output_tokens": 8000,
+      "cost": 0.012
+    },
+    "claude-sonnet-5.5": {
+      "input_tokens": 120000,
+      "output_tokens": 12000,
+      "cost": 0.36
+    },
+    "gemini-4-hydrogen": {
+      "input_tokens": 50000,
+      "output_tokens": 5000,
+      "cost": 0.1125
+    }
+  },
+  "boundary": "Fixture/ledger only; not proof of a real host run or incremental value."
+}

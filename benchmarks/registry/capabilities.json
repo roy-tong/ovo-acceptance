@@ -1,0 +1,471 @@
+{
+  "schema": "ovo.eval-capability-catalog/1",
+  "version": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source": "OVO Eval 方案第六节能力矩阵；场景映射保留 2026-11-25 目录 ID。",
+  "capabilities": [
+    {
+      "capability_id": "ASK-C01",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "新产品机会研究",
+      "statement": "从产品想法出发，界定目标用户、真实痛点、替代方案与机会判断。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S01"
+      ]
+    },
+    {
+      "capability_id": "ASK-C02",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "需求假设验证",
+      "statement": "把需求假设转成可证伪的研究计划，并用证据决定继续、修正或停止。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S04",
+        "A-S07",
+        "A-S15"
+      ]
+    },
+    {
+      "capability_id": "ASK-C03",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "市场规模研究",
+      "statement": "用可追溯的一手和二手证据估算市场范围、增长与不确定性。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S02"
+      ]
+    },
+    {
+      "capability_id": "ASK-C04",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "竞争格局研究",
+      "statement": "识别直接与替代方案，比较能力和定位，指出未验证的差异化机会。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S05"
+      ]
+    },
+    {
+      "capability_id": "ASK-C05",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "用户需求聚类",
+      "statement": "从访谈、反馈和行为记录中聚类需求，区分高频信号与重复噪声。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S03"
+      ]
+    },
+    {
+      "capability_id": "ASK-C06",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "一手研究执行",
+      "statement": "设计并执行访谈、问卷或观察研究，保留原始记录和范围限制。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S03",
+        "A-S09",
+        "A-S10"
+      ]
+    },
+    {
+      "capability_id": "ASK-C07",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "价格与付费验证",
+      "statement": "设计价格与付费意愿验证，区分声称意愿和真实支付证据。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S12"
+      ]
+    },
+    {
+      "capability_id": "ASK-C08",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "MVP 行为验证",
+      "statement": "用可运行的最小产品和行为数据验证需求，而不是只收集意见。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S11",
+        "A-S13",
+        "A-S14"
+      ]
+    },
+    {
+      "capability_id": "ASK-C09",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "存量产品流失研究",
+      "statement": "从留存、反馈和使用记录中定位流失原因，给出优先需求与反证。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S06",
+        "A-S15"
+      ]
+    },
+    {
+      "capability_id": "ASK-C10",
+      "product": "askovo",
+      "service": "demand_validation",
+      "name": "持续产品情报",
+      "statement": "持续跟踪竞品、用户和市场信号，形成可复查的产品情报。",
+      "owner": "askovo",
+      "scenario_ids": [
+        "A-S08"
+      ]
+    },
+    {
+      "capability_id": "GRO-C01",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "零基础 GTM",
+      "statement": "从产品资料出发，确定 ICP、渠道、信息和首批动作。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S01",
+        "G-S09"
+      ]
+    },
+    {
+      "capability_id": "GRO-C02",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "首批真实用户",
+      "statement": "找到并触达合格潜在用户，记录授权、回执和采用状态。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S02",
+        "G-S03",
+        "G-S07"
+      ]
+    },
+    {
+      "capability_id": "GRO-C03",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "市场监听",
+      "statement": "持续收集竞品、社区和用户信号，形成可执行机会。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S03"
+      ]
+    },
+    {
+      "capability_id": "GRO-C04",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "社区运营",
+      "statement": "在授权社区持续互动、答疑和内容分发，跟踪真实回应。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S04",
+        "G-S05",
+        "G-S06"
+      ]
+    },
+    {
+      "capability_id": "GRO-C05",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "SEO/GEO 审计",
+      "statement": "审计站点和内容在搜索与生成式引擎中的可见性。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S12",
+        "G-S13"
+      ]
+    },
+    {
+      "capability_id": "GRO-C06",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "Agent 分发",
+      "statement": "让 Agent 能发现、安装并推荐产品，验证分发链路。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S14"
+      ]
+    },
+    {
+      "capability_id": "GRO-C07",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "转化诊断",
+      "statement": "从访问、试用和回复数据定位漏斗问题并设计实验。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S08",
+        "G-S15"
+      ]
+    },
+    {
+      "capability_id": "GRO-C08",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "激活与上手",
+      "statement": "设计并执行新用户激活路径，验证首日和首周行为。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S10"
+      ]
+    },
+    {
+      "capability_id": "GRO-C09",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "留存与召回",
+      "statement": "识别流失信号，执行召回并记录真实回流。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S11"
+      ]
+    },
+    {
+      "capability_id": "GRO-C10",
+      "product": "growovo",
+      "service": "growth_operations",
+      "name": "长期托管增长",
+      "statement": "在明确授权、账号和配额内持续运营，按周期复盘。",
+      "owner": "growovo",
+      "scenario_ids": [
+        "G-S16"
+      ]
+    },
+    {
+      "capability_id": "VER-C01",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "消费健康检查",
+      "statement": "盘点 AI 工具与 Agent 消费，识别异常和未知项。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S01",
+        "V-S04"
+      ]
+    },
+    {
+      "capability_id": "VER-C02",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "账单独立核验",
+      "statement": "独立重算账单，区分应付、已付、退款和未决区间。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S07",
+        "V-S09"
+      ]
+    },
+    {
+      "capability_id": "VER-C03",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "任务成本计算",
+      "statement": "把模型、工具和人工成本归集到已验收任务。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S02",
+        "V-S03",
+        "V-S09",
+        "V-S10"
+      ]
+    },
+    {
+      "capability_id": "VER-C04",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "工具与模型比较",
+      "statement": "在相同任务和验收标准下比较成本与交付质量。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S11",
+        "V-S12",
+        "V-S13"
+      ]
+    },
+    {
+      "capability_id": "VER-C05",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "增量价值归因",
+      "statement": "区分成本变化与业务结果变化，避免把相关性当因果。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S14"
+      ]
+    },
+    {
+      "capability_id": "VER-C06",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "预算控制",
+      "statement": "在授权范围内设置预算、阈值和停止条件。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S06"
+      ]
+    },
+    {
+      "capability_id": "VER-C07",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "消费异常诊断",
+      "statement": "从用量、重试和计费规则定位异常原因。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S04",
+        "V-S05"
+      ]
+    },
+    {
+      "capability_id": "VER-C08",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "供应商争议",
+      "statement": "用可重算证据支持退款、差额或供应商沟通。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S08"
+      ]
+    },
+    {
+      "capability_id": "VER-C09",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "AI 采购优化",
+      "statement": "基于任务经济性和交付质量给出采购、续费或替换建议。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S15"
+      ]
+    },
+    {
+      "capability_id": "VER-C10",
+      "product": "verovo",
+      "service": "economic_verification",
+      "name": "持续经济优化",
+      "statement": "持续监控成本、验收和价值，按周期优化。",
+      "owner": "verovo",
+      "scenario_ids": [
+        "V-S16"
+      ]
+    },
+    {
+      "capability_id": "FOL-C01",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "个性化信息简报",
+      "statement": "按用户关注点聚合多源信息，形成可追溯简报。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S01"
+      ]
+    },
+    {
+      "capability_id": "FOL-C02",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "文章解读与分析",
+      "statement": "对给定文章做结构、论据和隐含假设分析。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S02"
+      ]
+    },
+    {
+      "capability_id": "FOL-C03",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "主题研究与选题",
+      "statement": "从信号和来源中形成有证据的选题与角度。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S03"
+      ]
+    },
+    {
+      "capability_id": "FOL-C04",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "深度文章创作",
+      "statement": "从材料到有观点、有证据的深度文章。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S04"
+      ]
+    },
+    {
+      "capability_id": "FOL-C05",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "个人风格写作",
+      "statement": "按授权 Voice Profile 保持用户风格。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S05"
+      ]
+    },
+    {
+      "capability_id": "FOL-C06",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "原稿编辑润色",
+      "statement": "在不改变事实和作者立场的前提下编辑原稿。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S06"
+      ]
+    },
+    {
+      "capability_id": "FOL-C07",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "多平台内容适配",
+      "statement": "按平台规则改写标题、结构和长度。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S07"
+      ]
+    },
+    {
+      "capability_id": "FOL-C08",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "PPT/视觉生产",
+      "statement": "把内容转成可编辑、可渲染的演示或视觉稿。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S08"
+      ]
+    },
+    {
+      "capability_id": "FOL-C09",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "报告与内容资产",
+      "statement": "形成可复用、可追溯的内容资产和报告。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S09"
+      ]
+    },
+    {
+      "capability_id": "FOL-C10",
+      "product": "folovo",
+      "service": "content_production",
+      "name": "持续内容服务",
+      "statement": "在授权主题和频率内持续生产、复盘和更新。",
+      "owner": "folovo",
+      "scenario_ids": [
+        "F-S10"
+      ]
+    }
+  ],
+  "boundary": "能力登记不是能力证明；每个能力仍需要场景合同、用例和独立证据。"
+}

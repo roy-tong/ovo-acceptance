@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S11-CASE-201",
+  "scenario_id": "V-S11",
+  "product": "verovo",
+  "title": "Ask HN: Cloud infra cost model for a typical SaaS?",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "source_refs": [
+    "RR-VEROVO-hnask23624977"
+  ],
+  "source_type": "ask_hn",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/request.json",
+    "inputs/question.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Real user request; private tasks use curated summaries, public Q&A is verbatim."
+}

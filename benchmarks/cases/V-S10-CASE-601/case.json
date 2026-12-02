@@ -1,0 +1,40 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S10-CASE-601",
+  "scenario_id": "V-S10",
+  "product": "verovo",
+  "title": "Verovo V-S10（公开价格夹具）",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/price-book.json",
+    "inputs/pricing-sources.md",
+    "inputs/tasks.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/price-book.json",
+        "inputs/pricing-sources.md",
+        "inputs/tasks.jsonl"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "scenario_coverage": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary.",
+  "prompt_family": "VER-PUBLIC-COVERAGE",
+  "reuse_reason": "同一账单/成本场景模板在费用归集、任务经济性与模型组合三个场景"
+}

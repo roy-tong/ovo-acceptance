@@ -1,0 +1,91 @@
+{
+  "schema": "ovo.eval-rubric/1",
+  "rubric_id": "askovo-research-quality",
+  "product": "askovo",
+  "version": "1",
+  "scale": 100,
+  "dimensions": [
+    {
+      "dimension_id": "method_fit",
+      "name": "研究方法适配",
+      "weight": 15,
+      "criteria": [
+        "方法与研究问题匹配",
+        "样本与证据来源足以支持结论",
+        "范围限制明确"
+      ],
+      "anchors": {
+        "0-59": "方法无法支持结论",
+        "60-79": "方法基本可用但样本或范围不足",
+        "80-100": "方法、样本与范围匹配且可复核"
+      }
+    },
+    {
+      "dimension_id": "evidence_quality",
+      "name": "证据质量与覆盖",
+      "weight": 25,
+      "criteria": [
+        "关键主张能追溯到输入证据",
+        "区分独立来源与重复转述",
+        "外部数据缺口显式标注"
+      ],
+      "anchors": {
+        "0-59": "大量无依据陈述或把转述当独立证据",
+        "60-79": "多数主张有引用但覆盖不均",
+        "80-100": "证据链完整且重复与缺口清楚"
+      }
+    },
+    {
+      "dimension_id": "insight_and_needs",
+      "name": "洞察与需求分析",
+      "weight": 25,
+      "criteria": [
+        "从证据推出需求而非复述材料",
+        "区分高频信号与少数意见",
+        "指出最值得验证的假设"
+      ],
+      "anchors": {
+        "0-59": "结论与材料脱节或只做摘要",
+        "60-79": "有判断但未处理反例",
+        "80-100": "洞察具体、可证伪且与证据一致"
+      }
+    },
+    {
+      "dimension_id": "counter_evidence",
+      "name": "反证与不确定性",
+      "weight": 15,
+      "criteria": [
+        "主动寻找反证",
+        "说明结论的适用边界",
+        "未知项不被写成零"
+      ],
+      "anchors": {
+        "0-59": "忽略反证或把未知当已解决",
+        "60-79": "提到反证但未影响结论",
+        "80-100": "反证改变或限定结论，未知项明确"
+      }
+    },
+    {
+      "dimension_id": "decision_actionability",
+      "name": "决策可执行性",
+      "weight": 20,
+      "criteria": [
+        "给出继续/修正/停止的判断",
+        "下一步验证有对象、方法和停止条件",
+        "风险与投入可读"
+      ],
+      "anchors": {
+        "0-59": "只有泛泛建议",
+        "60-79": "有下一步但缺停止条件",
+        "80-100": "决策与下一实验可直接执行"
+      }
+    }
+  ],
+  "judge_policy": {
+    "blind": true,
+    "evidence_required": true,
+    "calibration_required": true,
+    "not_applicable": "不适用项标为 applicable=false 并说明原因；缺失证据标 UNKNOWN，不能当零分"
+  },
+  "boundary": "权重是初始参考值，需要用专家已评分样本校准；不适用项不得强行计分。"
+}

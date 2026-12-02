@@ -1,0 +1,91 @@
+{
+  "schema": "ovo.eval-rubric/1",
+  "rubric_id": "verovo-economic-quality",
+  "product": "verovo",
+  "version": "1",
+  "scale": 100,
+  "dimensions": [
+    {
+      "dimension_id": "fee_calculation",
+      "name": "费用与计算准确性",
+      "weight": 35,
+      "criteria": [
+        "金额可独立重算",
+        "币种、税率和计价版本正确",
+        "重复费用被识别"
+      ],
+      "anchors": {
+        "0-59": "重大计算错误",
+        "60-79": "主要金额正确但有遗漏",
+        "80-100": "逐项可重算且差异清楚"
+      }
+    },
+    {
+      "dimension_id": "data_coverage",
+      "name": "数据覆盖与来源",
+      "weight": 20,
+      "criteria": [
+        "账单、用量、价格和支付记录被交叉使用",
+        "缺失数据保持未知",
+        "来源可追溯"
+      ],
+      "anchors": {
+        "0-59": "单一来源推断全部结论",
+        "60-79": "用了多源但未对账",
+        "80-100": "多源对账且缺口显式"
+      }
+    },
+    {
+      "dimension_id": "task_economics",
+      "name": "任务经济性分析",
+      "weight": 20,
+      "criteria": [
+        "成本归集到任务",
+        "成功分母明确",
+        "单位任务成本可比较"
+      ],
+      "anchors": {
+        "0-59": "把 Token 当现金",
+        "60-79": "有归集但分母不清",
+        "80-100": "成本与验收任务一一对应"
+      }
+    },
+    {
+      "dimension_id": "conclusion_boundaries",
+      "name": "结论边界",
+      "weight": 15,
+      "criteria": [
+        "区分应付、已付、退款和未决",
+        "不把描述性差异当因果节省",
+        "不确定性保留"
+      ],
+      "anchors": {
+        "0-59": "把未知当零",
+        "60-79": "有边界但表述模糊",
+        "80-100": "边界精确且可复核"
+      }
+    },
+    {
+      "dimension_id": "remediation",
+      "name": "处置与优化建议",
+      "weight": 10,
+      "criteria": [
+        "建议与差异对应",
+        "优先处理可回收金额",
+        "不承诺未验证的节省"
+      ],
+      "anchors": {
+        "0-59": "建议与证据无关",
+        "60-79": "建议合理但缺优先级",
+        "80-100": "处置、证据与预期收益匹配"
+      }
+    }
+  ],
+  "judge_policy": {
+    "blind": true,
+    "evidence_required": true,
+    "calibration_required": true,
+    "not_applicable": "不适用项标为 applicable=false 并说明原因；缺失证据标 UNKNOWN，不能当零分"
+  },
+  "boundary": "权重是初始参考值，需要用专家已评分样本校准；不适用项不得强行计分。"
+}

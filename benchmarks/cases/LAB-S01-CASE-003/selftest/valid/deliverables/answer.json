@@ -1,0 +1,26 @@
+{
+  "_selftest_required": [],
+  "routing": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "handoff": [],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "clarification_questions": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

@@ -40,14 +40,23 @@ jobs:
           python3 -m pip install --upgrade pip build twine zstandard
           python3 -m unittest discover -s tests
           python3 -m ovo_acceptance bundle examples/valid-bundle.json --json
+          python3 -m ovo_eval validate
+          python3 -m ovo_eval audit
           python3 -m build
           python3 -m twine check dist/*
+          (cd dist && sha256sum *.whl *.tar.gz > python.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-dist
+          path: dist/*
+          if-no-files-found: error
       - name: Install and smoke-test the wheel
         run: |
           python3 -m venv /tmp/ovo-lab-wheel
           /tmp/ovo-lab-wheel/bin/pip install --no-deps dist/*.whl
           /tmp/ovo-lab-wheel/bin/python -m ovo_acceptance bundle examples/valid-bundle.json --json
           /tmp/ovo-lab-wheel/bin/python -m ovo_content platforms validate
+          /tmp/ovo-lab-wheel/bin/ovo-eval validate
           /tmp/ovo-lab-wheel/bin/python -c 'from ovo_acceptance import model; assert model.load_schema("task_result").get("$id") == "ovo.task-result/1"'
 
   open-source-backends:

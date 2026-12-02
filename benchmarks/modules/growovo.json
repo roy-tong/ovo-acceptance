@@ -1,0 +1,26 @@
+{
+  "schema": "ovo.eval-module-registry/1",
+  "product": "growovo",
+  "version": "1",
+  "modules": [
+    {
+      "module_id": "policy-resolver",
+      "name": "策略解析器",
+      "hypothesis": "统一策略解析减少冲突和重复确认",
+      "metric": "policy_conflict_rate"
+    },
+    {
+      "module_id": "browser-execution",
+      "name": "受管浏览器执行",
+      "hypothesis": "具名授权的受管执行减少重复外部动作",
+      "metric": "duplicate_action_rate"
+    },
+    {
+      "module_id": "followup-state",
+      "name": "跟进状态",
+      "hypothesis": "持久化跟进状态减少用户重复说明",
+      "metric": "recovery_success_rate"
+    }
+  ],
+  "boundary": "候选模块清单，用于消融计划；未安装变体前没有消融结果。"
+}

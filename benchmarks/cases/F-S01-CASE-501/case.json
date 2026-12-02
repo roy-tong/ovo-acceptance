@@ -1,0 +1,33 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S01-CASE-501",
+  "scenario_id": "F-S01",
+  "product": "folovo",
+  "title": "互联网领域简报（公开信号）",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/brief.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/domains/corpus.jsonl",
+      "domain": "internet"
+    }
+  ],
+  "suite_roles": {
+    "domain_corpus": true
+  },
+  "notes": "Domain briefing from public signals; not a market sample."
+}

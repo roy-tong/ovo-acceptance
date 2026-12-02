@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S02-CASE-101",
+  "scenario_id": "G-S02",
+  "product": "growovo",
+  "title": "AI 编码 Agent 的首批真实用户",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/policy.json",
+    "inputs/product.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:47491466",
+        "hn:48089289",
+        "hn:47924586",
+        "hn:46018229",
+        "hn:43704579",
+        "hn:46943506",
+        "hn:50444023",
+        "hn:50673207"
+      ]
+    }
+  ]
+}

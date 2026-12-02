@@ -1,0 +1,26 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "verovo-public-pricing-fixtures",
+  "product": "verovo",
+  "collected_at": "2026-12-01T14:06:26+00:00",
+  "corpus_ref": "benchmarks/datasets/verovo/pricing-sources.jsonl",
+  "record_count": 14,
+  "by_platform": {
+    "pricing_page": 14
+  },
+  "by_split": {
+    "pricing": 14
+  },
+  "by_topic": {},
+  "sha256": "sha256:6827f76c8cc5afb98e2279b11b344b63392b482e657e94de028e785a0406f511",
+  "source_policy": {
+    "access": "public vendor pricing pages, read-only fetch",
+    "usage": "normalized price book plus synthetic invoices and usage",
+    "terms": "pricing pages are cited with URL, fetch time and sha256"
+  },
+  "coverage_gaps": [
+    "Perplexity pricing returned 403 and is not used.",
+    "Usage, invoices and payments are synthetic fixtures built from public list prices."
+  ],
+  "notes": "Normalized public prices plus synthetic usage; not a real customer bill."
+}

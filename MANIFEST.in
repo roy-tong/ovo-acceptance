@@ -3,3 +3,10 @@ include README.md
 recursive-include contracts *.json
 recursive-include examples *.json
 recursive-include knowledge *.json
+recursive-include benchmarks *.json
+recursive-include benchmarks *.jsonl
+recursive-include benchmarks *.md
+recursive-include benchmarks *.csv
+recursive-include eval_policies *.json
+global-exclude expected-*
+prune benchmarks-private

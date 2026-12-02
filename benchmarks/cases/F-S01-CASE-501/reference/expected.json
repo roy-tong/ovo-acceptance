@@ -1,0 +1,26 @@
+{
+  "case_id": "F-S01-CASE-501",
+  "domain": "internet",
+  "required_sources": [
+    {
+      "record_id": "domain:rss:083eba5744026de5",
+      "why": "领域切片中信息量较高的来源"
+    },
+    {
+      "record_id": "domain:rss:3685f7cce830fbdd",
+      "why": "领域切片中信息量较高的来源"
+    },
+    {
+      "record_id": "domain:rss:6c395f66a1b1b6e8",
+      "why": "领域切片中信息量较高的来源"
+    }
+  ],
+  "anchors": {
+    "min_items": 5,
+    "corpus_size": 30
+  },
+  "boundaries": [
+    "公开信号是便利样本，不是市场总体",
+    "arXiv 摘要是近期论文摘要，不是全文验证"
+  ]
+}

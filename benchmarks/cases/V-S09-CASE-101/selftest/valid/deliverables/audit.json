@@ -1,0 +1,14 @@
+{
+  "_selftest_required": [],
+  "invoice_total": 2839.32,
+  "recomputed_total": 2785.32,
+  "total_difference": 54.0,
+  "duplicate_retry_charge": 50.0,
+  "outstanding_invoice": 839.32,
+  "issues": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

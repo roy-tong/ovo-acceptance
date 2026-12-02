@@ -1,0 +1,34 @@
+{
+  "case_id": "F-S05-CASE-201",
+  "request_id": "RR-FOLOVO-so6200533",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/6200533/how-to-set-textview-textstyle-such-as-bold-italic",
+  "user_need": "回答这个问题：How to set TextView textStyle such as bold, italic",
+  "user_input": "How to set `TextView` style (bold or italic) within Java and without using the XML layout? In other words, I need to write `android:textStyle` with Java.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "``` textView.setTypeface(null, Typeface.BOLD_ITALIC); textView.setTypeface(null, Typeface.BOLD); textView.setTypeface(null, Typeface.ITALIC); textView.setTypeface(null, Typeface.NORMAL); ``` To keep the previous typeface ``` textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC) ```",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "delivered_result": "",
+  "boundaries": [
+    "私有任务只使用资产库的忠实摘要，不复制原始 prompt",
+    "公开问答保留原问题与社区答案，许可见来源记录",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ],
+  "key_tokens": [
+    "To keep the previous typeface",
+    "textView.setTypeface",
+    "Typeface.BOLD_ITALIC",
+    "Typeface.BOLD",
+    "Typeface.ITALIC"
+  ]
+}

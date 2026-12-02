@@ -1,0 +1,36 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "LAB-S02-CASE-601",
+  "scenario_id": "LAB-S02",
+  "product": "family",
+  "title": "研究一个行业信号，并把同一份证据写成公众号文章",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/askovo-ask-ai-meeting-notes.jsonl",
+    "inputs/folovo-fol-ai-briefing.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/family.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/askovo-ask-ai-meeting-notes.jsonl",
+        "inputs/folovo-fol-ai-briefing.jsonl"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cross_product": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary."
+}

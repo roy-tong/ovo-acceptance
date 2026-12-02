@@ -1,0 +1,29 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S01-CASE-004",
+  "scenario_id": "A-S01",
+  "product": "askovo",
+  "title": "A-S01-CASE-001（contradictory_input 变体）",
+  "variant": "contradictory_input",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/conflict.md",
+    "inputs/interviews.md",
+    "inputs/market-notes.md",
+    "inputs/product-idea.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "variant_matrix": true
+  },
+  "notes": "Hard-variant matrix; synthetic perturbation of a flagship case."
+}

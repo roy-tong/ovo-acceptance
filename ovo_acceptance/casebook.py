@@ -15,7 +15,7 @@ PRODUCT_PATTERNS = {
     "Askovo": re.compile(r"askovo|SURE|高尔夫|省钱小助手|七节点|HMC|用户研究|场景.{0,12}用户.{0,12}需求", re.I),
     "Growovo": re.compile(r"growovo|GTM|增长|launch|营销|发帖|回帖|外联|KOC|获客|运营", re.I),
     "Verovo": re.compile(r"verovo|agentmeasure|buyer.?ledger|核验|账期|对账|费用审计|回执核验", re.I),
-    "Folovo": re.compile(r"folovo", re.I),
+    "Folovo": re.compile(r"folovo|topicovo|deck|幻灯片|演示稿|内容生产|选题|成稿", re.I),
 }
 SECRET_PATTERNS = [
     re.compile(r"AIza[0-9A-Za-z_-]{20,}"),

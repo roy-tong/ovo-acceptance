@@ -1,0 +1,46 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "v-s01-case-101-contract",
+  "version": "1",
+  "created_at": "2026-12-01T22:30:00+08:00",
+  "owner": "ovo_lab",
+  "product": "verovo",
+  "goal": "独立重算 AI 成本与账单，输出可复核的审计结果。",
+  "inputs": [
+    {
+      "ref": "inputs/price-book.json",
+      "kind": "public_price_snapshot"
+    },
+    {
+      "ref": "inputs/pricing-sources.md",
+      "kind": "price_source_notes"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "机器可读审计",
+      "acceptance_criteria": [
+        "金额可独立重算",
+        "未知项保持未知",
+        "区分应付、已付和未决"
+      ],
+      "out_of_scope": [
+        "直接采用账单小计",
+        "把未核实金额当零"
+      ]
+    },
+    {
+      "id": "d2",
+      "description": "审计说明",
+      "acceptance_criteria": [
+        "差异有证据引用",
+        "处置建议与差异对应"
+      ],
+      "out_of_scope": [
+        "承诺未验证的节省"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

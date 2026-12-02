@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S07-CASE-102",
+  "scenario_id": "V-S07",
+  "product": "verovo",
+  "title": "账单算术回归",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/invoice.csv",
+    "inputs/payments.csv",
+    "inputs/price-book.json",
+    "inputs/pricing-sources.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "regression": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "prompt_family": "VER-BILLING-ANOMALY-TEMPLATE",
+  "reuse_reason": "同一账单/异常模板在不同期间和场景下的变体"
+}

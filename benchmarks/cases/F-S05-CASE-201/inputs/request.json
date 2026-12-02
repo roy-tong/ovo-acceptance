@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-FOLOVO-so6200533",
+  "product": "folovo",
+  "capability": "FOL-C05",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/6200533/how-to-set-textview-textstyle-such-as-bold-italic",
+  "title": "How to set TextView textStyle such as bold, italic",
+  "user_need": "回答这个问题：How to set TextView textStyle such as bold, italic",
+  "question": "How to set TextView textStyle such as bold, italic",
+  "user_role": "公开提问者",
+  "context": "Stack Overflow",
+  "pain": "How to set TextView textStyle such as bold, italic",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "How to set `TextView` style (bold or italic) within Java and without using the XML layout? In other words, I need to write `android:textStyle` with Java.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "``` textView.setTypeface(null, Typeface.BOLD_ITALIC); textView.setTypeface(null, Typeface.BOLD); textView.setTypeface(null, Typeface.ITALIC); textView.setTypeface(null, Typeface.NORMAL); ``` To keep the previous typeface ``` textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC) ```",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "CC BY-SA 4.0",
+  "answer_author": "Tanmay Mandal",
+  "answer_score": 2111,
+  "accepted": true,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

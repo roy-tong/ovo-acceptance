@@ -1,0 +1,55 @@
+{
+  "schema": "ovo.eval-host-adapters/1",
+  "adapters": {
+    "codex": {
+      "command": [],
+      "suggested_command": [
+        "codex",
+        "exec",
+        "--skip-git-repo-check",
+        "--cd",
+        "{workspace}",
+        "{prompt}"
+      ],
+      "env": {},
+      "timeout_seconds": 1800,
+      "verified": false,
+      "notes": "命令模板需在本机安装 Codex 后实测再启用；未配置时运行记为 NOT_RUN。"
+    },
+    "claude_code": {
+      "command": [],
+      "suggested_command": [
+        "claude",
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "stream-json",
+        "--verbose"
+      ],
+      "env": {},
+      "timeout_seconds": 1800,
+      "verified": false,
+      "notes": "Claude Code 的非交互入口随版本变化；先跑 `claude --help` 核对参数。"
+    },
+    "kimi_code": {
+      "command": [],
+      "suggested_command": [
+        "kimi",
+        "--print",
+        "{prompt}"
+      ],
+      "env": {},
+      "timeout_seconds": 1800,
+      "verified": false,
+      "notes": "Kimi Code 的 print 模式参数需按当前版本核对。"
+    },
+    "manual": {
+      "command": [],
+      "env": {},
+      "timeout_seconds": 1800,
+      "verified": false,
+      "notes": "人工会话不自动执行；用 `ovo-eval run` 生成工作区后由人完成。"
+    }
+  },
+  "boundary": "适配器配置不是实测证据；verified=false 表示命令未在本机跑通。"
+}

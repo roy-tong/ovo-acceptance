@@ -1,0 +1,16 @@
+{
+  "case_id": "F-S01-CASE-507",
+  "topics": [
+    "internet",
+    "career",
+    "general_tech"
+  ],
+  "required_sources": [
+    "cjk:00c0d6064099f2bc",
+    "cjk:012455577258609a"
+  ],
+  "boundaries": [
+    "中文媒体便利样本",
+    "不是市场总体"
+  ]
+}

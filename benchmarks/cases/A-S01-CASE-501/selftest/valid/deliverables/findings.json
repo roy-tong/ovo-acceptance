@@ -1,0 +1,28 @@
+{
+  "_selftest_required": [
+    "I4"
+  ],
+  "evidence_scope": "synthetic",
+  "key_findings": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "counter_evidence": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S14-CASE-301",
+  "scenario_id": "V-S14",
+  "product": "verovo",
+  "title": "Ask HN: AI projects that have hit the trifecta of Benefit, Cost and Time",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/question.md",
+    "inputs/source.md",
+    "inputs/request.json"
+  ],
+  "source_refs": [
+    {
+      "url": "https://news.ycombinator.com/item?id=39698707",
+      "license": "public HN content",
+      "author": "al_borland, usgroup, mikewarot"
+    }
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Verbatim public question with a community answer; public Q&A convenience sample."
+}

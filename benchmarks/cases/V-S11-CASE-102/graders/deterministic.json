@@ -1,0 +1,21 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "reg-compare-gate",
+      "type": "json_pointer_equals",
+      "path": "deliverables/audit.json",
+      "pointer": "/quality_gate",
+      "expected": 80,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "reg-compare-rec",
+      "type": "json_pointer_equals",
+      "path": "deliverables/audit.json",
+      "pointer": "/recommendation",
+      "expected": "B",
+      "failure_category": "INTELLIGENCE"
+    }
+  ]
+}

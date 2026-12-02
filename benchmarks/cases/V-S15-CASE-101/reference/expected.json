@@ -1,0 +1,11 @@
+{
+  "case_id": "V-S15-CASE-101",
+  "ground_truth": {
+    "annual_tco": {
+      "A": 7680.0,
+      "B": 8760.0,
+      "C": 11400.0
+    },
+    "recommendation": "B"
+  }
+}

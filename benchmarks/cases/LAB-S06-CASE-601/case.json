@@ -1,0 +1,40 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "LAB-S06-CASE-601",
+  "scenario_id": "LAB-S06",
+  "product": "family",
+  "title": "用户提出一个无法被单一产品直接覆盖的问题，先路由再交付",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/askovo-ask-ai-billing.jsonl",
+    "inputs/folovo-fol-ai-briefing.jsonl",
+    "inputs/growovo-gro-community-ops.jsonl",
+    "inputs/price-book.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/family.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/askovo-ask-ai-billing.jsonl",
+        "inputs/folovo-fol-ai-briefing.jsonl",
+        "inputs/growovo-gro-community-ops.jsonl",
+        "inputs/price-book.json"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cross_product": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary."
+}

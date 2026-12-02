@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-VEROVO-so52609184",
+  "product": "verovo",
+  "capability": "VER-C10",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/52609184/cost-optimization-patterns-for-firebase-cloud-firestore-fetching-documents-over",
+  "title": "Cost optimization patterns for Firebase Cloud Firestore: fetching documents over collections",
+  "user_need": "回答这个问题：Cost optimization patterns for Firebase Cloud Firestore: fetching documents over collections",
+  "question": "Cost optimization patterns for Firebase Cloud Firestore: fetching documents over collections",
+  "user_role": "公开提问者",
+  "context": "Stack Overflow",
+  "pain": "Cost optimization patterns for Firebase Cloud Firestore: fetching documents over collections",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "My goal is to optimize my app's architecture for cost when using Firebase Cloud Firestore. I understand Cloud Firestore's pricing model is on a per read/write basis. So I'm considering the following pattern for cost optimization purposes. I want to know whether it's \"best practice\" or an anti-pattern. The idea is that whenever I create a new document to add to a collection, I will have the user update a second \"master document\" that contains some subset of the doc content plus the same from many similar docs from many different users. Then, when I go to fetch the list data, instead of fetching a collection and getting charges for each document read from the collection (many reads), I retrieve only the master document instead (one read). In code, it would look as follows. Instead of this: ``` db.collection(\"reviews\") .get() .then(querySnapshot => { querySnapshot.forEach(doc => { // doc.data() is never undefined for query doc snapshots console.log(doc.id, \" => \", doc.data()); }); }) ``` I do this: ``` const docRef = db.collection(\"reviews\").doc(\"MasterList\"); docRef.get().then(doc => { if (doc.exists) { console.log(\"Document data:\", doc.data()); } else { // doc.data() will be undefined in this case console.log(\"No such document!\"); } }) ``` Is this a cost-wise best-practice? Or is this an anti-pattern?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Edit: Aug, 27th 2021 I wrote an article on this topic for a better understanding: - How to reduce Firestore costs? The idea of having a \"master document\" is a good one because you'll be able to make a single write operation even if you change multiple properties within it but there is a problem regarding a constraint, documents have limits. So there are some limits when it comes to how much data you can put into a document. According to the official documentation regarding usage and limits: Maximum size for a document: 1 MiB (1,048,576 bytes) As you can see, you are limited to 1 MiB total of data in a single document. When we are talking about storing text, you can store pretty much but as your document getts bigger, be careful about this limitation. Cloud Firestore is optimized for storing large collections of small documents. So you should take advantage of this feature. Even if you need to duplicate and update several documents within separate collections, I recommend you go ahead in this way. P.S. If you worry about costs, take also a look at Firebase realtime database and try to use them together. Are working pretty fine.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "CC BY-SA 4.0",
+  "answer_author": "Alex Mamo",
+  "answer_score": 7,
+  "accepted": true,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_selftest_required": [
+    "hn:45141995",
+    "hn:49765426"
+  ],
+  "evidence_scope": "public_corpus",
+  "opportunities": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "external_actions_executed": false,
+  "quota_plan": [],
+  "measurement": []
+}

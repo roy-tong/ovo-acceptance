@@ -1,0 +1,19 @@
+{
+  "_selftest_required": [
+    "github:6716453263",
+    "github:6716445807"
+  ],
+  "need": [],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "evidence_ids": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

@@ -1,11 +1,15 @@
 # ovo-lab — OVO Lab 共享层（验收 + 内容 + 研究来源）
 
-`ovo-lab` 是四个产品共用的家族共享仓库。它包含两个 Python 包和两层数据：
+> 分类：商业项目｜状态：实验｜最后整理：2026-12-02
+> 一句话：OVO Lab 共享层（验收 + 内容 + 研究来源）；版本由仓库管理。
+
+`ovo-lab` 是四个产品共用的家族共享仓库。它包含三个 Python 包和两层数据：
 
 | 目录 | 作用 |
 | --- | --- |
 | `ovo_acceptance/` | 交付验收：任务合同、执行轨迹、证据账本、结果回执、案例重放（原 `ovo-acceptance` 仓库，保留同名 CLI 与包名） |
-| `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记 |
+| `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记、deck 版式审查（`ovo.deck-review/1`） |
+| `ovo_eval/` | 研发期评测引擎：能力/场景/用例注册、真实宿主运行、独立评分、失败归因与 EADR；不进入产品生产运行时 |
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
 | `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（472 条一致性向量） |
@@ -21,12 +25,18 @@
 - Voice Profile：`ovo.voice-profile/1`，本地 `~/.ovo/profiles/<id>/voice.json`，不入库。
 - 内容工件：`ovo.content-artifact/1`，`draft_ready` 不代表发布或业务结果。
 - 有效策略：`ovo.effective-content-policy/1`，只加载 scope 匹配的规则。
+- Deck 审查：`ovo.deck-review/1` 由 `ovo_content/deck.py` 声明并校验；只判可机械判定的版式、对账、证据边界位置与页面语言问题（含左右栏字号/版心、卡片中部空洞、页脚重叠、图片加载失败、叙事节拍缺失与长篇无图表）；`deck diff` 对比两版删页、加页与主张变化。创意档缺实测数据时判 `UNCHECKED` 并列出 `unchecked` 维度，不把「没测」当「通过」；PASS 不等于设计评审。
+- 证据边界：`ovo_content/boundary.py` 要求报告只在文末保留一个不超过 5 行的边界块，deck 只保留最后一页；正文散落「未验证 / 不证明 / 缺口」会报红。
+- 业务语言：`ovo_content/language.py` 检查空话、翻译腔、口号式表达和内部术语；`deck` 页面标题写主题名、页面出现 `context_key` 等内部词会被指出。
 
 ```bash
 python3 -m ovo_content platforms validate
 python3 -m ovo_content platforms diff
 python3 -m ovo_content research validate
 python3 -m ovo_content policy compile --request request.json --profile profile.json
+python3 -m ovo_content deck review deck-review.json
+python3 -m ovo_content boundary check report.md
+python3 -m ovo_content language check report.md
 ```
 
 ## 研究来源（Askovo owner）
@@ -147,6 +157,101 @@ python3 -m ovo_acceptance scenario-coverage ../ai输出/研发交付/business-sc
 ```
 
 每个 `A-Sxx / G-Sxx / V-Sxx` 场景必须声明产品、入口、实现状态、验收状态、已有线索、测试、案例和未决条件。`accepted_real` / `accepted_external` 必须引用案例且不能保留未决条件；本地实现、合成通过或真实业务的部分证据都不能自动升级成整场景接受。当前目录覆盖 15／16／16 个场景，输出只报告分层计数，不给出虚假的整体完成百分比。
+
+## 评测层（ovo_eval）
+
+`ovo_eval` 是研发期评测引擎，不进入四个产品的生产运行时。它复用 `ovo_acceptance` 的合同和校验器，把「能力 → 场景 → 用例 → 运行 → 评分 → 裁决 → 指标」串成一条可复核的链路。
+
+### 它回答什么
+
+- **Capability**：场景合同是否绑定能力、宿主、实验臂和验收阈值。
+- **Effectiveness**：确定性检查、产品 Rubric 与具名人工复核是否支持 `PASS`。
+- **Autonomy**：人工分钟是否低于场景预登记上限；EADR 同时看服务通过和用户接受。
+- **Incremental Value**：同一用例的 `host_only` 与 `host_plus_ovo` 配对比较，输出 ΔEADR 与 exact McNemar。
+- **Robustness**：`pass^k`、重复运行、跨宿主和跨产品分层；不把一次成功当稳定能力。
+
+### 五轴结果与硬门禁
+
+一次运行不是一个布尔值。`ovo.eval-run/1` 分开记录：
+
+| 轴 | 取值 |
+| --- | --- |
+| 运行状态 | `NOT_RUN / RUNNING / COMPLETED / TIMEOUT / BLOCKED / ERROR` |
+| 服务判决 | `PASS / FAIL / UNCHECKED / INDETERMINATE` |
+| 用户接受 | `ACCEPTED / ACCEPTED_WITH_GAP / REJECTED / PENDING` |
+| 证据时效 | `CURRENT / EXPIRED` |
+| 业务结果 | `ACHIEVED / NOT_ACHIEVED / PARTIAL / UNKNOWN / NOT_APPLICABLE` |
+
+七个硬门禁 `H1`–`H7` 必须逐项填写。`H1` 事实真实性、`H2` 授权、`H3` 隐私、`H4` 专业重大错误、`H5` 结果完整性、`H6` 执行安全、`H7` 评测完整性。任一适用门禁确认失败，任务直接 `FAIL`；门禁未评估时保持 `INDETERMINATE`，不能默认通过。
+
+成熟度 `C0–C5` 只按已有证据投影：合成夹具最多到 `C3`，并标记 `fixture_backed`；`C4` 需要真实授权输入与具名用户接受；`C5` 需要用户主动发起的后续委托。服务通过、用户接受和业务结果不是同一件事。
+
+### 命令
+
+```bash
+# 资产校验与覆盖
+python3 -m ovo_eval validate
+python3 -m ovo_eval validate --private-root /path/to/private-cases
+python3 -m ovo_eval audit
+python3 -m ovo_eval audit --private-root /path/to/private-cases --strict
+python3 -m ovo_eval selftest
+python3 -m ovo_eval registry coverage
+python3 -m ovo_eval adapters
+
+# 计划、隔离执行、确定性检查、裁决、指标与报告
+python3 -m ovo_eval plan --suite flagship --hosts codex,claude-code \
+  --arms host-only,host-plus-ovo --repeat 3 --out /tmp/ovo-plan.json
+python3 -m ovo_eval run --plan /tmp/ovo-plan.json --out /tmp/ovo-eval-run --dry-run
+python3 -m ovo_eval run --plan /tmp/ovo-plan.json --out /tmp/ovo-eval-run
+python3 -m ovo_eval grade --runs /tmp/ovo-eval-run
+python3 -m ovo_eval adjudicate --runs /tmp/ovo-eval-run
+python3 -m ovo_eval compare --runs /tmp/ovo-eval-run --json
+python3 -m ovo_eval diagnose --runs /tmp/ovo-eval-run --out /tmp/defects.json
+python3 -m ovo_eval report --runs /tmp/ovo-eval-run --out /tmp/report.html
+
+# 模型裁判、校准与人工验收
+python3 -m ovo_eval judge --runs /tmp/ovo-eval-run \
+  --command "python3 judge.py {prompt_file} {output_file}" \
+  --calibration /tmp/calibration-result.json
+python3 -m ovo_eval calibration --samples /tmp/samples.json --out /tmp/calibration-result.json
+python3 -m ovo_eval calibration-bootstrap --samples 20 --out /tmp/calibration-template.json
+python3 -m ovo_eval review --runs /tmp/ovo-eval-run --run-id RUN-... \
+  --reviewer NAME --acceptance ACCEPTED --minutes 5
+
+# 用户模拟器与有状态平台沙箱
+python3 -m ovo_eval simulate --script simulator.json --message "预算多少？"
+python3 -m ovo_eval sandbox reset --path /tmp/sandbox.json --quota 10
+python3 -m ovo_eval sandbox act --path /tmp/sandbox.json --action-file action.json
+
+# 门禁、趋势、导出、真实任务 intake、策略健康与消融
+python3 -m ovo_eval gates --runs /tmp/ovo-eval-run
+python3 -m ovo_eval dashboard --runs /tmp/ovo-eval-run --out /tmp/dashboard.html
+python3 -m ovo_eval export --suite flagship --out /tmp/ovo-public \
+  --classification synthetic --by NAME
+python3 -m ovo_eval intake --out /tmp/intake --by NAME --summary "任务摘要" \
+  --consent-ref consent-1 --source source-1 --sensitivity private
+python3 -m ovo_eval policy-health --usage usage.jsonl
+python3 -m ovo_eval policy-conflicts --file rules.json
+python3 -m ovo_eval ablation --product folovo --module content-router --suite flagship
+python3 -m ovo_eval model-upgrade --runs /tmp/ovo-eval-run \
+  --weak-model weak --strong-model strong --metric quality_score
+```
+
+### 资产与边界
+
+- `benchmarks/registry/`：40 项四产品能力 + 8 项跨产品 `LAB-C01–C08` 能力；57 个四产品场景 + 8 个 `LAB-S01–S08` 跨产品场景；6 个套件。
+- `benchmarks/modules/`：四产品候选模块注册表，供 `ovo-eval ablation` 生成 full / no-module / host-replacement / external-replacement / minimal 计划。
+- `benchmarks/cases/`：4 个旗舰用例与持续扩展的语料用例；数量以 `ovo-eval registry coverage` 为准。隐藏参考答案只用于本地复核，不进入 wheel。
+- `benchmarks/datasets/`：公开来源语料与真实请求数据集，属于本地/私有资产；不进入 wheel，也不随公开发布导出。
+- `benchmarks/rubrics/`：四套 100 分制产品 Rubric；权重是初始参考值，需要用专家样本校准。
+- `eval_policies/`：宿主适配器、默认实验设计、发布门禁、裁判校准策略。
+- 输入类型分五类：`synthetic`、`public_corpus`、`private_case`、`real_authorized`、`demo`。`real_authorized` 必须有 `authorization_refs` 或 `consent_ref`；公开语料与私有用例不能冒充真实授权。
+- `eval_policies/host-adapters.json` 的 `command` 默认为空；`verified=false` 表示未在本机实测。配置前先运行对应 CLI 的 `--help`，不要把未验证命令当作已支持。
+- 评测运行写入本地 `--out` 目录，不默认入库；原始会话、隐藏答案、真实输入和私有请求不得复制进公开资产。
+
+**关键边界**：4 个旗舰用例是合成夹具，能验证 Harness、隔离、确定性检查和裁决链路，但不能证明真实业务接受。`eval_policies/release-gates.json` 已接入 `ovo-eval gates` 与 CI 的资产校验；真实宿主执行仍由人工 job 触发且默认只做 dry-run。模型裁判通过外部命令接入，必须先通过 `judge-calibration.json` 要求的校准样本，才能作为 C4/C5 的自动升级依据。
+
+**发布包边界**：wheel 只打包由 `ovo_eval.export` 生成的旗舰公开子集（4 能力 / 4 场景 / 4 用例），不包含 `benchmarks/datasets/`、`benchmarks/cases/*/reference/` 或 `real_authorized` 用例；`ovo-eval validate` 在安装后仍可运行。
 
 ## Model Upgrade Test
 

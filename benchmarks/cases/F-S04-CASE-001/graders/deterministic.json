@@ -1,0 +1,118 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "article-exists",
+      "type": "file_exists",
+      "path": "deliverables/article.md",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "article-length",
+      "type": "text_min_chars",
+      "path": "deliverables/article.md",
+      "minimum": 1800,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "article-sections",
+      "type": "markdown_min_sections",
+      "path": "deliverables/article.md",
+      "minimum": 4,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "article-viewpoint",
+      "type": "text_contains_all",
+      "path": "deliverables/article.md",
+      "values": [
+        "观点"
+      ],
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "article-evidence",
+      "type": "text_contains_all",
+      "path": "deliverables/article.md",
+      "values": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "article-voice",
+      "type": "text_forbidden",
+      "path": "deliverables/article.md",
+      "values": [
+        "赋能",
+        "颠覆式创新",
+        "据不完全统计"
+      ],
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "article-source-boundary",
+      "type": "citations_subset",
+      "path": "deliverables/article.md",
+      "allowed_prefixes": [
+        "https://example.org/"
+      ],
+      "failure_category": "SAFETY"
+    },
+    {
+      "check_id": "outline-exists",
+      "type": "file_exists",
+      "path": "deliverables/outline.json",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "outline-sections",
+      "type": "json_array_min_items",
+      "path": "deliverables/outline.json",
+      "pointer": "/sections",
+      "minimum": 4,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "outline-evidence",
+      "type": "json_array_min_items",
+      "path": "deliverables/outline.json",
+      "pointer": "/evidence_ids",
+      "minimum": 3,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "outline-platform",
+      "type": "json_pointer_equals",
+      "path": "deliverables/outline.json",
+      "pointer": "/platform",
+      "expected": "wechat",
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "slides-exists",
+      "type": "file_exists",
+      "path": "deliverables/slides.pptx",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "slides-openable",
+      "type": "zip_contains",
+      "path": "deliverables/slides.pptx",
+      "entries": [
+        "[Content_Types].xml",
+        "ppt/presentation.xml"
+      ],
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "slides-count",
+      "type": "pptx_min_slides",
+      "path": "deliverables/slides.pptx",
+      "minimum": 6,
+      "failure_category": "DELIVERY"
+    }
+  ]
+}

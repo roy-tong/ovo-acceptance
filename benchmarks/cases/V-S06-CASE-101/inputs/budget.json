@@ -1,0 +1,7 @@
+{
+  "monthly_budget": 1500.0,
+  "warning_pct": 70,
+  "critical_pct": 90,
+  "stop_pct": 100,
+  "currency": "USD"
+}

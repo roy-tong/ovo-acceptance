@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-VEROVO-hnask23624977",
+  "product": "verovo",
+  "capability": "VER-C04",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=23624977",
+  "title": "Ask HN: Cloud infra cost model for a typical SaaS?",
+  "user_need": "回答这个问题：Ask HN: Cloud infra cost model for a typical SaaS?",
+  "question": "Ask HN: Cloud infra cost model for a typical SaaS?",
+  "user_role": "创业者/开发者",
+  "context": "Stack Exchange: news.ycombinator.com",
+  "pain": "Ask HN: Cloud infra cost model for a typical SaaS?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "I am trying to build a business model for a SaaS play. In your experience what does it typically cost on a monthly basis for a beginner SaaS deployment for an enterprise application (middleware, db, file storage) with 50 customers each having 25 users?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Depends entirely upon architecture and what the SaaS does; there's nowhere near enough data to give a meaningful answer.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "QuinnyPig",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

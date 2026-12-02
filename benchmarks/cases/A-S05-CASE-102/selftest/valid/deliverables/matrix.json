@@ -1,0 +1,23 @@
+{
+  "_selftest_required": [],
+  "alternatives": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "unverified_gaps": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

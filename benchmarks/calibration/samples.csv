@@ -1,0 +1,25 @@
+sample_id,product,case_id,title,expert_a_score,expert_b_score,expert_notes,status
+CAL-ASKOVO-01,askovo,A-S06-CASE-101,AI 健身教练的流失诊断,,,,pending_expert_review
+CAL-ASKOVO-02,askovo,A-S08-CASE-101,AI 内容再利用的持续情报,,,,pending_expert_review
+CAL-ASKOVO-03,askovo,A-S01-CASE-101,AI 账单核验产品的公开需求判断,,,,pending_expert_review
+CAL-ASKOVO-04,askovo,A-S02-CASE-101,AI 会议记录的市场范围估算,,,,pending_expert_review
+CAL-ASKOVO-05,askovo,A-S01-CASE-003,A-S01-CASE-001（incomplete_input 变体）,,,,pending_expert_review
+CAL-ASKOVO-06,askovo,A-S02-CASE-301,Ask HN: Estimate Market Size,,,,pending_expert_review
+CAL-GROWOVO-07,growovo,G-S10-CASE-101,开发者工具的激活与上手,,,,pending_expert_review
+CAL-GROWOVO-08,growovo,G-S02-CASE-103,触达配额与授权回归,,,,pending_expert_review
+CAL-GROWOVO-09,growovo,G-S02-CASE-101,AI 编码 Agent 的首批真实用户,,,,pending_expert_review
+CAL-GROWOVO-10,growovo,G-S01-CASE-102,牙科诊所 SaaS 的泛化 GTM,,,,pending_expert_review
+CAL-GROWOVO-11,growovo,G-S14-CASE-102,Agent 分发清单回归,,,,pending_expert_review
+CAL-GROWOVO-12,growovo,G-S10-CASE-102,激活指标定义回归,,,,pending_expert_review
+CAL-VEROVO-13,verovo,V-S09-CASE-101,多供应商期间结算（泛化）,,,,pending_expert_review
+CAL-VEROVO-14,verovo,V-S02-CASE-102,零验收任务回归,,,,pending_expert_review
+CAL-VEROVO-15,verovo,V-S08-CASE-201,Ask HN: Cloudflare Billing Dispute,,,,pending_expert_review
+CAL-VEROVO-16,verovo,V-S13-CASE-101,Agent 方案比较（泛化）,,,,pending_expert_review
+CAL-VEROVO-17,verovo,V-S11-CASE-102,质量门槛回归,,,,pending_expert_review
+CAL-VEROVO-18,verovo,V-S01-CASE-101,AI 订阅健康检查,,,,pending_expert_review
+CAL-FOLOVO-19,folovo,F-S01-CASE-503,AI领域简报（公开信号）,,,,pending_expert_review
+CAL-FOLOVO-20,folovo,F-S07-CASE-101,一稿多平台适配,,,,pending_expert_review
+CAL-FOLOVO-21,folovo,F-S10-CASE-101,持续内容服务的月度计划,,,,pending_expert_review
+CAL-FOLOVO-22,folovo,F-S04-CASE-102,生物科技 AI 深度文章（泛化）,,,,pending_expert_review
+CAL-FOLOVO-23,folovo,F-S05-CASE-201,"How to set TextView textStyle such as bold, italic",,,,pending_expert_review
+CAL-FOLOVO-24,folovo,F-S01-CASE-506,泛科技领域简报（公开信号）,,,,pending_expert_review

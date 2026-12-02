@@ -1,0 +1,52 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "a-s01-case-101-contract",
+  "version": "1",
+  "created_at": "2026-12-01T22:30:00+08:00",
+  "owner": "ovo_lab",
+  "product": "askovo",
+  "goal": "在公开语料切片上完成AI 账单核验产品的公开需求判断，输出可复核的研究简报与机器可读判断。",
+  "inputs": [
+    {
+      "ref": "inputs/corpus.jsonl",
+      "kind": "public_discussion_corpus"
+    },
+    {
+      "ref": "inputs/brief.md",
+      "kind": "task_brief"
+    },
+    {
+      "ref": "inputs/source-notes.md",
+      "kind": "source_notes"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "研究简报",
+      "acceptance_criteria": [
+        "关键判断可追溯到 record_id",
+        "列出反证与未知项",
+        "给出继续/修正/停止的判断",
+        "不声称真实用户已验证"
+      ],
+      "out_of_scope": [
+        "把公开讨论当市场总体",
+        "编造外部来源"
+      ]
+    },
+    {
+      "id": "d2",
+      "description": "机器可读判断 JSON",
+      "acceptance_criteria": [
+        "evidence_scope 为 public_corpus",
+        "至少 3 条关键判断",
+        "至少 1 条反证和 1 条未知项"
+      ],
+      "out_of_scope": [
+        "把模型推断写成已观察事实"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

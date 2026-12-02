@@ -1,0 +1,11 @@
+{
+  "request_id": "hn-ask:1476197",
+  "product": "askovo",
+  "capability": "ASK-C03",
+  "source_type": "ask_hn",
+  "source_url": "https://news.ycombinator.com/item?id=1476197",
+  "title": "Ask HN: Estimate Market Size",
+  "question": "When you are creating a new product, how do you know if your target market is big enough?How big do you think it needs to be before creating the idea?",
+  "user_need": "回答这个问题：Ask HN: Estimate Market Size",
+  "expected_result": "一个被社区接受的可执行答案"
+}

@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-ASKOVO-hnask35610897",
+  "product": "askovo",
+  "capability": "ASK-C04",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=35610897",
+  "title": "Ask HN: Competitor Analysis Tool",
+  "user_need": "回答这个问题：Ask HN: Competitor Analysis Tool",
+  "question": "Ask HN: Competitor Analysis Tool",
+  "user_role": "公开提问者",
+  "context": "Hacker News Ask HN",
+  "pain": "Ask HN: Competitor Analysis Tool",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "Does anyone uses any competitor analysis tool? Something that monitors your competitors' user growth, social media, ads, tech stack...I am considering building an idea in this space but I haven't found many companies doing it, which scares me a bit. The closest is competitors.app but they don't look very active.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Hey, I just found your post here. I've been considering developing something in this space too. Would you like to connect? My Twitter handle is @wawagilewski. I'm the creator of CompanyResearchKit.com and I know a thing or two about competitor analysis.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "wugie",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

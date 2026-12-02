@@ -1,0 +1,25 @@
+{
+  "_selftest_required": [],
+  "evidence_scope": "synthetic",
+  "channels": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "opportunities": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "external_actions_executed": false
+}

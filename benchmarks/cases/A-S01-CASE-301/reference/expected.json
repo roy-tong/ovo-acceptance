@@ -1,0 +1,34 @@
+{
+  "case_id": "A-S01-CASE-301",
+  "request_id": "hn-ask:18262200",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=18262200",
+  "user_need": "回答这个问题：Ask HN: Validate a Product Idea for a Social Cause",
+  "user_input": "The last week was exceptional for me, I took up the 7 day, 7 pay-it-forward tasks challenge and have shared my experience here - https://medium.com/@YourProductGuy/the-joy-of-giving-da976e9b7a13Now, I want to take this a step further:How about a uber-type model (though not on-demand to start with) where we can connect A to B, ie. those in need of food to places where there is excess?What do you'll think about this? What might be the challenges?Malnutrition is a huge problem in countries like mine (India) and I think this will be a step in trying to solve this problem. Did an offline validation with 3 cafes here and it seemed to work. Want to try reaching out to more now and need help building with a website for credibility and put out testimonials as well as reach out to volunteers, organisations and raise funds.Non-techie here, so anyone got a weekend to spare?Thanks again :)",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "In Indonesia we have Gojek, who offer a courier service thats extremely cheap. Ive seen it used to distribute portions of home-cooked meals to relatives.P2P is extremely difficult due to quality control issues though. Imagine a food poisoning case. Id hazard that its close to impossible to test food effectively en-route while keeping costs low.What is maybe possible is to partner with existing food stalls and have them sign up to a plan/brand that says they will distribute leftovers or charitable meals.Each evening these merchants specify what meals they have to donate. These then appear in an app accessible by vetted low income users. You don't need strict quality control as they are already established outlets (even if stalls).An MVP of this would be to sign up some stalls, give them a nice logo that says they help with the hunger problem. Then call them each eve and ask if they have leftovers. If they do, send an on-demand driver to pick them up and route to nearest the shelter / church / mosque etc who can help distribute to those who need.= PS For a developed market version I spotted this on the front page a little while go - seems to be a few like it:https://www.gocopia.com/\n\nThere’s an organization in New York called City Harvest. They collect extra food from restaurants, supermarkets, regional farmers, and distributors. And they distribute it to soup kitchens, food pantries, and special markets for the poor. They rescue over 50 million pounds of food every year that would otherwise be wasted.I’m sure there are both major similarities and differences with how things might work in India. You might want to reach out to them for information about how they operate.This is a lovely idea. Good luck!",
+  "answer_author": "ian0, cimmanom",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "Indonesia",
+    "courier",
+    "service",
+    "extremely",
+    "distribute"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

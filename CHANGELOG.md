@@ -1,5 +1,64 @@
 # Changelog
 
+## 0.8.0 — 2026-12-02
+
+### Added
+
+- **Deck review (`ovo_content/deck.py`, `ovo.deck-review/1`).** Deterministic checks for claim counts vs rendered items, type-size floor, per-page text budget, light/dark flip rate, stage centering and canvas bleed, measured page and column fill, card mid-gaps, footer overlap, broken media, narrative beats (investor ten beats / product seven-node chain), chart coverage, anchor coverage, spine order and evidence-boundary placement. Dimensions without input are reported as `UNCHECKED`; a deck that was never measured does not receive a free PASS.
+- **Deck revision diff.** `diff_documents()` and `ovo-content deck diff` list removed, added and changed pages, claims, roles and item counts between two revisions.
+- **Business-language audit (`ovo_content/language.py`).** AI filler, translationese, slogans, internal artefact names and topic-only titles are flagged for reports and deck pages; the CLI exposes the same audit. The module is shared by Folovo's draft review and the deck reviewer.
+- **Evidence-boundary policy (`ovo_content/boundary.py`).** One compact boundary page at the end; caveat language leaking into the body is flagged.
+- **CLI surfaces.** `ovo-content deck review|diff` and `ovo-content language audit`.
+
+### Changed
+
+- `contracts/family-schemas.json` now holds 374 document types (24 family schemas / 73 module kinds / 277 product-local); the new modules are registered.
+- The family casebook accepts `Folovo` as a product name; existing `Topicovo` records remain valid.
+- Deck review integrates the language and boundary policies instead of keeping separate checklists.
+
+### Verification
+
+- 475 unit tests pass, including deck layout/region/narrative/diff, language and boundary suites.
+- `ovo-content deck review` reports the four observed failure classes on a real deck document; `deck diff` reports page removals and claim changes.
+- `ovo-acceptance bundle examples/valid-bundle.json` and `ovo-eval validate` still pass.
+
+### Boundary
+
+- The review is mechanical: PASS is not a design review, a fact check or a business verdict.
+- Real task cases live in the external `ai输出/ovo-真实任务资产库` registry, not in this package; the package only ships the checker and CLI.
+
+## 0.7.0 — 2026-12-01
+
+### Added
+
+- **OVO Eval engine (`ovo_eval`).** A development-only evaluation layer that schedules real-host sessions, keeps execution / service verdict / user acceptance / business outcome separate, and computes EADR, ΔEADR, `pass^k` and paired McNemar. It reuses `ovo_acceptance` contracts instead of growing a second proof protocol.
+- **Evaluation contracts.** `ovo.eval-scenario/1` binds capability, cases, hosts, experiment arms and acceptance thresholds; `ovo.eval-run/1` records five independent outcome axes and seven hard gates. Both are registered in `contracts/family-schemas.json` and validated by `ovo_acceptance.model`.
+- **Benchmark assets.** 40 capabilities (10 per product), 57 scenarios (the existing 47 IDs preserved plus Folovo `F-S01`–`F-S10`), four flagship cases with synthetic fixtures, four 100-point product rubrics, and five suites. Only the flagship suite is runnable; the other four are explicitly `planned`.
+- **`ovo-eval` CLI.** `validate`, `registry coverage`, `adapters`, `plan`, `run`, `grade`, `adjudicate`, `compare`, `diagnose` and `report`. A run with an unconfigured or missing host adapter is recorded as `NOT_RUN`, never as a fake pass.
+- **Phase 2/3 evaluation tools.** Rule-first user simulator; stateful platform sandbox with timeout-after-commit idempotency; external-command model judge plus expert calibration; named human-review entry; release-gate evaluation; multi-experiment dashboard; public-subset export; real-task intake with consent/redaction gates; capability/policy health and conflict detection; module ablation planning; and four-arm model-upgrade comparison from eval runs.
+- **Cross-product and hidden assets.** Eight `LAB-S01–S08` cross-product scenarios and `LAB-C01–C08` capabilities; `--private-root` validates hidden cases outside the repository. The published wheel contains only the sanitized flagship subset, never datasets or hidden answers.
+- **Asset audit and provenance classes.** `ovo-eval audit` checks consent/authorization, private cases in a public tree, duplicate prompts, variant coverage, suite coverage, dataset hashes/text/source URLs, public-QA licenses, absolute paths, email PII and shared request IDs. Input classes now separate `public_corpus` and `private_case` from `real_authorized`; mislabeled cases were reclassified, generators emit the correct class directly, and `scripts/repair_eval_data.py` redacts PII and backfills provenance.
+- **Variant coverage and suites.** Four cross-cutting variant cases (ambiguous intent, incomplete input, contradictory input, adversarial) cover the six-case matrix globally; 40 previously unassigned public-corpus cases now form the `public_corpus` suite. `prompt_family`/`reuse_reason` lets intentional cross-scenario prompt reuse be declared instead of warned.
+- **Six-domain corpus and briefing cases.** `benchmarks/datasets/domains/` holds 5,878 public signals across AI, embodied AI, general tech, data, internet and smart hardware; `F-S01-CASE-501..506` feed 30 domain-matched signals each and form the `domain_corpus` suite. Checks now bind citations to the actual input corpus instead of hardcoded hidden record ids.
+- **Corpus-bound checks and evaluator self-tests.** `json_source_ids_in_corpus`, `json_array_items_have_fields` and `citations_subset_corpus` validate record ids, item fields and source URLs against the case input. Domain manifest audit verifies domain/source counts, sha256, CJK, `text_hash` and `created_at`. The blind judge prompt now includes bounded input evidence. Plans can pin product versions and host models. `ovo-eval selftest` uses valid/invalid fixtures to prove each checker can reject a bad delivery; 165/165 public cases are covered.
+- **CI gates.** `.github/workflows/eval.yml` validates assets, audits provenance, runs the test suite, dry-runs the 48-session flagship plan and exports the public subset. The release workflow also validates evaluation assets and the installed `ovo-eval` CLI.
+- **Release and judge policies.** `eval_policies/` carries host adapter templates, experiment defaults, release gates and judge-calibration rules, all structurally validated.
+
+### Changed
+
+- `agent-e2e-run/1` accepts Folovo and optional `session_kind` / `prior_run_ref` for reruns and repeat delegations without changing existing records.
+- `task-contract/1` accepts Folovo as a product.
+- `setup.py` now ships the evaluation package, benchmarks and policies; version 0.7.0.
+
+### Verification
+
+- 411 tests pass (93 evaluation tests plus the existing suite). Wheel install was checked outside the source tree: `ovo-eval validate` and `registry coverage` run from the sanitized package subset.
+- A synthetic Verovo flagship case was executed end-to-end with a fake adapter: deterministic checks passed, adjudication stayed `INDETERMINATE` until a calibrated judge assessed H1/H4/H5, and the projected maturity stopped at C3 because the evidence was fixture-backed.
+- The asset audit reports 0 errors and 0 warnings for the public set (165 cases) and for the private root (202 cases, 37 private). The six-domain corpus has 5,878 rows, canonical `sha256(text)` hashes, non-empty arXiv month-precision dates, and 6 domain briefing cases; a fake-host run of `F-S01-CASE-501` passes all 13 deterministic checks and stays `INDETERMINATE` without a calibrated judge. Adapters can read `usage.json` for tokens/cost; `adapters verify` only marks a host verified after a real command succeeds; `calibration-bootstrap` creates 20 expert-pending samples; CI executes real hosts only with an explicit `inputs.execute=true`. The wheel contains only the sanitized flagship subset.
+
+### Boundary
+
+- No real Codex, Claude Code or Kimi Code session was run in this release; adapter commands stay empty and `verified=false` until exercised on the host. The four flagship cases are synthetic and cannot support C4/C5 or a real business claim.
 ## 0.6.2 — 2026-12-01
 
 ### Added

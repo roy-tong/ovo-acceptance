@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-02",
+  "status": "not_authorized",
+  "candidates": [
+    {
+      "case_id": "A-GOLF-DISCOVERY-01",
+      "product": "askovo",
+      "title": "高尔夫产品发现、全球画像、定价与商业计划",
+      "why": "真实产品决定、真实用户材料和多轮修订；适合 C4 候选。",
+      "needs": ["具名用户同意", "授权范围", "具名验收", "保留期与撤回方式"]
+    },
+    {
+      "case_id": "G-AM-EMAIL-OUTREACH-01",
+      "product": "growovo",
+      "title": "AgentMeasure Gmail 技术外联与外部设计反馈",
+      "why": "真实外联、退信/回复和外部合作链；适合 C4 候选。",
+      "needs": ["联系人匿名化", "外联授权范围", "具名验收"]
+    },
+    {
+      "case_id": "V2-TASK-ECONOMICS-01",
+      "product": "verovo",
+      "title": "V2 千行 USD 账期任务归集与异常聚类",
+      "why": "真实账单/用量/任务结果，可独立重算；适合 C4 候选。",
+      "needs": ["账单数据授权", "供应商信息脱敏", "具名验收"]
+    }
+  ]
+}

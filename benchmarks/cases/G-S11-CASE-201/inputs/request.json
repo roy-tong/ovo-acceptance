@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-GROWOVO-so9129858",
+  "product": "growovo",
+  "capability": "GRO-C09",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/9129858/how-can-i-distinguish-whether-switch-checkbox-value-is-changed-by-user-or-progra",
+  "title": "How can I distinguish whether Switch,Checkbox Value is changed by user or programmatically (including by retention)?",
+  "user_need": "回答这个问题：How can I distinguish whether Switch,Checkbox Value is changed by user or programmatically (including by retention)?",
+  "question": "How can I distinguish whether Switch,Checkbox Value is changed by user or programmatically (including by retention)?",
+  "user_role": "公开提问者",
+  "context": "Stack Overflow",
+  "pain": "How can I distinguish whether Switch,Checkbox Value is changed by user or programmatically (including by retention)?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "``` setOnCheckedChangeListener(new OnCheckedChangeListener() { @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) { // How to check whether the checkbox/switch has been checked // by user or it has been checked programatically ? if (isNotSetByUser()) return; handleSetbyUser(); } }); ``` How to implement method `isNotSetByUser()`?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Answer 2: A very simple answer: Use on OnClickListener instead of OnCheckedChangeListener ``` someCheckBox.setOnClickListener(new OnClickListener(){ @Override public void onClick(View v) { // you might keep a reference to the CheckBox to avoid this class cast boolean checked = ((CheckBox)v).isChecked(); setSomeBoolean(checked); } }); ``` Now you only pick up click events and don't have to worry about programmatic changes. Answer 1: I have created a wrapper class (see Decorator Pattern) which handles this problem in an encapsulated way: ``` public class BetterCheckBox extends CheckBox { private CompoundButton.OnCheckedChangeListener myListener = null; private CheckBox myCheckBox; public BetterCheckBox(Context context) { super(context); } public BetterCheckBox(Context context, CheckBox checkBox) { this(context); this.myCheckBox = checkBox; } // assorted constructors here... @Override public void setOnCheckedChangeListener( CompoundButton.OnCheckedChangeListener listener){ if(listener != null) { this.myListener = listener; } myCheckBox.setOnCheckedChangeListener(listener); } public void silentlySetChecked(boolean checked){ toggleListener(false); myCheckBox.setChecked(checked); toggleListener(true); } private void toggleListener(boolean on){ if(on) { this.setOnCheckedChangeListener(myListener); } else { this.setOnCheckedChangeListener(null); } } } ``` CheckBox can still be declared the same in XML, but use this when initializing your GUI in code: ``` BetterCheckBox myCheckBox; // later... myCheckBox = new BetterCheckBox(context, (CheckBox) view.findViewById(R.id.my_check_box)); ``` If you want to set checked from code without triggering the listener, call `myCheckBox.silentlySetChecked(someBoolean)` instead of `setChecked`.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "CC BY-SA 3.0",
+  "answer_author": "anthropomo",
+  "answer_score": 180,
+  "accepted": true,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}
