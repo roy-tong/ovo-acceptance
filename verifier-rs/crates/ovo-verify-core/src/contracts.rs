@@ -1,4 +1,4 @@
-//! The 11 document contracts, embedded at compile time.
+//! The 14 document contracts, embedded at compile time.
 //!
 //! The Python implementation resolves `contracts/*.schema.json` at runtime and
 //! fails when the directory is missing. Embedding removes that failure mode:
@@ -16,12 +16,15 @@ pub const DELEGATED_TASK_SCHEMA: &str = "ovo.delegated-task/1";
 pub const SERVICE_CAPABILITY_SCHEMA: &str = "ovo.service-capability/1";
 pub const EXPERIMENT_SCHEMA: &str = "ovo.experiment-contract/1";
 pub const TASK_RESULT_SCHEMA: &str = "ovo.task-result/1";
+pub const EVAL_SCENARIO_SCHEMA: &str = "ovo.eval-scenario/1";
+pub const EVAL_RUN_SCHEMA: &str = "ovo.eval-run/1";
+pub const EVAL_DATASET_SCHEMA: &str = "ovo.eval-dataset/1";
 
 pub const PROOF_SCHEMA: &str = "ovo.proof/1";
 pub const CHECKS_SCHEMA: &str = "ovo.proof-checks/1";
 pub const REPLAY_SCHEMA: &str = "ovo.replay-manifest/1";
 
-pub const KINDS: [&str; 11] = [
+pub const KINDS: [&str; 14] = [
     "task",
     "trace",
     "evidence",
@@ -33,6 +36,9 @@ pub const KINDS: [&str; 11] = [
     "service_capability",
     "experiment",
     "task_result",
+    "eval_scenario",
+    "eval_run",
+    "eval_dataset",
 ];
 
 /// kind -> schema URI, in the order the Python `KIND_BY_SCHEMA` declares.
@@ -49,6 +55,9 @@ pub fn schema_id(kind: &str) -> Option<&'static str> {
         "service_capability" => SERVICE_CAPABILITY_SCHEMA,
         "experiment" => EXPERIMENT_SCHEMA,
         "task_result" => TASK_RESULT_SCHEMA,
+        "eval_scenario" => EVAL_SCENARIO_SCHEMA,
+        "eval_run" => EVAL_RUN_SCHEMA,
+        "eval_dataset" => EVAL_DATASET_SCHEMA,
         _ => return None,
     })
 }
@@ -78,6 +87,10 @@ pub const SERVICE_CAPABILITY_JSON: &str =
 pub const EXPERIMENT_JSON: &str =
     include_str!("../../../../contracts/experiment-contract.schema.json");
 pub const TASK_RESULT_JSON: &str = include_str!("../../../../contracts/task-result.schema.json");
+pub const EVAL_SCENARIO_JSON: &str =
+    include_str!("../../../../contracts/eval-scenario.schema.json");
+pub const EVAL_RUN_JSON: &str = include_str!("../../../../contracts/eval-run.schema.json");
+pub const EVAL_DATASET_JSON: &str = include_str!("../../../../contracts/eval-dataset.schema.json");
 
 /// Raw schema text for a document kind.
 pub fn schema_text(kind: &str) -> Option<&'static str> {
@@ -93,6 +106,9 @@ pub fn schema_text(kind: &str) -> Option<&'static str> {
         "service_capability" => SERVICE_CAPABILITY_JSON,
         "experiment" => EXPERIMENT_JSON,
         "task_result" => TASK_RESULT_JSON,
+        "eval_scenario" => EVAL_SCENARIO_JSON,
+        "eval_run" => EVAL_RUN_JSON,
+        "eval_dataset" => EVAL_DATASET_JSON,
         _ => return None,
     })
 }

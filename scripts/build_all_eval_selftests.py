@@ -215,6 +215,9 @@ def main() -> None:
             (case_dir / "case.json").read_text())["checks_ref"]).read_text())["checks"]
         _write_valid(case_dir, checks)
         (case_dir / "selftest" / "invalid").mkdir(parents=True, exist_ok=True)
+        (case_dir / "selftest" / "invalid" / "README.md").write_text(
+            "故意留空的无效工作区：没有 deliverables，确定性检查必须至少一项失败。\n",
+            encoding="utf-8")
     print("self-test fixtures written for %d cases" % len(list(CASES.iterdir())))
 
 
