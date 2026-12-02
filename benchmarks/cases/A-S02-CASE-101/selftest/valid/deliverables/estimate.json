@@ -1,0 +1,11 @@
+{
+  "_selftest_required": [],
+  "method": "bottom_up",
+  "annual_range": [],
+  "unknowns": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

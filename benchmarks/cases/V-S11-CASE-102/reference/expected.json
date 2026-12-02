@@ -1,0 +1,10 @@
+{
+  "case_id": "V-S11-CASE-102",
+  "ground_truth": {
+    "quality_gate": 80,
+    "recommendation": "B"
+  },
+  "boundaries": [
+    "低于质量门槛的便宜方案不得被推荐"
+  ]
+}

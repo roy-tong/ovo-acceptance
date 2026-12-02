@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S06-CASE-101",
+  "scenario_id": "A-S06",
+  "product": "askovo",
+  "title": "AI 健身教练的流失诊断",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/source-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_ids": [
+        "hn:49925988",
+        "hn:45580744",
+        "hn:46977672",
+        "hn:44189923",
+        "hn:47847596",
+        "hn:45387560",
+        "hn:45240295",
+        "hn:42656640"
+      ]
+    }
+  ]
+}

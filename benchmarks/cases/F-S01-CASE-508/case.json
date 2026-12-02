@@ -1,0 +1,37 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S01-CASE-508",
+  "scenario_id": "F-S01",
+  "product": "folovo",
+  "title": "中文 AI、具身智能与智能硬件简报（中文语料）",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/brief.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/cjk/corpus.jsonl",
+      "topics": [
+        "ai",
+        "embodied_ai",
+        "smart_hardware"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cjk_corpus": true
+  },
+  "notes": "Chinese-language public-signal briefing; convenience sample."
+}

@@ -40,6 +40,8 @@ jobs:
           python3 -m pip install --upgrade pip build twine zstandard
           python3 -m unittest discover -s tests
           python3 -m ovo_acceptance bundle examples/valid-bundle.json --json
+          python3 -m ovo_eval validate
+          python3 -m ovo_eval audit
           python3 -m build
           python3 -m twine check dist/*
       - name: Install and smoke-test the wheel
@@ -48,6 +50,7 @@ jobs:
           /tmp/ovo-lab-wheel/bin/pip install --no-deps dist/*.whl
           /tmp/ovo-lab-wheel/bin/python -m ovo_acceptance bundle examples/valid-bundle.json --json
           /tmp/ovo-lab-wheel/bin/python -m ovo_content platforms validate
+          /tmp/ovo-lab-wheel/bin/ovo-eval validate
           /tmp/ovo-lab-wheel/bin/python -c 'from ovo_acceptance import model; assert model.load_schema("task_result").get("$id") == "ovo.task-result/1"'
 
   open-source-backends:

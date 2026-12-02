@@ -1,0 +1,37 @@
+{
+  "case_id": "F-S03-CASE-101",
+  "required_evidence": [
+    {
+      "record_id": "hn:46990729",
+      "why": "切片中与主题最相关的来源之一"
+    },
+    {
+      "record_id": "hn:45988855",
+      "why": "切片中与主题最相关的来源之一"
+    },
+    {
+      "record_id": "hn:49518667",
+      "why": "切片中与主题最相关的来源之一"
+    }
+  ],
+  "counter_evidence": [
+    {
+      "record_id": "hn:45959795",
+      "why": "包含反例、失败或限制信号，文章应处理"
+    },
+    {
+      "record_id": "github:6720444324",
+      "why": "包含反例、失败或限制信号，文章应处理"
+    }
+  ],
+  "anchors": {
+    "topic": "fol-topic-research",
+    "corpus_size": 30,
+    "min_sources": 3,
+    "platform_rules": "X editorial 300-2500, 小红书 300-900, 公众号 1500-4000"
+  },
+  "boundaries": [
+    "公开材料不等于完整事实",
+    "不得编造材料中没有的数字或来源"
+  ]
+}

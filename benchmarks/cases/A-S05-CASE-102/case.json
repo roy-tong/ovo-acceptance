@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S05-CASE-102",
+  "scenario_id": "A-S05",
+  "product": "askovo",
+  "title": "施工安全合规工具的泛化竞争研究",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/source-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "generalization": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_ids": [
+        "hn:46219386",
+        "github:6580119308",
+        "github:6580094627",
+        "github:6323404912",
+        "hn:47492643",
+        "hn:46682003",
+        "hn:41427459",
+        "hn:39986247"
+      ]
+    }
+  ]
+}

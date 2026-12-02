@@ -1,0 +1,34 @@
+{
+  "case_id": "V-S06-CASE-301",
+  "request_id": "hn-ask:32175728",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=32175728",
+  "user_need": "回答这个问题：Ask HN: What portion of your cloud budget is spent on VMs?",
+  "user_input": "I've come up with a way of dynamically bidding on spot instances across multiple clouds that results in VM compute (bare metal or containers) that's a fraction of the normal cost (think 80%+ cheaper than reserved, 50%+ cheaper than standard spot).But, to be worth the effort to turn this into a proper framework that you could use to run a container via Terraform, I'm trying to quantify what portion of the 'average' cloud spend is VMs, as opposed to managed SaaS products (message queues, serverless databases, S3, etc). I don't want to spend the time solving a problem if nobody has the problem anymore.If you're reading this and work in cloud, could you kindly comment a rough % of what you've seen being spent on raw VMs as opposed to SaaS services, now and historically?Thanks!",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "I would say on average the % is higher among companies that would be operationally capable to run across multiple clouds. We made the conscious decision to buy mostly commodity services from clouds in order to be able to easily use multiple clouds, and ~70% of our cloud budget is VMs. If we were buying higher-level managed services the % would be lower and we'd be less able to utilise something that bid across multiple clouds.\n\nGlobally, 60% is directionally accurate.",
+  "answer_author": "jhugo, QuinnyPig",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "average",
+    "higher",
+    "companies",
+    "operationally",
+    "capable"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

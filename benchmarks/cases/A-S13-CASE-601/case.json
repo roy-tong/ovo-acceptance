@@ -1,0 +1,36 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S13-CASE-601",
+  "scenario_id": "A-S13",
+  "product": "askovo",
+  "title": "原型验证（公开语料）",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/brief.md",
+        "inputs/corpus.jsonl"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "scenario_coverage": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary."
+}

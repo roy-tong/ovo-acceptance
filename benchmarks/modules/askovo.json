@@ -1,0 +1,26 @@
+{
+  "schema": "ovo.eval-module-registry/1",
+  "product": "askovo",
+  "version": "1",
+  "modules": [
+    {
+      "module_id": "evidence-ledger",
+      "name": "证据账本",
+      "hypothesis": "强制登记来源和哈希会减少无依据陈述",
+      "metric": "unsupported_claim_rate"
+    },
+    {
+      "module_id": "counter-evidence-gate",
+      "name": "反证门",
+      "hypothesis": "强制寻找反证会改变一边倒的结论",
+      "metric": "counter_evidence_coverage"
+    },
+    {
+      "module_id": "research-router",
+      "name": "研究路线选择",
+      "hypothesis": "按问题选择方法比固定流程更少错配",
+      "metric": "method_fit_score"
+    }
+  ],
+  "boundary": "候选模块清单，用于消融计划；未安装变体前没有消融结果。"
+}

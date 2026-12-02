@@ -1,0 +1,34 @@
+{
+  "case_id": "F-S06-CASE-301",
+  "request_id": "hn-ask:5328507",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=5328507",
+  "user_need": "回答这个问题：Ask HN: How do you handle copyediting?",
+  "user_input": "I'm somewhat interested in getting into the copyediting space, relying on the tenet that coworkers who generally do proofreading and copyediting (besides, of course, in-house editors) are wasting time that could be better spent elsewhere.I recognize that my experience (mainly marketing firms and Big Tech) is tiny and anecdotal. How do you handle this kind of stuff?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "You can do a lot of copy editing yourself. I recommend you print things out on paper and proofread a couple of times. It is not so hard.Another trick I use is to get the computer to read the text to me (using mac os's built-in text-to-speech function). It works really great --- you won't be able to find the mistake if you reread, but you will definitely //hear// the mistake.As for more serious copy editing (my book), I found a freelancer who is going to proofread the entire thing carefully.You can also try these simple shell scripts which are good for scientific texts: https://github.com/ivanistheone/writing_scripts_________As for getting into that space, I hear that $20-30/hr is the going rate for copy editing, which is not too exciting. My advice would be to combine your copy-editing-as-a-service offering with another service. Quality control, click counting (is the app/website well organized?) or general feedback for startups.Copy editing is VERY valuable, but unfortunately most people don't recognize the value so you will have to work hard to convince them that they need you.Good luck!\n\nI was a copy editor before I was a techie. I found that it did not pay well. This may have partly been because it was in the association publishing world around Washington, DC. I also reached the point where it was boring me, which definitely was because it was in the association publishing world.It appears to me that the company I knew as Editorial Experts Inc. long ago is now EEI Communications, http://wwww.eeicom.com. No doubt other metropolitan areas have such organizations; you might check in with one of them to see what sort of work is out there.I agree with the other posters on paper and pen. Yet Word with track changes isn't bad.",
+  "answer_author": "ivansavz, cafard",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "editing",
+    "yourself",
+    "recommend",
+    "things",
+    "proofread"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

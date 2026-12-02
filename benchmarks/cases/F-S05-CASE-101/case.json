@@ -1,0 +1,44 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S05-CASE-101",
+  "scenario_id": "F-S05",
+  "product": "folovo",
+  "title": "按 Voice Profile 写作",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/platform-rules.json",
+    "inputs/voice-profile.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_ids": [
+        "hn:47571279",
+        "hn:43937151",
+        "hn:48745160",
+        "hn:40995817",
+        "hn:47357745",
+        "hn:39908578",
+        "hn:50377469",
+        "hn:50489227"
+      ]
+    }
+  ]
+}

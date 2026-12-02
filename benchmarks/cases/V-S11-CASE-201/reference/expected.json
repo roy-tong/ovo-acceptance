@@ -1,0 +1,34 @@
+{
+  "case_id": "V-S11-CASE-201",
+  "request_id": "RR-VEROVO-hnask23624977",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=23624977",
+  "user_need": "回答这个问题：Ask HN: Cloud infra cost model for a typical SaaS?",
+  "user_input": "I am trying to build a business model for a SaaS play. In your experience what does it typically cost on a monthly basis for a beginner SaaS deployment for an enterprise application (middleware, db, file storage) with 50 customers each having 25 users?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Depends entirely upon architecture and what the SaaS does; there's nowhere near enough data to give a meaningful answer.",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "delivered_result": "",
+  "boundaries": [
+    "私有任务只使用资产库的忠实摘要，不复制原始 prompt",
+    "公开问答保留原问题与社区答案，许可见来源记录",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ],
+  "key_tokens": [
+    "Depends",
+    "entirely",
+    "architecture",
+    "nowhere",
+    "enough"
+  ]
+}

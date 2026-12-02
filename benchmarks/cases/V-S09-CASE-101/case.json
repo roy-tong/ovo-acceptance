@@ -1,0 +1,32 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S09-CASE-101",
+  "scenario_id": "V-S09",
+  "product": "verovo",
+  "title": "多供应商期间结算（泛化）",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/invoice.csv",
+    "inputs/payments.csv",
+    "inputs/price-book.json",
+    "inputs/pricing-sources.md",
+    "inputs/usage.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "generalization": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "prompt_family": "VER-BILLING-ANOMALY-TEMPLATE",
+  "reuse_reason": "同一账单/异常模板在不同期间和场景下的变体"
+}

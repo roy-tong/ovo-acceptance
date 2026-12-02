@@ -1,0 +1,40 @@
+{
+  "request_id": "RR-FOLOVO-hnask18968739",
+  "product": "folovo",
+  "capability": "FOL-C02",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=18968739",
+  "title": "Ask HN: Which Forex blogs and resources (analysis) would you recommend?",
+  "user_need": "回答这个问题：Ask HN: Which Forex blogs and resources (analysis) would you recommend?",
+  "question": "Ask HN: Which Forex blogs and resources (analysis) would you recommend?",
+  "user_role": "公开提问者",
+  "context": "Hacker News Ask HN",
+  "pain": "Ask HN: Which Forex blogs and resources (analysis) would you recommend?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "Not introduction, tutorials or learning materials. I'm looking for more hands-on analysis articles.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "I guess DailyFX, Investing, Forex Factory, and FXStreet are the top websites. Don't know any blogs.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "TomCJ25",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available",
+    "input_short"
+  ]
+}

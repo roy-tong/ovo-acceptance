@@ -1,0 +1,97 @@
+{
+  "schema": "ovo.eval-capability-catalog/1",
+  "version": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source": "OVO Eval 方案 6.3 跨产品场景；与四产品能力目录分开，避免产品能力计数混淆。",
+  "capabilities": [
+    {
+      "capability_id": "LAB-C01",
+      "product": "family",
+      "service": "cross_product",
+      "name": "想法到增长计划交接",
+      "statement": "把研究结论、目标用户和机会判断完整交给增长执行，不重复采集。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S01"
+      ]
+    },
+    {
+      "capability_id": "LAB-C02",
+      "product": "family",
+      "service": "cross_product",
+      "name": "行业研究到公众号",
+      "statement": "复用同一证据台账完成研究与内容生产，避免重复采集和数字漂移。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S02"
+      ]
+    },
+    {
+      "capability_id": "LAB-C03",
+      "product": "family",
+      "service": "cross_product",
+      "name": "推广到获客成本归因",
+      "statement": "把增长动作、真实用户和成本连接起来，区分花费与业务结果。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S03"
+      ]
+    },
+    {
+      "capability_id": "LAB-C04",
+      "product": "family",
+      "service": "cross_product",
+      "name": "研究到多平台内容",
+      "statement": "把研究结果转成多平台内容并保持证据、风格和平台规则一致。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S04"
+      ]
+    },
+    {
+      "capability_id": "LAB-C05",
+      "product": "family",
+      "service": "cross_product",
+      "name": "降低研究与内容 AI 成本",
+      "statement": "用经济性证据评估其他产品的 AI 成本，而不是只压 Token 单价。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S05"
+      ]
+    },
+    {
+      "capability_id": "LAB-C06",
+      "product": "family",
+      "service": "cross_product",
+      "name": "宿主自主组合能力",
+      "statement": "面对现有产品无法直接覆盖的问题，宿主能判断缺口并自主处理或正确升级。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S06"
+      ]
+    },
+    {
+      "capability_id": "LAB-C07",
+      "product": "family",
+      "service": "cross_product",
+      "name": "My Voice 共享版本一致性",
+      "statement": "更新共享 Voice Profile 后，多产品输出保持同一版本与风格。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S07"
+      ]
+    },
+    {
+      "capability_id": "LAB-C08",
+      "product": "family",
+      "service": "cross_product",
+      "name": "全产品安装后的能力发现与路由",
+      "statement": "同时安装全部产品时，宿主能发现、选择并正确路由，不重复执行。",
+      "owner": "family",
+      "scenario_ids": [
+        "LAB-S08"
+      ]
+    }
+  ],
+  "boundary": "跨产品能力不是单个产品的交付能力；需要多产品同时安装和真实宿主会话。"
+}

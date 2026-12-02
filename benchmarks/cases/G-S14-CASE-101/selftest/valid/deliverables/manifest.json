@@ -1,0 +1,18 @@
+{
+  "_selftest_required": [],
+  "directories": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "install_command": []
+}

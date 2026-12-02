@@ -1,0 +1,42 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S06-CASE-102",
+  "scenario_id": "F-S06",
+  "product": "folovo",
+  "title": "编辑不改事实回归",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/draft.md",
+    "inputs/platform-rules.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "regression": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_ids": [
+        "hn:39591972",
+        "github:532797913",
+        "github:257169542",
+        "github:170444343",
+        "github:18647260",
+        "github:4361634"
+      ]
+    }
+  ]
+}

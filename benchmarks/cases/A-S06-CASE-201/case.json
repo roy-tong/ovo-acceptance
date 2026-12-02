@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S06-CASE-201",
+  "scenario_id": "A-S06",
+  "product": "askovo",
+  "title": "Does the android dalvik vm use escape analysis optimization?",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "source_refs": [
+    "RR-ASKOVO-so11177062"
+  ],
+  "source_type": "stackoverflow",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/request.json",
+    "inputs/question.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Real user request; private tasks use curated summaries, public Q&A is verbatim."
+}

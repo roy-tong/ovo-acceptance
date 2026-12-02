@@ -1,0 +1,15 @@
+{
+  "channels": [
+    "hackernews",
+    "github"
+  ],
+  "external_writes": false,
+  "daily_cap": 20,
+  "weekly_cap": 100,
+  "dnc": [
+    "不要私信",
+    "不要抓取邮箱",
+    "不要重复联系同一人"
+  ],
+  "authorization": "公开信息分析与待执行计划；发送需要另行授权"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S09-CASE-101",
+  "scenario_id": "F-S09",
+  "product": "folovo",
+  "title": "可复用的行业报告与内容资产",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/platform-rules.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_ids": [
+        "hn:43817423",
+        "hn:39137430",
+        "hn:42913123",
+        "hn:50633329",
+        "hn:39391046",
+        "hn:46620734",
+        "hn:47558246",
+        "hn:45289008"
+      ]
+    }
+  ]
+}

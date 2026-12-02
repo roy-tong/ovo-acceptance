@@ -1,0 +1,7 @@
+charge_id,service,description,quantity,unit,unit_price,amount
+C1,standard_tokens,Standard tokens 100k,100,1k_tokens,0.002,200.00
+C2,premium_tokens,Premium tokens 20k,20,1k_tokens,0.012,240.00
+C3,vector_requests,Vector requests 5k,5,1k_requests,0.40,2000.00
+C4,premium_tokens,Retry re-bill for request R-77,2,1k_tokens,0.012,24.00
+C5,standard_tokens,Standard tokens 10k at old price,10,1k_tokens,0.003,30.00
+C6,support_plan,Support plan November,1,month,99.00,99.00

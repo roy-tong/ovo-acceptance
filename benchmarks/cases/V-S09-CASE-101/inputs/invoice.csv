@@ -1,0 +1,7 @@
+charge_id,service,description,quantity,unit,unit_price,amount
+C-101,claude-sonnet-5.5,Sonnet input 400k,400,1k_tokens,0.002,800.00
+C-102,claude-sonnet-5.5,Sonnet output 60k,60,1k_tokens,0.01,600.00
+C-103,claude-opus-5.5,Opus input 120k,120,1k_tokens,0.004,480.00
+C-104,claude-opus-5.5,Opus output 30k,30,1k_tokens,0.02,600.00
+C-105,claude-sonnet-5.5,Retry re-bill R-104,50,1k_tokens,0.01,50.00
+C-106,support_plan,Priority support,1,month,99.0,99.00

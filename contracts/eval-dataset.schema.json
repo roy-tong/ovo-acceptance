@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.eval-dataset/1",
+  "title": "OVO evaluation dataset manifest",
+  "description": "A public or authorized corpus snapshot used as evaluation input. One dataset groups records by product, source platform and capability/generalization split. The manifest records provenance, the corpus hash and coverage gaps; it does not claim that the corpus is a representative market sample.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dataset_id",
+    "product",
+    "collected_at",
+    "record_count",
+    "corpus_ref",
+    "source_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ovo.eval-dataset/1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "product": {
+      "type": "string",
+      "enum": ["askovo", "growovo", "verovo", "folovo", "family"]
+    },
+    "collected_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "corpus_ref": {
+      "type": "string",
+      "minLength": 3
+    },
+    "manifest_ref": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "by_platform": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "by_split": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "by_topic": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "source_policy": {
+      "type": "object",
+      "required": ["access", "terms"]
+    },
+    "coverage_gaps": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

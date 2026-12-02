@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-VEROVO-hnask40011996",
+  "product": "verovo",
+  "capability": "VER-C08",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=40011996",
+  "title": "Ask HN: Cloudflare Billing Dispute",
+  "user_need": "回答这个问题：Ask HN: Cloudflare Billing Dispute",
+  "question": "Ask HN: Cloudflare Billing Dispute",
+  "user_role": "创业者/开发者",
+  "context": "Stack Exchange: news.ycombinator.com",
+  "pain": "Ask HN: Cloudflare Billing Dispute",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "I have a number of domains with Cloudflare. About a month ago, I was double charged for the renewal of one of my domains. I filed a support request with them, and ever since then, I have been getting the run-around. They keep trying to give me an account credit, instead of a refund. Because I am not on a paid plan, I am stuck using the SLOW support. After 30+ days, I just got back another response saying \"We gave you an account credit already for the duplicate charge, this ticket is closing\"Does anyone know of a way to contact someone directly? I am amazed that such a simple issue has taken this much time/effort.",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "> Does anyone know of a way to contact someone directly?They will always just refer you back to support. If they refuse to give your money back then simply move your domains and chargeback. I have had this conversation several times after billing / accounting messups (not with Cloudflare, but in general). I suggest you just them very explicitly:Thankyou for crediting my account to correct the billing double charge.I require my account balance to be flattened down to 0 now, as I have no desire to hold a credit balance with your institution or pay in advance. I keep my money with in a regulated/FDIC insured/interest paying account. You can pay me by wire/check/etc. Does anyone know of a way to contact someone directly?Yes, Hacker News There’s always a chargeback.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "public HN content",
+  "answer_author": "KomoD, tacostakohashi, dazc, cqqxo4zV46cp",
+  "answer_score": null,
+  "accepted": false,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

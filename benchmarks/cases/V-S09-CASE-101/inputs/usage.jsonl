@@ -1,0 +1,4 @@
+{"billable": true, "input_tokens": 400000, "model": "claude-sonnet-5.5", "output_tokens": 60000, "request_id": "R-101"}
+{"billable": true, "input_tokens": 120000, "model": "claude-opus-5.5", "output_tokens": 30000, "request_id": "R-102"}
+{"billable": true, "input_tokens": 200000, "model": "claude-sonnet-5.5", "output_tokens": 20000, "request_id": "R-103"}
+{"billable": false, "input_tokens": 50000, "model": "claude-sonnet-5.5", "output_tokens": 5000, "provider_error": true, "request_id": "R-104", "retry_of": "R-103"}

@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S01-CASE-102",
+  "scenario_id": "A-S01",
+  "product": "askovo",
+  "title": "宠物健康管理产品的泛化判断",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/source-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "generalization": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_ids": [
+        "hn:41529368",
+        "hn:46675455",
+        "hn:44838374",
+        "hn:47598558",
+        "github:6599640194",
+        "hn:49922621",
+        "hn:49468683",
+        "hn:46088735"
+      ]
+    }
+  ]
+}

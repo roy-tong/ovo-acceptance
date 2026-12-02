@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S04-CASE-001",
+  "scenario_id": "F-S04",
+  "product": "folovo",
+  "title": "从材料到深度文章与汇报演示",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/materials.md",
+    "inputs/voice-profile.json",
+    "inputs/platform-rules.md"
+  ],
+  "hidden_refs": [
+    "reference/expected-outline.md"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "flagship": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

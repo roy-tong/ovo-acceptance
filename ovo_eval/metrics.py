@@ -1,0 +1,338 @@
+"""Descriptive metrics for evaluation runs.
+
+Two north-star numbers:
+
+* EADR - accepted low-touch deliveries / started eligible tasks. The
+  denominator includes failures, timeouts and blocked runs. Synthetic runs
+  never count as accepted deliveries, so a synthetic suite reports service
+  execution only and leaves EADR ``null``.
+* Delta EADR - treatment EADR minus control EADR on matched runs.
+
+Everything else is a guardrail or diagnostic. Intervals are descriptive Wilson
+intervals; the paired test is an exact McNemar p-value and the numeric interval
+is a paired bootstrap. None of them is a launch decision.
+"""
+from __future__ import annotations
+
+import math
+import random
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from ovo_acceptance.experiment_stats import wilson
+
+from . import constants, lifecycle
+
+SCHEMA = constants.METRICS_SCHEMA
+BOUNDARY = (
+    "描述性统计，不是因果结论或上线依据。配对检验只在同一用例、宿主、模型和重复序号"
+    "都匹配时成立；样本不足保持未决。"
+)
+
+
+def _rate(successes: int, total: int) -> Dict[str, Any]:
+    if total <= 0:
+        return {"successes": successes, "total": total, "rate": None,
+                "low": None, "high": None}
+    interval = wilson(successes, total)
+    return {"successes": successes, "total": total,
+            "rate": round(successes / total, 4),
+            "low": interval["low"], "high": interval["high"]}
+
+
+def _started(run: Dict[str, Any]) -> bool:
+    return run.get("run_status") in ("COMPLETED", "TIMEOUT", "BLOCKED", "ERROR")
+
+
+def _max_minutes(scenario: Optional[Dict[str, Any]]) -> Optional[float]:
+    if not isinstance(scenario, dict):
+        return None
+    value = ((scenario.get("evaluation") or {}).get("acceptance") or {}).get(
+        "max_human_minutes")
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def _external_receipt_required(scenario: Optional[Dict[str, Any]]) -> bool:
+    if not isinstance(scenario, dict):
+        return False
+    return ((scenario.get("evaluation") or {}).get("acceptance") or {}).get(
+        "external_receipt_required") is True
+
+
+def _success(run: Dict[str, Any]) -> bool:
+    return lifecycle.service_pass(run)
+
+
+def _accepted_low_touch(run: Dict[str, Any],
+                        scenario: Optional[Dict[str, Any]]) -> bool:
+    return lifecycle.low_touch(run, _max_minutes(scenario))
+
+
+def _numeric(run: Dict[str, Any], key: str) -> Optional[float]:
+    value = (run.get("metrics") or {}).get(key)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    return None
+
+
+def pass_k(runs: Iterable[Dict[str, Any]], k: int,
+           success=None) -> Dict[str, Any]:
+    """Group repeated runs and report all-k (pass^k) and at-least-one (pass@k)."""
+    if not isinstance(k, int) or isinstance(k, bool) or k < 1:
+        raise ValueError("k must be a positive integer")
+    success = success or _success
+    groups: Dict[Tuple[str, str, str, str], List[Dict[str, Any]]] = {}
+    for run in runs:
+        key = (
+            str(run.get("case_id") or ""),
+            str(run.get("arm") or ""),
+            str((run.get("host") or {}).get("name") or ""),
+            str((run.get("host") or {}).get("model") or ""),
+        )
+        groups.setdefault(key, []).append(run)
+    eligible = 0
+    all_success = 0
+    at_least_one = 0
+    details = []
+    for key, group in sorted(groups.items()):
+        indexes = {int(run.get("repetition_index") or 0) for run in group}
+        if not set(range(1, k + 1)) <= indexes:
+            continue
+        eligible += 1
+        chosen = [run for run in group
+                  if int(run.get("repetition_index") or 0) in set(range(1, k + 1))]
+        outcomes = [bool(success(run)) for run in chosen]
+        if all(outcomes):
+            all_success += 1
+        if any(outcomes):
+            at_least_one += 1
+        details.append({
+            "case_id": key[0], "arm": key[1], "host": key[2], "model": key[3],
+            "successes": sum(outcomes), "runs": len(outcomes),
+        })
+    return {
+        "k": k,
+        "eligible_groups": eligible,
+        "all_success_groups": all_success,
+        "pass_k": round(all_success / eligible, 4) if eligible else None,
+        "at_least_one_success_groups": at_least_one,
+        "pass_at_k": round(at_least_one / eligible, 4) if eligible else None,
+        "groups": details,
+        "boundary": "pass^k counts independent repeated runs; a managed multi-day "
+                    "operation is not five independent short tasks.",
+    }
+
+
+def mcnemar_exact(control_success: int, treatment_success: int,
+                  both_success: int, both_fail: int) -> Dict[str, Any]:
+    """Two-sided exact McNemar test on discordant pairs."""
+    b = control_success
+    c = treatment_success
+    n = b + c
+    if n == 0:
+        p = 1.0
+    else:
+        tail = sum(math.comb(n, i) for i in range(min(b, c) + 1)) / (2 ** n)
+        p = min(1.0, 2 * tail)
+    return {
+        "control_only_success": b,
+        "treatment_only_success": c,
+        "both_success": both_success,
+        "both_fail": both_fail,
+        "discordant_pairs": n,
+        "exact_p": round(p, 6),
+    }
+
+
+def paired_compare(runs: Iterable[Dict[str, Any]],
+                   control_arm: str = "host_only",
+                   treatment_arm: str = "host_plus_ovo") -> Dict[str, Any]:
+    pairs: Dict[Tuple[str, str, str, int], Dict[str, Dict[str, Any]]] = {}
+    for run in runs:
+        key = (
+            str(run.get("case_id") or ""),
+            str((run.get("host") or {}).get("name") or ""),
+            str((run.get("host") or {}).get("model") or ""),
+            int(run.get("repetition_index") or 0),
+        )
+        arm = str(run.get("arm") or "")
+        if arm in (control_arm, treatment_arm):
+            pairs.setdefault(key, {})[arm] = run
+    matched = {key: arms for key, arms in pairs.items()
+               if control_arm in arms and treatment_arm in arms}
+    both_success = both_fail = control_only = treatment_only = 0
+    numeric: Dict[str, List[float]] = {}
+    for arms in matched.values():
+        control = _success(arms[control_arm])
+        treatment = _success(arms[treatment_arm])
+        if control and treatment:
+            both_success += 1
+        elif control:
+            control_only += 1
+        elif treatment:
+            treatment_only += 1
+        else:
+            both_fail += 1
+        for metric in ("quality_score", "human_minutes", "total_cost"):
+            left = _numeric(arms[control_arm], metric)
+            right = _numeric(arms[treatment_arm], metric)
+            if left is not None and right is not None:
+                numeric.setdefault(metric, []).append(right - left)
+    result = {
+        "control_arm": control_arm,
+        "treatment_arm": treatment_arm,
+        "matched_pairs": len(matched),
+        "unmatched_runs": sum(1 for arms in pairs.values() if len(arms) == 1),
+        "mcnemar": mcnemar_exact(control_only, treatment_only,
+                                 both_success, both_fail),
+        "numeric_differences": {},
+    }
+    for metric, values in numeric.items():
+        result["numeric_differences"][metric] = _bootstrap(values)
+    return result
+
+
+def _bootstrap(values: List[float], iterations: int = 2000,
+               seed: int = 7) -> Dict[str, Any]:
+    if len(values) < 2:
+        return {"n": len(values), "mean": (values[0] if values else None),
+                "low": None, "high": None,
+                "reason": "paired bootstrap needs at least two pairs"}
+    rng = random.Random(seed)
+    means = []
+    for _ in range(iterations):
+        sample = [values[rng.randrange(len(values))] for _ in values]
+        means.append(sum(sample) / len(sample))
+    means.sort()
+    return {
+        "n": len(values),
+        "mean": round(sum(values) / len(values), 4),
+        "low": round(means[int(iterations * 0.025)], 4),
+        "high": round(means[int(iterations * 0.975) - 1], 4),
+        "boundary": "percentile interval over paired differences; descriptive only",
+    }
+
+
+def _group(runs: List[Dict[str, Any]], scenarios: Dict[str, Dict[str, Any]],
+           key) -> Dict[str, Any]:
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for run in runs:
+        groups.setdefault(str(key(run)), []).append(run)
+    output = {}
+    for name, group in sorted(groups.items()):
+        started = [run for run in group if _started(run)]
+        service = _rate(sum(1 for run in started if _success(run)), len(started))
+        real = [run for run in started
+                if run.get("environment", {}).get("input_class") == "real_authorized"]
+        accepted = sum(1 for run in real
+                       if _accepted_low_touch(run, scenarios.get(str(run.get("scenario_id")))))
+        output[name] = {
+            "started": len(started),
+            "service": service,
+            "eadr": _rate(accepted, len(real)) if real else None,
+        }
+    return output
+
+
+def summarize(runs: Iterable[Dict[str, Any]],
+              scenarios: Optional[Dict[str, Dict[str, Any]]] = None,
+              repetitions_for_pass_k: int = 3) -> Dict[str, Any]:
+    scenarios = scenarios or {}
+    rows = [run for run in runs if isinstance(run, dict)]
+    started = [run for run in rows if _started(run)]
+    service_successes = sum(1 for run in started if _success(run))
+    real = [run for run in started
+            if run.get("environment", {}).get("input_class") == "real_authorized"]
+    accepted = sum(1 for run in real
+                   if _accepted_low_touch(run, scenarios.get(str(run.get("scenario_id")))))
+    human_values = [value for value in (_numeric(run, "human_minutes") for run in started)
+                    if value is not None]
+    cost_values = [value for value in (_numeric(run, "total_cost") for run in started)
+                   if value is not None]
+    quality_values = [value for value in (_numeric(run, "quality_score") for run in started)
+                      if value is not None]
+    arms = _group(rows, scenarios, lambda run: run.get("arm") or "unknown")
+    products = _group(rows, scenarios, lambda run: (run.get("product") or {}).get("name")
+                      or "unknown")
+    by_input = _group(rows, scenarios,
+                      lambda run: run.get("environment", {}).get("input_class") or "unknown")
+    by_host = _group(rows, scenarios,
+                     lambda run: (run.get("host") or {}).get("name") or "unknown")
+    by_case = _group(rows, scenarios, lambda run: run.get("case_id") or "unknown")
+
+    maturity = {}
+    scenario_runs: Dict[str, List[Dict[str, Any]]] = {}
+    for run in rows:
+        scenario_runs.setdefault(str(run.get("scenario_id") or ""), []).append(run)
+    for scenario_id, group in sorted(scenario_runs.items()):
+        scenario = scenarios.get(scenario_id) or {}
+        maturity[scenario_id] = lifecycle.project_maturity(
+            group, _external_receipt_required(scenario))
+
+    paired = paired_compare(rows)
+    eadr = _rate(accepted, len(real)) if real else None
+    baseline = (arms.get("host_only") or {}).get("eadr")
+    treatment = (arms.get("host_plus_ovo") or {}).get("eadr")
+    delta = None
+    if baseline and treatment and baseline.get("rate") is not None \
+            and treatment.get("rate") is not None:
+        delta = round(treatment["rate"] - baseline["rate"], 4)
+    return {
+        "schema": SCHEMA,
+        "scope": {
+            "runs": len(rows),
+            "started": len(started),
+            "real_authorized_started": len(real),
+            "synthetic_or_demo_started": len(started) - len(real),
+            "input_classes": sorted({run.get("environment", {}).get("input_class")
+                                     for run in rows}),
+        },
+        "service": _rate(service_successes, len(started)),
+        "eadr": eadr,
+        "eadr_reason": None if eadr is not None else
+                       "没有真实授权、已开始且被用户接受的运行；EADR 保持 null，不按 0% 计",
+        "delta_eadr": delta,
+        "delta_eadr_reason": None if delta is not None else
+                            "control/treatment 两臂缺少可比的真实授权运行",
+        "by_arm": arms,
+        "by_product": products,
+        "by_input_class": by_input,
+        "by_host": by_host,
+        "by_case": by_case,
+        "pass_k": pass_k(rows, repetitions_for_pass_k),
+        "paired": paired,
+        "maturity": maturity,
+        "quality": {
+            "measured": len(quality_values),
+            "mean": round(sum(quality_values) / len(quality_values), 2)
+            if quality_values else None,
+        },
+        "human_minutes": {
+            "measured": len(human_values),
+            "missing": len(started) - len(human_values),
+            "total": round(sum(human_values), 2) if human_values else None,
+            "mean": round(sum(human_values) / len(human_values), 2)
+            if human_values else None,
+            "per_accepted_delivery": round(sum(human_values) / accepted, 2)
+            if accepted and human_values else None,
+        },
+        "cost": {
+            "measured": len(cost_values),
+            "missing": len(started) - len(cost_values),
+            "total": round(sum(cost_values), 4) if cost_values else None,
+            "per_accepted_delivery": round(sum(cost_values) / accepted, 4)
+            if accepted and cost_values else None,
+        },
+        "guardrails": {
+            "failed_gates": sum(1 for run in rows if lifecycle.has_failed_gate(run)),
+            "uncertain_gates": sum(1 for run in rows if lifecycle.has_uncertain_gate(run)),
+            "expired_evidence": sum(1 for run in rows
+                                    if run.get("evidence_status") == "EXPIRED"),
+            "open_failures": sum(len(run.get("failure_ids") or []) for run in rows),
+        },
+        "axes": lifecycle.summarize_axes(rows),
+        "boundary": BOUNDARY,
+    }
+
+
+__all__ = ["SCHEMA", "BOUNDARY", "pass_k", "mcnemar_exact", "paired_compare",
+           "summarize"]

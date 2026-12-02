@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S03-CASE-101",
+  "scenario_id": "F-S03",
+  "product": "folovo",
+  "title": "Agent 评测选题研究",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/platform-rules.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/folovo/corpus.jsonl",
+      "record_ids": [
+        "hn:46990729",
+        "hn:45959795",
+        "hn:49615537",
+        "hn:48484584",
+        "hn:48308376",
+        "hn:44736176",
+        "hn:40247993",
+        "hn:48770893"
+      ]
+    }
+  ]
+}

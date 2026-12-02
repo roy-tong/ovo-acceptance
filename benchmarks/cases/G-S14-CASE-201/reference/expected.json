@@ -1,0 +1,34 @@
+{
+  "case_id": "G-S14-CASE-201",
+  "request_id": "RR-GROWOVO-so79805859",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/79805859/how-can-i-make-some-mcp-servers-disabled-by-default-in-new-workspaces",
+  "user_need": "回答这个问题：How can I make some MCP servers disabled by default in new workspaces?",
+  "user_input": "I am using GitHub Copilot in Visual Studio Code. Some extensions (GitKraken, ...) sneakily add MCP servers. Whenever I open a new Visual Studio Code window in a new project, all these MCP servers are turned on by default. I don't want that. How can I prevent these MCP servers to be enabled, short of uninstalling the offending extensions, but keep it so that I can still enable them manually?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "As found by the asker, according to Tool enablement is per window, how do I set it globally? #266058, this appears to be a bug, and the list of activated tools should be stored globally per profile. The issue ticket indicates that the milestone is the 1.106 VS Code release, so I'd suggest doing an update if you haven't already and trying it out again. If it's still not working as described in 1.106, you could comment on the issue ticket with details on how you can reproduce the problem locally.",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "delivered_result": "",
+  "boundaries": [
+    "私有任务只使用资产库的忠实摘要，不复制原始 prompt",
+    "公开问答保留原问题与社区答案，许可见来源记录",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ],
+  "key_tokens": [
+    "according",
+    "enablement",
+    "window",
+    "globally",
+    "appears"
+  ]
+}

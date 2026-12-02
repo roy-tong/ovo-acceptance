@@ -1,0 +1,18 @@
+{
+  "_selftest_required": [],
+  "price_points": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "payment_evidence": []
+}

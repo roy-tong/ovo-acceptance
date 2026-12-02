@@ -1,0 +1,44 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S11-CASE-101",
+  "scenario_id": "G-S11",
+  "product": "growovo",
+  "title": "开发者工具的留存与召回",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/cohorts.csv",
+    "inputs/corpus.jsonl",
+    "inputs/policy.json",
+    "inputs/product.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:42388425",
+        "hn:47391693",
+        "hn:44083438",
+        "hn:47335442",
+        "hn:44311185",
+        "hn:49675392",
+        "hn:46106127",
+        "hn:44651158"
+      ]
+    }
+  ]
+}

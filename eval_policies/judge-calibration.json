@@ -1,0 +1,19 @@
+{
+  "schema": "ovo.eval-judge-calibration/1",
+  "minimum_calibration_samples": 20,
+  "recommended_calibration_samples": 40,
+  "required_coverage": [
+    "high_quality",
+    "clear_error",
+    "borderline"
+  ],
+  "blind": true,
+  "evidence_required": true,
+  "cross_review": "关键任务使用两个不同模型或不同配置复核",
+  "disagreement_policy": "裁判分歧或证据不足时保持未决，交由专业人员判断",
+  "promotion_rule": "未校准的模型裁判不能作为 C4/C5 自动升级依据",
+  "boundary": "校准样本必须来自专家已评分任务，不能用模型自己的评分当标准答案。",
+  "max_mean_absolute_error": 10,
+  "minimum_agreement": 0.8,
+  "minimum_kappa": 0.6
+}

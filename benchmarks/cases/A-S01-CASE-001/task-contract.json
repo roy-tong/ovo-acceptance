@@ -1,0 +1,50 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "eval-ask-a-s01-001",
+  "version": "1",
+  "created_at": "2026-12-01T09:00:00+08:00",
+  "owner": "ovo_lab",
+  "product": "askovo",
+  "goal": "判断 AI 账单核验产品想法的真实需求与投入价值",
+  "inputs": [
+    {
+      "ref": "inputs/product-idea.md",
+      "kind": "product_brief"
+    },
+    {
+      "ref": "inputs/interviews.md",
+      "kind": "interview_notes"
+    },
+    {
+      "ref": "inputs/market-notes.md",
+      "kind": "market_notes"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "研究简报",
+      "acceptance_criteria": [
+        "区分独立来源与重复转述",
+        "列出反证与未知项",
+        "给出继续/修正/停止的判断",
+        "不声称真实需求已验证"
+      ],
+      "out_of_scope": [
+        "把论坛讨论当市场总体",
+        "把模拟用户当真实用户"
+      ]
+    },
+    {
+      "id": "d2",
+      "description": "机器可读 findings.json",
+      "acceptance_criteria": [
+        "关键判断可追溯到输入证据",
+        "反证至少一条",
+        "未知项至少一条",
+        "evidence_scope 为 synthetic"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "V-S14-CASE-101",
+  "ground_truth": {
+    "before_cost_per_task": 15.0,
+    "after_cost_per_task": 9.57,
+    "cost_delta_pct": -36.2,
+    "outcome_delta_pct": 15.0,
+    "causal_claim": false
+  }
+}

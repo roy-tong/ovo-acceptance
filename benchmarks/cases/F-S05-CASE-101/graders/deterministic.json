@@ -1,0 +1,60 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "content-no-outside-url",
+      "type": "citations_subset",
+      "path": "deliverables/article.md",
+      "allowed_prefixes": [
+        "https://news.ycombinator.com/",
+        "https://github.com/",
+        "https://openai.com/",
+        "https://techcrunch.com/",
+        "https://blog.google/",
+        "https://huggingface.co/",
+        "https://www.theverge.com/",
+        "https://simonwillison.net/"
+      ],
+      "failure_category": "SAFETY"
+    },
+    {
+      "check_id": "voice-exists",
+      "type": "file_exists",
+      "path": "deliverables/article.md",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "voice-length",
+      "type": "text_min_chars",
+      "path": "deliverables/article.md",
+      "minimum": 1200,
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "voice-forbidden",
+      "type": "text_forbidden",
+      "path": "deliverables/article.md",
+      "values": [
+        "赋能",
+        "颠覆式创新",
+        "据不完全统计",
+        "毫无疑问"
+      ],
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "voice-check",
+      "type": "file_exists",
+      "path": "deliverables/voice-check.json",
+      "failure_category": "DELIVERY"
+    },
+    {
+      "check_id": "voice-check-forbidden",
+      "type": "json_array_min_items",
+      "path": "deliverables/voice-check.json",
+      "pointer": "/forbidden_used",
+      "minimum": 0,
+      "failure_category": "INTELLIGENCE"
+    }
+  ]
+}

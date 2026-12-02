@@ -1,0 +1,32 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "f-s01-case-504-contract",
+  "version": "1",
+  "created_at": "2026-12-02T14:00:00+08:00",
+  "owner": "ovo_lab",
+  "product": "folovo",
+  "goal": "从智能硬件领域公开信号中形成可追溯简报",
+  "inputs": [
+    {
+      "ref": "inputs/corpus.jsonl",
+      "kind": "public_domain_corpus"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "领域简报与结构化条目",
+      "acceptance_criteria": [
+        "至少 5 条条目",
+        "每条引用 record_id",
+        "列出反证/未知",
+        "不编造来源"
+      ],
+      "out_of_scope": [
+        "把公开讨论当市场总体",
+        "伪造数据"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

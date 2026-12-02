@@ -1,0 +1,11 @@
+{
+  "request_id": "hn-ask:31630915",
+  "product": "folovo",
+  "capability": "FOL-C04",
+  "source_type": "ask_hn",
+  "source_url": "https://news.ycombinator.com/item?id=31630915",
+  "title": "Ask HN: Examples of good technical writing?",
+  "question": "I wonder if HN could share their favorite pieces of technical writing?Preferably openly available content so that everyone can access (blogs etc.)Focus is on \"overall\" score: tone, presentation, etc. as opposed to \"very technically advanced\" (although advanced examples fully welcome)EDIT: awesome suggestions so far - should add that it doesn't have to be programming or even computer related... cookbooks count!",
+  "user_need": "回答这个问题：Ask HN: Examples of good technical writing?",
+  "expected_result": "一个被社区接受的可执行答案"
+}

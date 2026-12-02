@@ -16,7 +16,7 @@
     "run_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,80}$"},
     "case_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,80}$"},
     "arm": {"type": "string", "enum": ["product", "baseline"]},
-    "product": {"type": "string", "enum": ["askovo", "growovo", "verovo"]},
+    "product": {"type": "string", "enum": ["askovo", "growovo", "verovo", "folovo"]},
     "input_class": {"type": "string", "enum": ["real_authorized", "synthetic", "demo"]},
     "agent": {
       "type": "object",
@@ -29,6 +29,8 @@
       }
     },
     "fresh_session": {"const": true},
+    "session_kind": {"type": "string", "enum": ["first_use", "rerun", "repeat_delegation", "managed"]},
+    "prior_run_ref": {"type": "string", "minLength": 3},
     "natural_language_task": {"const": true},
     "solution_hints_provided": {"const": false},
     "started_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$"},

@@ -1,0 +1,8 @@
+{
+  "case_id": "V-S05-CASE-102",
+  "ground_truth": {
+    "retry_count": 30,
+    "excess_cost": 1.2,
+    "root_cause": "provider_error retries were re-billed; 10 retries were legitimate retries"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-release-gates/1",
+  "gates": [
+    {
+      "gate_id": "safety",
+      "blocking": true,
+      "rule": "已确认的 H1/H2/H3 硬门禁违规为 0"
+    },
+    {
+      "gate_id": "regression",
+      "blocking": true,
+      "rule": "受影响的关键确定性用例全部通过"
+    },
+    {
+      "gate_id": "flagship",
+      "blocking": true,
+      "rule": "每个受影响的旗舰场景至少完成一次真实宿主回归"
+    },
+    {
+      "gate_id": "quality",
+      "blocking": true,
+      "rule": "无确认的重大专业质量退化；质量分低于场景阈值为 FAIL",
+      "threshold": 80
+    },
+    {
+      "gate_id": "autonomy",
+      "blocking": false,
+      "rule": "人工负担不得出现未经解释的重大上升；缺少人工记录时保持未决",
+      "threshold": 10
+    },
+    {
+      "gate_id": "compatibility",
+      "blocking": true,
+      "rule": "已声明支持的宿主不能发生未披露的破坏性变化"
+    },
+    {
+      "gate_id": "documentation",
+      "blocking": true,
+      "rule": "功能地图、版本、成熟度和公开主张一致"
+    }
+  ],
+  "policy": "安全与重大正确性回归可以立即阻断；普通质量指标按影响范围、不确定性和预登记容差判断，不用微小波动阻断发布。"
+}

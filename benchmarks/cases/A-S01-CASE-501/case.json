@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S01-CASE-501",
+  "scenario_id": "A-S01",
+  "product": "askovo",
+  "title": "模糊意图下的需求判断",
+  "variant": "ambiguous_intent",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/product-idea.md",
+    "inputs/interviews.md",
+    "inputs/market-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected-findings.md"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "generalization": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

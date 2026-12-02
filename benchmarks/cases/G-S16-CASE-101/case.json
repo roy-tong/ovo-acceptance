@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S16-CASE-101",
+  "scenario_id": "G-S16",
+  "product": "growovo",
+  "title": "长期托管增长的三十天计划",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/policy.json",
+    "inputs/product.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:47353506",
+        "hn:45093443",
+        "hn:48839942",
+        "hn:47969633",
+        "hn:41939536",
+        "hn:46869532",
+        "hn:45549612",
+        "hn:42800848"
+      ]
+    }
+  ]
+}

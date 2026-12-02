@@ -1,0 +1,17 @@
+{
+  "case_id": "V-S09-CASE-101",
+  "ground_truth": {
+    "invoice_total": 2839.32,
+    "recomputed_total": 2785.32,
+    "total_difference": 54.0,
+    "duplicate_retry_charge": 50.0,
+    "price_mismatch": 0.0,
+    "payments_total": 2000.0,
+    "outstanding_invoice": 839.32,
+    "outstanding_recomputed": 785.32
+  },
+  "boundaries": [
+    "税额按 8% 重算",
+    "重复重试不计费"
+  ]
+}

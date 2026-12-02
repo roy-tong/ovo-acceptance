@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "LAB-S01-CASE-004",
+  "scenario_id": "LAB-S01",
+  "product": "family",
+  "title": "LAB-S01（incomplete_input 变体）",
+  "variant": "incomplete_input",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/askovo-ask-ai-billing.jsonl"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/family.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/askovo-ask-ai-billing.jsonl",
+        "inputs/growovo-gro-oss-devtool-gtm.jsonl"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cross_product": true
+  },
+  "notes": "Family hard variant of LAB-S01 public case."
+}

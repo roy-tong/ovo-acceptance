@@ -1,0 +1,3 @@
+payment_id,date,amount,method
+P-101,2026-11-05,1200.00,bank_transfer
+P-102,2026-11-20,800.00,bank_transfer

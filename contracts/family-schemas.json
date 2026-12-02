@@ -15,9 +15,9 @@
     "product-local": "产品自用，家族层不校验"
   },
   "counts": {
-    "module": 34,
+    "module": 72,
     "product-local": 270,
-    "schema": 21
+    "schema": 24
   },
   "schemas": {
     "askovo.cdp-session/1": {
@@ -1374,6 +1374,211 @@
     "verovo.usage-rule-map/1": {
       "owner": "verovo",
       "status": "product-local"
+    },
+    "ovo.eval-scenario/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-scenario.schema.json"
+    },
+    "ovo.eval-run/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-run.schema.json"
+    },
+    "ovo.eval-adapter-status/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
+    },
+    "ovo.eval-capability-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-case/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-checks/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-dataset/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-dataset.schema.json"
+    },
+    "ovo.eval-defect-drafts/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/attribution.py"
+    },
+    "ovo.eval-experiment-defaults/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-grade/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-host-adapters/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
+    },
+    "ovo.eval-judge-calibration/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-metrics/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/metrics.py"
+    },
+    "ovo.eval-plan/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/experiment.py"
+    },
+    "ovo.eval-policy-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-registry-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-release-gates/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-rubric/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-run-batch/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/runner.py"
+    },
+    "ovo.eval-scenario-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-suite-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-user-simulator/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/simulator.py"
+    },
+    "ovo.eval-simulator-transcript/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/simulator.py"
+    },
+    "ovo.eval-platform-state/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-platform-action/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-platform-receipt/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-calibration-samples/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-judge-calibration-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-release-gate-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/gates.py"
+    },
+    "ovo.eval-policy-health/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policy_health.py"
+    },
+    "ovo.eval-policy-conflicts/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policy_health.py"
+    },
+    "ovo.eval-export-manifest/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/export.py"
+    },
+    "ovo.eval-real-task-intake/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/intake.py"
+    },
+    "ovo.eval-module-registry/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/ablation.py"
+    },
+    "ovo.eval-ablation-plan/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/ablation.py"
+    },
+    "ovo.eval-asset-audit/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/audit.py"
+    },
+    "ovo.eval-selftest/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/selftest.py"
+    },
+    "ovo.eval-cost-ledger/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "scripts/capture_host_cost.py"
+    },
+    "ovo.eval-calibration-template/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-adapter-verification/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
     }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "_selftest_required": [],
+  "metrics": [],
+  "actions": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ],
+  "next_review": []
+}

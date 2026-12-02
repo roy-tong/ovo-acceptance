@@ -1,0 +1,43 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "A-S14-CASE-101",
+  "scenario_id": "A-S14",
+  "product": "askovo",
+  "title": "AI 个人财务助手的 MVP 行为验证",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/brief.md",
+    "inputs/corpus.jsonl",
+    "inputs/source-notes.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/askovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/askovo/corpus.jsonl",
+      "record_ids": [
+        "hn:50122776",
+        "hn:41527636",
+        "hn:46502050",
+        "hn:49515058",
+        "hn:44794593",
+        "hn:44935547",
+        "hn:47132560",
+        "hn:48786711"
+      ]
+    }
+  ]
+}

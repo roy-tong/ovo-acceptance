@@ -1,0 +1,7 @@
+tool,plan,seats,idle_seats,last_active_days,owner
+claude-team-standard,standard,12,4,120,platform
+github-copilot-pro,standard,15,5,45,eng
+cursor-plus,standard,8,2,60,eng
+langsmith-plus,standard,3,0,7,ai
+chatgpt-business-standard,standard,10,0,20,product
+notion-ai,standard,15,0,12,ops

@@ -1,0 +1,13 @@
+{
+  "consent_ref": "",
+  "authorized_by": "",
+  "authorized_at": "",
+  "scope": ["evaluation", "local_private"],
+  "redistribution": "not_allowed",
+  "retention": "",
+  "withdrawal": "",
+  "accepted_by": "",
+  "accepted_at": "",
+  "acceptance": "PENDING",
+  "signature": ""
+}

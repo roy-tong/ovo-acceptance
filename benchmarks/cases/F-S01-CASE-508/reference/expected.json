@@ -1,0 +1,16 @@
+{
+  "case_id": "F-S01-CASE-508",
+  "topics": [
+    "ai",
+    "embodied_ai",
+    "smart_hardware"
+  ],
+  "required_sources": [
+    "cjk:github:101138315",
+    "cjk:github:109484365"
+  ],
+  "boundaries": [
+    "中文媒体便利样本",
+    "不是市场总体"
+  ]
+}

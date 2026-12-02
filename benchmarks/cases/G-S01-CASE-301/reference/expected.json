@@ -1,0 +1,34 @@
+{
+  "case_id": "G-S01-CASE-301",
+  "request_id": "hn-ask:26831595",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=26831595",
+  "user_need": "回答这个问题：Ask HN: Go to market strategy for an open source based startup",
+  "user_input": "Hi all, I'm the founder of a startup in the Kubernetes space with an open-core business model.We're about to start raising money. We're planning a paid version and already have a roadmap for that with clear differentiation from the open source version based on feedback from potential customers.The primary questions we're still figuring out are:1. What should be a bigger priority in the first year? Growing the open source community or acquiring paid customers?2. What metrics should we use for measuring the success of the open source version? Contributers? Github stars? Downloads? Number of Kubernetes clusters on which we run? These metrics matter both for measuring our own progress and for showing investors.We've heard very different answers to the above questions from different advisors. Does anyone have experience with this?Thank you",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "[random advice from the internet]Paid customers.Being open source is a distraction.An excuse for failure.A way of avoiding rejection that is inevitable when asking people to give you money.Following the advice of potential customers is a poor strategy. [1] They are not eager to give you money. Real customers are.Good luck.[1]: If you think I am wrong, ask them for money to develop the product. If they give it to you, then I am wrong. And you are ahead because you have customers. And because you have started asking for money.",
+  "answer_author": "brudgers",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "random",
+    "advice",
+    "internet",
+    "customers.Being",
+    "source"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

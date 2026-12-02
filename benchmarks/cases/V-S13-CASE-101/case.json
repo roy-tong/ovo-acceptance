@@ -1,0 +1,30 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S13-CASE-101",
+  "scenario_id": "V-S13",
+  "product": "verovo",
+  "title": "Agent 方案比较（泛化）",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/price-book.json",
+    "inputs/pricing-sources.md",
+    "inputs/vendors.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "generalization": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "prompt_family": "VER-COMPARE-TEMPLATE",
+  "reuse_reason": "同一工具/模型比较模板在普通与泛化场景下的变体"
+}

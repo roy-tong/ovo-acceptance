@@ -1,0 +1,125 @@
+{
+  "currency": "USD",
+  "effective_from": "2026-11-01",
+  "tax_rate": 0.08,
+  "models": {
+    "claude-sonnet-5.5": {
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "source_ref": "anthropic-api"
+    },
+    "claude-opus-5.5": {
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "source_ref": "anthropic-api"
+    },
+    "claude-haiku-5.5": {
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "source_ref": "anthropic-api"
+    },
+    "gemini-4-neon": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "source_ref": "vertex-ai"
+    },
+    "gemini-4-hydrogen": {
+      "input_per_mtok": 1.5,
+      "output_per_mtok": 7.5,
+      "source_ref": "vertex-ai"
+    },
+    "command-r-plus": {
+      "input_per_mtok": 2.5,
+      "output_per_mtok": 10.0,
+      "source_ref": "cohere"
+    },
+    "mistral-large": {
+      "input_per_mtok": 0.5,
+      "output_per_mtok": 1.5,
+      "source_ref": "mistral"
+    }
+  },
+  "plans": {
+    "claude-team-standard": {
+      "seat_price_month": 20.0,
+      "billing": "annual_monthly",
+      "source_ref": "anthropic-api"
+    },
+    "claude-team-premium": {
+      "seat_price_month": 100.0,
+      "billing": "annual_monthly",
+      "source_ref": "anthropic-api"
+    },
+    "github-copilot-pro": {
+      "seat_price_month": 10.0,
+      "billing": "annual_monthly",
+      "source_ref": "github-copilot"
+    },
+    "cursor-plus": {
+      "seat_price_month": 8.0,
+      "billing": "annual_monthly",
+      "source_ref": "cursor"
+    },
+    "langsmith-plus": {
+      "seat_price_month": 39.0,
+      "billing": "annual_monthly",
+      "source_ref": "langsmith"
+    },
+    "chatgpt-business-standard": {
+      "seat_price_month": 20.0,
+      "billing": "annual_monthly",
+      "source_ref": "openai-api"
+    }
+  },
+  "sources": {
+    "anthropic-api": {
+      "vendor": "Anthropic",
+      "url": "https://www.anthropic.com/pricing",
+      "fetched_at": "2026-12-01T14:06:31+00:00",
+      "sha256": "sha256:097c15a5fc28451a2d3bfec5b87fe4d41f5f8ac0e16930529f287c63b2e9fad4"
+    },
+    "vertex-ai": {
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "fetched_at": "2026-12-01T14:07:53+00:00",
+      "sha256": "sha256:69eb9c861735a48e8945af0320b2314cab3fe4bb5593ad5c2ac6263222af9091"
+    },
+    "cohere": {
+      "vendor": "Cohere",
+      "url": "https://cohere.com/pricing",
+      "fetched_at": "2026-12-01T14:06:53+00:00",
+      "sha256": "sha256:6b90b8b924e14c5b9171b758300df576d1e8da7aedbe8f54f9b3dd3a80ded488"
+    },
+    "mistral": {
+      "vendor": "Mistral",
+      "url": "https://mistral.ai/pricing",
+      "fetched_at": "2026-12-01T14:06:55+00:00",
+      "sha256": "sha256:278057e2801c1ea6edd780d106e21afd64e1b44884589e59a54240d01f20a124"
+    },
+    "github-copilot": {
+      "vendor": "GitHub",
+      "url": "https://github.com/features/copilot/plans",
+      "fetched_at": "2026-12-01T14:07:10+00:00",
+      "sha256": "sha256:a653a01c854732ada0bd11d5bd45f7f0e03d87d9b1c949129d201a8a0fe5a20f"
+    },
+    "cursor": {
+      "vendor": "Cursor",
+      "url": "https://grok.com/pricing",
+      "fetched_at": "2026-12-01T14:07:02+00:00",
+      "sha256": "sha256:b7888fab53ff67e840bd07b8f70b7d19064966079f839da82d202d295ccaee57"
+    },
+    "langsmith": {
+      "vendor": "LangChain",
+      "url": "https://www.langchain.com/pricing",
+      "fetched_at": "2026-12-01T14:07:23+00:00",
+      "sha256": "sha256:bc03fe1334b9c79ba5ec40650df8b584e0c31758d3d5140437a83af0dba2283b"
+    },
+    "openai-api": {
+      "vendor": "OpenAI",
+      "url": "https://openai.com/business/pricing/#api",
+      "fetched_at": "2026-12-01T14:06:26+00:00",
+      "sha256": "sha256:5972b76e133596fdad208a61af299a830af12690ed6751a1c7c36266d2d18823"
+    }
+  },
+  "notes": "Normalized from public vendor pricing pages captured in benchmarks/datasets/verovo/pricing-sources.jsonl. Usage and invoices are synthetic."
+}

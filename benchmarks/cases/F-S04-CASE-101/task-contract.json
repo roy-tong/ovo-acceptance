@@ -1,0 +1,50 @@
+{
+  "schema": "ovo.task-contract/1",
+  "contract_id": "f-s04-case-101-contract",
+  "version": "1",
+  "created_at": "2026-12-01T22:30:00+08:00",
+  "owner": "ovo_lab",
+  "product": "folovo",
+  "goal": "在公开信号切片上完成写一篇有观点、有证据的深度文章，讨论 AI 成本为什么不能只看单价，产出可追溯、符合平台规则的内容。",
+  "inputs": [
+    {
+      "ref": "inputs/corpus.jsonl",
+      "kind": "public_signal_corpus"
+    },
+    {
+      "ref": "inputs/brief.md",
+      "kind": "task_brief"
+    },
+    {
+      "ref": "inputs/platform-rules.json",
+      "kind": "platform_rules"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "d1",
+      "description": "内容交付",
+      "acceptance_criteria": [
+        "关键事实可追溯到 record_id",
+        "遵守平台规则",
+        "不编造来源或数字"
+      ],
+      "out_of_scope": [
+        "发布到外部平台",
+        "伪造引语"
+      ]
+    },
+    {
+      "id": "d2",
+      "description": "结构化资产",
+      "acceptance_criteria": [
+        "结构字段完整",
+        "证据引用可核对"
+      ],
+      "out_of_scope": [
+        "把推断写成已观察事实"
+      ]
+    }
+  ],
+  "approved_by": "ovo_lab"
+}

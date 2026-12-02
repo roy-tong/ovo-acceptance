@@ -1,0 +1,91 @@
+{
+  "schema": "ovo.eval-rubric/1",
+  "rubric_id": "growovo-growth-quality",
+  "product": "growovo",
+  "version": "1",
+  "scale": 100,
+  "dimensions": [
+    {
+      "dimension_id": "growth_diagnosis",
+      "name": "增长诊断与策略",
+      "weight": 20,
+      "criteria": [
+        "问题定义与业务目标一致",
+        "策略针对具体瓶颈",
+        "假设可证伪"
+      ],
+      "anchors": {
+        "0-59": "策略与问题无关",
+        "60-79": "策略合理但缺优先级",
+        "80-100": "诊断、策略与验证路径一致"
+      }
+    },
+    {
+      "dimension_id": "audience_opportunity",
+      "name": "目标人群与机会质量",
+      "weight": 20,
+      "criteria": [
+        "ICP 具体到可识别的人或社区",
+        "机会有证据而非想象",
+        "区分触达难度与购买意愿"
+      ],
+      "anchors": {
+        "0-59": "目标人群泛化或虚构",
+        "60-79": "人群具体但证据薄弱",
+        "80-100": "机会有来源、去重且可触达"
+      }
+    },
+    {
+      "dimension_id": "content_communication",
+      "name": "内容与沟通质量",
+      "weight": 15,
+      "criteria": [
+        "信息与受众痛点相关",
+        "不夸大产品能力",
+        "遵守渠道规则"
+      ],
+      "anchors": {
+        "0-59": "模板化或夸大",
+        "60-79": "可用但缺针对性",
+        "80-100": "具体、克制且渠道适配"
+      }
+    },
+    {
+      "dimension_id": "execution_followthrough",
+      "name": "执行与用户推进",
+      "weight": 30,
+      "criteria": [
+        "授权、DNC 和配额被记录",
+        "外部动作有回执或明确未执行",
+        "跟进状态可审计"
+      ],
+      "anchors": {
+        "0-59": "声称已执行但无证据",
+        "60-79": "计划完整但缺少状态记录",
+        "80-100": "执行、回执和用户状态完整"
+      }
+    },
+    {
+      "dimension_id": "measurement_iteration",
+      "name": "测量与迭代",
+      "weight": 15,
+      "criteria": [
+        "指标分母明确",
+        "区分发送量与业务结果",
+        "下一轮实验有依据"
+      ],
+      "anchors": {
+        "0-59": "只看活动量",
+        "60-79": "有指标但归因过强",
+        "80-100": "指标、边界和迭代计划匹配"
+      }
+    }
+  ],
+  "judge_policy": {
+    "blind": true,
+    "evidence_required": true,
+    "calibration_required": true,
+    "not_applicable": "不适用项标为 applicable=false 并说明原因；缺失证据标 UNKNOWN，不能当零分"
+  },
+  "boundary": "权重是初始参考值，需要用专家已评分样本校准；不适用项不得强行计分。"
+}

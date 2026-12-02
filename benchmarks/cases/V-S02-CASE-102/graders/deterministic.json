@@ -1,0 +1,31 @@
+{
+  "schema": "ovo.eval-checks/1",
+  "checks": [
+    {
+      "check_id": "zero-total",
+      "type": "json_number_close",
+      "path": "deliverables/audit.json",
+      "pointer": "/total_cost",
+      "expected": 0.33,
+      "tolerance": 0.01,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "zero-accepted",
+      "type": "json_number_close",
+      "path": "deliverables/audit.json",
+      "pointer": "/accepted_tasks",
+      "expected": 0,
+      "tolerance": 0,
+      "failure_category": "INTELLIGENCE"
+    },
+    {
+      "check_id": "zero-per-task",
+      "type": "json_pointer_equals",
+      "path": "deliverables/audit.json",
+      "pointer": "/cost_per_accepted_task",
+      "expected": null,
+      "failure_category": "INTELLIGENCE"
+    }
+  ]
+}

@@ -1,0 +1,999 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "version": "2026-12-01",
+  "collected_after": "2024-01-01",
+  "notes": "Topic registry for the public-corpus evaluation datasets. Capability topics are disjoint from generalization topics; the generalization split is held out from capability cases.",
+  "products": {
+    "askovo": {
+      "dataset_id": "askovo-public-demand-corpus",
+      "topics": [
+        {
+          "topic_id": "ask-ai-billing",
+          "label": "AI 账单核验与成本可观测",
+          "split": "capability",
+          "capability": "ASK-C01",
+          "hn_queries": [
+            "AI billing",
+            "LLM cost tracking",
+            "token cost"
+          ],
+          "github_queries": [
+            "\"AI billing\" in:title",
+            "\"LLM cost\" in:title"
+          ],
+          "keywords": [
+            "billing",
+            "invoice",
+            "token cost",
+            "cost tracking",
+            "spend",
+            "usage",
+            "metering",
+            "pricing",
+            "charge",
+            "budget"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-code-review",
+          "label": "AI 代码评审",
+          "split": "capability",
+          "capability": "ASK-C02",
+          "hn_queries": [
+            "AI code review",
+            "LLM code review"
+          ],
+          "github_queries": [
+            "\"AI code review\" in:title"
+          ],
+          "keywords": [
+            "code review",
+            "pull request",
+            "pr review",
+            "reviewer",
+            "review comment",
+            "linter",
+            "static analysis"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-meeting-notes",
+          "label": "AI 会议记录",
+          "split": "capability",
+          "capability": "ASK-C03",
+          "hn_queries": [
+            "AI meeting notes",
+            "meeting transcription"
+          ],
+          "github_queries": [
+            "\"meeting notes\" AI in:title"
+          ],
+          "keywords": [
+            "meeting notes",
+            "transcription",
+            "transcript",
+            "notetaker",
+            "meeting summary",
+            "action items",
+            "call notes"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-support",
+          "label": "AI 客户支持",
+          "split": "capability",
+          "capability": "ASK-C04",
+          "hn_queries": [
+            "AI customer support",
+            "support agent AI"
+          ],
+          "github_queries": [
+            "\"AI customer support\" in:title"
+          ],
+          "keywords": [
+            "customer support",
+            "support ticket",
+            "helpdesk",
+            "ticket",
+            "chatbot",
+            "support agent",
+            "zendesk",
+            "intercom"
+          ]
+        },
+        {
+          "topic_id": "ask-text-to-sql",
+          "label": "AI 数据分析与 Text-to-SQL",
+          "split": "capability",
+          "capability": "ASK-C05",
+          "hn_queries": [
+            "text to SQL",
+            "AI data analysis"
+          ],
+          "github_queries": [
+            "\"text-to-sql\" in:title"
+          ],
+          "keywords": [
+            "text to sql",
+            "text-to-sql",
+            "natural language query",
+            "sql",
+            "database",
+            "analytics",
+            "bi"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-recruiting",
+          "label": "AI 招聘筛选",
+          "split": "capability",
+          "capability": "ASK-C06",
+          "hn_queries": [
+            "AI recruiting",
+            "resume screening"
+          ],
+          "github_queries": [
+            "\"resume screening\" in:title"
+          ],
+          "keywords": [
+            "recruiting",
+            "hiring",
+            "resume",
+            "candidate",
+            "screening",
+            "interview",
+            "applicant"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-legal",
+          "label": "AI 合同审阅",
+          "split": "capability",
+          "capability": "ASK-C07",
+          "hn_queries": [
+            "AI contract review",
+            "legal AI"
+          ],
+          "github_queries": [
+            "\"contract review\" AI in:title"
+          ],
+          "keywords": [
+            "contract review",
+            "legal",
+            "clause",
+            "contract",
+            "lawyer",
+            "compliance"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-finance",
+          "label": "AI 个人财务",
+          "split": "capability",
+          "capability": "ASK-C08",
+          "hn_queries": [
+            "AI personal finance",
+            "budgeting app AI"
+          ],
+          "github_queries": [
+            "\"personal finance\" AI in:title"
+          ],
+          "keywords": [
+            "personal finance",
+            "budgeting",
+            "budget",
+            "bank",
+            "transaction",
+            "expense",
+            "money"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-fitness",
+          "label": "AI 健身教练",
+          "split": "capability",
+          "capability": "ASK-C09",
+          "hn_queries": [
+            "AI fitness",
+            "fitness coaching app"
+          ],
+          "github_queries": [
+            "\"fitness\" AI in:title"
+          ],
+          "keywords": [
+            "fitness",
+            "workout",
+            "training plan",
+            "coaching",
+            "gym",
+            "exercise",
+            "health"
+          ]
+        },
+        {
+          "topic_id": "ask-ai-content-repurpose",
+          "label": "AI 内容再利用",
+          "split": "capability",
+          "capability": "ASK-C10",
+          "hn_queries": [
+            "content repurposing",
+            "AI content workflow"
+          ],
+          "github_queries": [
+            "\"content repurposing\" in:title"
+          ],
+          "keywords": [
+            "content repurposing",
+            "repurpose",
+            "podcast",
+            "video",
+            "clip",
+            "social media",
+            "content workflow"
+          ]
+        },
+        {
+          "topic_id": "ask-gen-pet-health",
+          "label": "宠物健康管理（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "pet health app",
+            "dog health tracking"
+          ],
+          "github_queries": [
+            "\"pet health\" in:title"
+          ],
+          "keywords": [
+            "pet",
+            "dog",
+            "cat",
+            "veterinary",
+            "vet",
+            "animal health"
+          ]
+        },
+        {
+          "topic_id": "ask-gen-construction-safety",
+          "label": "施工安全合规（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "construction safety software",
+            "jobs site compliance"
+          ],
+          "github_queries": [
+            "\"construction safety\" in:title"
+          ],
+          "keywords": [
+            "construction",
+            "job site",
+            "safety",
+            "osha",
+            "compliance",
+            "inspection"
+          ]
+        },
+        {
+          "topic_id": "ask-gen-oss-observability",
+          "label": "开源可观测性工具（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "open source observability",
+            "distributed tracing OSS"
+          ],
+          "github_queries": [
+            "\"observability\" stars:>200 in:name"
+          ],
+          "keywords": [
+            "observability",
+            "tracing",
+            "telemetry",
+            "logs",
+            "metrics",
+            "opentelemetry"
+          ]
+        }
+      ]
+    },
+    "growovo": {
+      "dataset_id": "growovo-public-growth-corpus",
+      "topics": [
+        {
+          "topic_id": "gro-oss-devtool-gtm",
+          "label": "开源开发工具冷启动",
+          "split": "capability",
+          "capability": "GRO-C01",
+          "hn_queries": [
+            "Show HN developer tool",
+            "open source launch"
+          ],
+          "github_queries": [
+            "topic:developer-tools stars:>150",
+            "\"developer tool\" in:description"
+          ],
+          "keywords": [
+            "open source",
+            "developer tool",
+            "launch",
+            "github",
+            "cli",
+            "sdk"
+          ]
+        },
+        {
+          "topic_id": "gro-ai-code-agent-users",
+          "label": "AI 编码 Agent 用户",
+          "split": "capability",
+          "capability": "GRO-C02",
+          "hn_queries": [
+            "AI coding agent",
+            "Claude Code workflow"
+          ],
+          "github_queries": [
+            "\"coding agent\" in:title"
+          ],
+          "keywords": [
+            "coding agent",
+            "claude code",
+            "codex",
+            "cursor",
+            "ai coding",
+            "agent"
+          ]
+        },
+        {
+          "topic_id": "gro-ai-eval-tool",
+          "label": "AI 评测工具",
+          "split": "capability",
+          "capability": "GRO-C03",
+          "hn_queries": [
+            "LLM evaluation",
+            "AI evals"
+          ],
+          "github_queries": [
+            "\"LLM eval\" in:title",
+            "\"evals\" in:description"
+          ],
+          "keywords": [
+            "eval",
+            "evaluation",
+            "benchmark",
+            "test",
+            "llm",
+            "regression"
+          ]
+        },
+        {
+          "topic_id": "gro-mcp-distribution",
+          "label": "MCP 服务分发",
+          "split": "capability",
+          "capability": "GRO-C04",
+          "hn_queries": [
+            "MCP server",
+            "Model Context Protocol"
+          ],
+          "github_queries": [
+            "\"MCP server\" in:title",
+            "topic:mcp-server"
+          ],
+          "keywords": [
+            "mcp",
+            "model context protocol",
+            "server",
+            "tool",
+            "claude desktop"
+          ]
+        },
+        {
+          "topic_id": "gro-community-ops",
+          "label": "开发者社区运营",
+          "split": "capability",
+          "capability": "GRO-C05",
+          "hn_queries": [
+            "developer community",
+            "community management"
+          ],
+          "github_queries": [
+            "\"community\" in:title stars:>100"
+          ],
+          "keywords": [
+            "community",
+            "discord",
+            "forum",
+            "moderation",
+            "contributor"
+          ]
+        },
+        {
+          "topic_id": "gro-seo-geo",
+          "label": "SEO / GEO 可见性",
+          "split": "capability",
+          "capability": "GRO-C06",
+          "hn_queries": [
+            "generative engine optimization",
+            "SEO AI search"
+          ],
+          "github_queries": [
+            "\"GEO\" SEO in:title"
+          ],
+          "keywords": [
+            "seo",
+            "geo",
+            "search",
+            "generative engine",
+            "ranking",
+            "visibility"
+          ]
+        },
+        {
+          "topic_id": "gro-conversion",
+          "label": "落地页与转化诊断",
+          "split": "capability",
+          "capability": "GRO-C07",
+          "hn_queries": [
+            "landing page conversion",
+            "SaaS conversion rate"
+          ],
+          "github_queries": [
+            "\"conversion\" SaaS in:title"
+          ],
+          "keywords": [
+            "conversion",
+            "landing page",
+            "funnel",
+            "signup",
+            "trial"
+          ]
+        },
+        {
+          "topic_id": "gro-activation",
+          "label": "激活与上手",
+          "split": "capability",
+          "capability": "GRO-C08",
+          "hn_queries": [
+            "developer onboarding",
+            "activation rate SaaS"
+          ],
+          "github_queries": [
+            "\"onboarding\" in:title stars:>50"
+          ],
+          "keywords": [
+            "onboarding",
+            "activation",
+            "first run",
+            "setup",
+            "install"
+          ]
+        },
+        {
+          "topic_id": "gro-retention",
+          "label": "留存与召回",
+          "split": "capability",
+          "capability": "GRO-C09",
+          "hn_queries": [
+            "SaaS churn",
+            "user retention"
+          ],
+          "github_queries": [
+            "\"churn\" in:title"
+          ],
+          "keywords": [
+            "churn",
+            "retention",
+            "return",
+            "cohort",
+            "inactive"
+          ]
+        },
+        {
+          "topic_id": "gro-managed-growth",
+          "label": "长期托管增长",
+          "split": "capability",
+          "capability": "GRO-C10",
+          "hn_queries": [
+            "growth marketing",
+            "go to market SaaS"
+          ],
+          "github_queries": [
+            "\"growth\" in:title stars:>100"
+          ],
+          "keywords": [
+            "growth",
+            "gtm",
+            "marketing",
+            "acquisition",
+            "campaign"
+          ]
+        },
+        {
+          "topic_id": "gro-gen-dental-saas",
+          "label": "牙科诊所 SaaS（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "dental practice software",
+            "dental clinic scheduling"
+          ],
+          "github_queries": [
+            "\"dental\" in:title"
+          ],
+          "keywords": [
+            "dental",
+            "dentist",
+            "clinic",
+            "patient",
+            "scheduling"
+          ]
+        },
+        {
+          "topic_id": "gro-gen-devsec-scanner",
+          "label": "开发者安全扫描器（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "developer security scanner",
+            "SAST tool"
+          ],
+          "github_queries": [
+            "\"security scanner\" in:title stars:>50"
+          ],
+          "keywords": [
+            "security scanner",
+            "vulnerability",
+            "sast",
+            "dependency",
+            "cve"
+          ]
+        },
+        {
+          "topic_id": "gro-gen-creator-tool",
+          "label": "独立创作者工具（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "creator tools",
+            "newsletter creator workflow"
+          ],
+          "github_queries": [
+            "\"creator\" in:title stars:>50"
+          ],
+          "keywords": [
+            "creator",
+            "newsletter",
+            "audience",
+            "publish",
+            "content"
+          ]
+        }
+      ]
+    },
+    "folovo": {
+      "dataset_id": "folovo-public-signal-corpus",
+      "topics": [
+        {
+          "topic_id": "fol-ai-briefing",
+          "label": "AI 日报与信息简报",
+          "split": "capability",
+          "capability": "FOL-C01",
+          "hn_queries": [
+            "AI news",
+            "LLM news"
+          ],
+          "github_queries": [
+            "\"AI news\" in:title"
+          ],
+          "rss_keywords": [
+            "AI",
+            "model",
+            "agent",
+            "OpenAI",
+            "Anthropic"
+          ],
+          "keywords": [
+            "ai",
+            "model",
+            "agent",
+            "news",
+            "release",
+            "announcement"
+          ]
+        },
+        {
+          "topic_id": "fol-article-analysis",
+          "label": "文章解读与分析",
+          "split": "capability",
+          "capability": "FOL-C02",
+          "hn_queries": [
+            "AI announcement",
+            "AI report analysis"
+          ],
+          "github_queries": [
+            "\"AI report\" in:title"
+          ],
+          "rss_keywords": [
+            "announcement",
+            "report",
+            "launch"
+          ],
+          "keywords": [
+            "report",
+            "announcement",
+            "analysis",
+            "study",
+            "paper"
+          ]
+        },
+        {
+          "topic_id": "fol-topic-research",
+          "label": "主题研究与选题",
+          "split": "capability",
+          "capability": "FOL-C03",
+          "hn_queries": [
+            "AI agents",
+            "agent evaluation"
+          ],
+          "github_queries": [
+            "\"agent evaluation\" in:title"
+          ],
+          "rss_keywords": [
+            "agents",
+            "evaluation",
+            "benchmark"
+          ],
+          "keywords": [
+            "agent",
+            "evaluation",
+            "benchmark",
+            "trend"
+          ]
+        },
+        {
+          "topic_id": "fol-deep-article",
+          "label": "深度文章创作",
+          "split": "capability",
+          "capability": "FOL-C04",
+          "hn_queries": [
+            "AI cost",
+            "AI ROI"
+          ],
+          "github_queries": [
+            "\"AI cost\" in:title"
+          ],
+          "rss_keywords": [
+            "cost",
+            "pricing",
+            "ROI"
+          ],
+          "keywords": [
+            "cost",
+            "roi",
+            "pricing",
+            "value",
+            "productivity"
+          ]
+        },
+        {
+          "topic_id": "fol-voice",
+          "label": "个人风格写作",
+          "split": "capability",
+          "capability": "FOL-C05",
+          "hn_queries": [
+            "AI writing",
+            "writing style"
+          ],
+          "github_queries": [
+            "\"writing style\" in:title"
+          ],
+          "rss_keywords": [
+            "writing",
+            "voice",
+            "style"
+          ],
+          "keywords": [
+            "writing",
+            "style",
+            "voice",
+            "essay"
+          ]
+        },
+        {
+          "topic_id": "fol-editing",
+          "label": "原稿编辑润色",
+          "split": "capability",
+          "capability": "FOL-C06",
+          "hn_queries": [
+            "editing copywriting",
+            "AI editor"
+          ],
+          "github_queries": [
+            "\"editing\" in:title stars:>50"
+          ],
+          "rss_keywords": [
+            "editing",
+            "editor"
+          ],
+          "keywords": [
+            "editing",
+            "draft",
+            "copy",
+            "rewrite"
+          ]
+        },
+        {
+          "topic_id": "fol-multi-platform",
+          "label": "多平台内容适配",
+          "split": "capability",
+          "capability": "FOL-C07",
+          "hn_queries": [
+            "content distribution",
+            "social media workflow"
+          ],
+          "github_queries": [
+            "\"content distribution\" in:title"
+          ],
+          "rss_keywords": [
+            "distribution",
+            "social",
+            "platform"
+          ],
+          "keywords": [
+            "distribution",
+            "social",
+            "platform",
+            "content"
+          ]
+        },
+        {
+          "topic_id": "fol-deck",
+          "label": "PPT 与视觉生产",
+          "split": "capability",
+          "capability": "FOL-C08",
+          "hn_queries": [
+            "presentation design",
+            "slide deck"
+          ],
+          "github_queries": [
+            "\"presentation\" in:title stars:>50"
+          ],
+          "rss_keywords": [
+            "presentation",
+            "slide",
+            "visual"
+          ],
+          "keywords": [
+            "presentation",
+            "slide",
+            "deck",
+            "visual"
+          ]
+        },
+        {
+          "topic_id": "fol-report",
+          "label": "报告与内容资产",
+          "split": "capability",
+          "capability": "FOL-C09",
+          "hn_queries": [
+            "industry report",
+            "research report"
+          ],
+          "github_queries": [
+            "\"report\" in:title stars:>100"
+          ],
+          "rss_keywords": [
+            "report",
+            "research",
+            "survey"
+          ],
+          "keywords": [
+            "report",
+            "research",
+            "survey",
+            "industry"
+          ]
+        },
+        {
+          "topic_id": "fol-continuous",
+          "label": "持续内容服务",
+          "split": "capability",
+          "capability": "FOL-C10",
+          "hn_queries": [
+            "newsletter operations",
+            "content operations"
+          ],
+          "github_queries": [
+            "\"newsletter\" in:title stars:>50"
+          ],
+          "rss_keywords": [
+            "newsletter",
+            "content",
+            "operations"
+          ],
+          "keywords": [
+            "newsletter",
+            "content",
+            "cadence",
+            "operations"
+          ]
+        },
+        {
+          "topic_id": "fol-gen-robotics",
+          "label": "机器人与具身智能（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "embodied AI",
+            "robotics foundation model"
+          ],
+          "github_queries": [
+            "\"robotics\" in:title stars:>100"
+          ],
+          "rss_keywords": [
+            "robot",
+            "embodied",
+            "manipulation"
+          ],
+          "keywords": [
+            "robot",
+            "robotics",
+            "embodied",
+            "manipulation"
+          ]
+        },
+        {
+          "topic_id": "fol-gen-climate",
+          "label": "气候科技（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "climate tech AI",
+            "energy forecasting"
+          ],
+          "github_queries": [
+            "\"climate\" in:title stars:>50"
+          ],
+          "rss_keywords": [
+            "climate",
+            "energy",
+            "carbon"
+          ],
+          "keywords": [
+            "climate",
+            "energy",
+            "carbon",
+            "emissions"
+          ]
+        },
+        {
+          "topic_id": "fol-gen-biotech",
+          "label": "生物科技 AI（泛化）",
+          "split": "generalization",
+          "capability": null,
+          "hn_queries": [
+            "AI drug discovery",
+            "protein model"
+          ],
+          "github_queries": [
+            "\"protein\" in:title stars:>50"
+          ],
+          "rss_keywords": [
+            "biotech",
+            "protein",
+            "drug"
+          ],
+          "keywords": [
+            "biotech",
+            "protein",
+            "drug",
+            "biology"
+          ]
+        }
+      ]
+    }
+  },
+  "rss_feeds": [
+    {
+      "feed_id": "openai-news",
+      "url": "https://openai.com/news/rss.xml",
+      "source": "OpenAI News"
+    },
+    {
+      "feed_id": "techcrunch-ai",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "source": "TechCrunch AI"
+    },
+    {
+      "feed_id": "google-ai-blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "source": "Google AI Blog"
+    },
+    {
+      "feed_id": "huggingface-blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "source": "Hugging Face Blog"
+    },
+    {
+      "feed_id": "verge-ai",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "source": "The Verge AI"
+    },
+    {
+      "feed_id": "simon-willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "source": "Simon Willison"
+    }
+  ],
+  "pricing_sources": [
+    {
+      "source_id": "openai-api",
+      "vendor": "OpenAI",
+      "url": "https://openai.com/api/pricing/"
+    },
+    {
+      "source_id": "anthropic-api",
+      "vendor": "Anthropic",
+      "url": "https://www.anthropic.com/pricing"
+    },
+    {
+      "source_id": "aws-bedrock",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/bedrock/pricing/"
+    },
+    {
+      "source_id": "google-gemini",
+      "vendor": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "source_id": "cohere",
+      "vendor": "Cohere",
+      "url": "https://cohere.com/pricing"
+    },
+    {
+      "source_id": "mistral",
+      "vendor": "Mistral",
+      "url": "https://mistral.ai/pricing"
+    },
+    {
+      "source_id": "perplexity-api",
+      "vendor": "Perplexity",
+      "url": "https://www.perplexity.ai/api-platform/pricing"
+    },
+    {
+      "source_id": "cursor",
+      "vendor": "Cursor",
+      "url": "https://cursor.com/pricing"
+    },
+    {
+      "source_id": "github-copilot",
+      "vendor": "GitHub",
+      "url": "https://github.com/features/copilot/plans"
+    },
+    {
+      "source_id": "openrouter",
+      "vendor": "OpenRouter",
+      "url": "https://openrouter.ai/pricing"
+    },
+    {
+      "source_id": "vercel-ai-gateway",
+      "vendor": "Vercel",
+      "url": "https://vercel.com/pricing"
+    },
+    {
+      "source_id": "langsmith",
+      "vendor": "LangChain",
+      "url": "https://www.langchain.com/pricing"
+    },
+    {
+      "source_id": "azure-openai",
+      "vendor": "Microsoft",
+      "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/"
+    },
+    {
+      "source_id": "vertex-ai",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+    }
+  ]
+}

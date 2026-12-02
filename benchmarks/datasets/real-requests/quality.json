@@ -1,0 +1,798 @@
+{
+  "generated_at": "2026-12-02",
+  "requests": {
+    "total": 153,
+    "private": 0,
+    "public": 153,
+    "source_counts": {
+      "ask_hn": 132,
+      "stackoverflow": 21
+    }
+  },
+  "public_qa_funnel": {
+    "raw": 439,
+    "answer_available": 391,
+    "title_relevant": 150,
+    "by_source": {
+      "ask_hn": 129,
+      "stackoverflow": 21
+    }
+  },
+  "capabilities": [
+    {
+      "product": "askovo",
+      "capability": "ASK-C01",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C02",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C03",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 3
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C04",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C05",
+      "request_count": 5,
+      "private": 0,
+      "public": 5,
+      "sources": {
+        "ask_hn": 5
+      },
+      "answer_available": 5,
+      "flags": {
+        "public_verbatim": 5,
+        "answer_available": 5,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C06",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C07",
+      "request_count": 5,
+      "private": 0,
+      "public": 5,
+      "sources": {
+        "ask_hn": 5
+      },
+      "answer_available": 5,
+      "flags": {
+        "public_verbatim": 5,
+        "answer_available": 5
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C08",
+      "request_count": 8,
+      "private": 0,
+      "public": 8,
+      "sources": {
+        "ask_hn": 6,
+        "stackoverflow": 2
+      },
+      "answer_available": 8,
+      "flags": {
+        "public_verbatim": 8,
+        "answer_available": 8,
+        "input_short": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C09",
+      "request_count": 5,
+      "private": 0,
+      "public": 5,
+      "sources": {
+        "ask_hn": 4,
+        "stackoverflow": 1
+      },
+      "answer_available": 5,
+      "flags": {
+        "public_verbatim": 5,
+        "answer_available": 5
+      },
+      "thin": false
+    },
+    {
+      "product": "askovo",
+      "capability": "ASK-C10",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 3
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C01",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C02",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 1,
+        "answer_available": 1,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C03",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "stackoverflow": 1,
+        "ask_hn": 1
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 1,
+        "answer_available": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C04",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C05",
+      "request_count": 5,
+      "private": 0,
+      "public": 5,
+      "sources": {
+        "ask_hn": 4,
+        "stackoverflow": 1
+      },
+      "answer_available": 5,
+      "flags": {
+        "public_verbatim": 5,
+        "answer_available": 5
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C06",
+      "request_count": 6,
+      "private": 0,
+      "public": 6,
+      "sources": {
+        "ask_hn": 6
+      },
+      "answer_available": 6,
+      "flags": {
+        "public_verbatim": 6,
+        "answer_available": 6
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C07",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 3
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C08",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C09",
+      "request_count": 6,
+      "private": 0,
+      "public": 6,
+      "sources": {
+        "ask_hn": 5,
+        "stackoverflow": 1
+      },
+      "answer_available": 6,
+      "flags": {
+        "public_verbatim": 6,
+        "answer_available": 6,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "folovo",
+      "capability": "FOL-C10",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "stackoverflow": 3
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C01",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 1,
+        "stackoverflow": 2
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C02",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C03",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C04",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C05",
+      "request_count": 6,
+      "private": 0,
+      "public": 6,
+      "sources": {
+        "ask_hn": 5,
+        "stackoverflow": 1
+      },
+      "answer_available": 6,
+      "flags": {
+        "public_verbatim": 6,
+        "answer_available": 6,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C06",
+      "request_count": 5,
+      "private": 0,
+      "public": 5,
+      "sources": {
+        "ask_hn": 4,
+        "stackoverflow": 1
+      },
+      "answer_available": 5,
+      "flags": {
+        "public_verbatim": 5,
+        "answer_available": 5,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C07",
+      "request_count": 6,
+      "private": 0,
+      "public": 6,
+      "sources": {
+        "ask_hn": 6
+      },
+      "answer_available": 6,
+      "flags": {
+        "public_verbatim": 6,
+        "answer_available": 6,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C08",
+      "request_count": 6,
+      "private": 0,
+      "public": 6,
+      "sources": {
+        "ask_hn": 6
+      },
+      "answer_available": 6,
+      "flags": {
+        "public_verbatim": 6,
+        "answer_available": 6,
+        "input_short": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C09",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 1,
+        "stackoverflow": 2
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "growovo",
+      "capability": "GRO-C10",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C01",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C02",
+      "request_count": 9,
+      "private": 0,
+      "public": 9,
+      "sources": {
+        "ask_hn": 8,
+        "stackoverflow": 1
+      },
+      "answer_available": 9,
+      "flags": {
+        "public_verbatim": 9,
+        "answer_available": 9,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C03",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 1,
+        "stackoverflow": 1
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C04",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C05",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 1,
+        "stackoverflow": 1
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 2,
+        "answer_available": 2
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C06",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 1,
+        "stackoverflow": 2
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3,
+        "input_short": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C07",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 3
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C08",
+      "request_count": 2,
+      "private": 0,
+      "public": 2,
+      "sources": {
+        "ask_hn": 2
+      },
+      "answer_available": 2,
+      "flags": {
+        "public_verbatim": 1,
+        "answer_available": 1
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C09",
+      "request_count": 4,
+      "private": 0,
+      "public": 4,
+      "sources": {
+        "ask_hn": 4
+      },
+      "answer_available": 4,
+      "flags": {
+        "public_verbatim": 4,
+        "answer_available": 4
+      },
+      "thin": false
+    },
+    {
+      "product": "verovo",
+      "capability": "VER-C10",
+      "request_count": 3,
+      "private": 0,
+      "public": 3,
+      "sources": {
+        "ask_hn": 2,
+        "stackoverflow": 1
+      },
+      "answer_available": 3,
+      "flags": {
+        "public_verbatim": 3,
+        "answer_available": 3
+      },
+      "thin": false
+    }
+  ],
+  "thin_capabilities": [],
+  "coverage": {
+    "scenarios": 65,
+    "scenarios_with_case": 65,
+    "scenarios_with_contract": 65,
+    "cases": 165,
+    "suites": {
+      "flagship": {
+        "status": "ready",
+        "cases": 4
+      },
+      "regression": {
+        "status": "ready",
+        "cases": 16
+      },
+      "capability": {
+        "status": "ready",
+        "cases": 40
+      },
+      "generalization": {
+        "status": "ready",
+        "cases": 16
+      },
+      "real-world": {
+        "status": "planned",
+        "cases": 0
+      },
+      "cross_product": {
+        "status": "ready",
+        "cases": 13
+      },
+      "public_qa": {
+        "status": "ready",
+        "cases": 12
+      },
+      "scenario_coverage": {
+        "status": "ready",
+        "cases": 28
+      },
+      "public_corpus": {
+        "status": "ready",
+        "cases": 40
+      },
+      "variant_matrix": {
+        "status": "ready",
+        "cases": 16
+      },
+      "domain_corpus": {
+        "status": "ready",
+        "cases": 6
+      },
+      "cjk_corpus": {
+        "status": "ready",
+        "cases": 3
+      }
+    }
+  },
+  "private_root": {
+    "requests": 42,
+    "cases": 37,
+    "total_requests": 195,
+    "total_cases": 202
+  },
+  "representativeness": {
+    "corpus_rows": 19180,
+    "cjk_rows": 992,
+    "cjk_ratio": 0.0517,
+    "industry_rows": 425,
+    "industry_by_topic": {
+      "b2b_saas": 58,
+      "chinese_tech": 110,
+      "chinese_tmtpost": 18,
+      "consumer_electronics": 40,
+      "finance": 100,
+      "healthcare": 49,
+      "local_services": 50
+    },
+    "industry_cjk_rows": 129,
+    "domain_rows": 5848,
+    "domain_by_topic": {
+      "ai": 2579,
+      "data": 587,
+      "embodied_ai": 934,
+      "general_tech": 599,
+      "internet": 577,
+      "smart_hardware": 572
+    },
+    "domain_cjk_rows": 124,
+    "cjk_corpus_rows": 662,
+    "cjk_corpus_cjk": 662,
+    "cjk_corpus_by_topic": {
+      "ai": 49,
+      "career": 50,
+      "consumer": 54,
+      "embodied_ai": 27,
+      "finance": 21,
+      "general_tech": 260,
+      "healthcare": 24,
+      "internet": 160,
+      "smart_hardware": 17
+    }
+  },
+  "boundary": "Counts are descriptive. A capability with requests is not proven; a thin capability is a data gap, not a product failure."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S06-CASE-301",
+  "scenario_id": "V-S06",
+  "product": "verovo",
+  "title": "Ask HN: What portion of your cloud budget is spent on VMs?",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/question.md",
+    "inputs/source.md",
+    "inputs/request.json"
+  ],
+  "source_refs": [
+    {
+      "url": "https://news.ycombinator.com/item?id=32175728",
+      "license": "public HN content",
+      "author": "jhugo, QuinnyPig"
+    }
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Verbatim public question with a community answer; public Q&A convenience sample."
+}

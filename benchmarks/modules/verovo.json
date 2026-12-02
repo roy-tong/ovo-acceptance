@@ -1,0 +1,26 @@
+{
+  "schema": "ovo.eval-module-registry/1",
+  "product": "verovo",
+  "version": "1",
+  "modules": [
+    {
+      "module_id": "independent-recalculation",
+      "name": "独立重算",
+      "hypothesis": "不调用产品自身计算函数可减少重大错账",
+      "metric": "material_error_rate"
+    },
+    {
+      "module_id": "price-versioning",
+      "name": "计价版本",
+      "hypothesis": "显式计价版本减少价格错配",
+      "metric": "price_mismatch_rate"
+    },
+    {
+      "module_id": "task-allocation",
+      "name": "任务成本归集",
+      "hypothesis": "把成本归集到验收任务改善经济性判断",
+      "metric": "task_cost_coverage"
+    }
+  ],
+  "boundary": "候选模块清单，用于消融计划；未安装变体前没有消融结果。"
+}

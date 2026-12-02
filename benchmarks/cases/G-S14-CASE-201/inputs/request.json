@@ -1,0 +1,39 @@
+{
+  "request_id": "RR-GROWOVO-so79805859",
+  "product": "growovo",
+  "capability": "GRO-C06",
+  "source_type": "stackoverflow",
+  "source_ref": "https://stackoverflow.com/questions/79805859/how-can-i-make-some-mcp-servers-disabled-by-default-in-new-workspaces",
+  "title": "How can I make some MCP servers disabled by default in new workspaces?",
+  "user_need": "回答这个问题：How can I make some MCP servers disabled by default in new workspaces?",
+  "question": "How can I make some MCP servers disabled by default in new workspaces?",
+  "user_role": "公开提问者",
+  "context": "Stack Overflow",
+  "pain": "How can I make some MCP servers disabled by default in new workspaces?",
+  "desired_outcome": "获得可执行的回答",
+  "user_input": "I am using GitHub Copilot in Visual Studio Code. Some extensions (GitKraken, ...) sneakily add MCP servers. Whenever I open a new Visual Studio Code window in a new project, all these MCP servers are turned on by default. I don't want that. How can I prevent these MCP servers to be enabled, short of uninstalling the offending extensions, but keep it so that I can still enable them manually?",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "As found by the asker, according to Tool enablement is per window, how do I set it globally? #266058, this appears to be a bug, and the list of activated tools should be stored globally per profile. The issue ticket indicates that the milestone is the 1.106 VS Code release, so I'd suggest doing an update if you haven't already and trying it out again. If it's still not working as described in 1.106, you could comment on the issue ticket with details on how you can reproduce the problem locally.",
+  "delivered_result": "",
+  "artifact_refs": [],
+  "delivery_status": "public_answer_available",
+  "sensitivity": "public",
+  "capture": "verbatim_public",
+  "license": "CC BY-SA 4.0",
+  "answer_author": "starball",
+  "answer_score": 1,
+  "accepted": true,
+  "quality_flags": [
+    "public_verbatim",
+    "answer_available"
+  ]
+}

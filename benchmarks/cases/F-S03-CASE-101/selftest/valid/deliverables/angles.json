@@ -1,0 +1,20 @@
+{
+  "_selftest_required": [
+    "hn:46990729",
+    "hn:45988855"
+  ],
+  "angles": [
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    },
+    {
+      "claim": "合成判断",
+      "source_ids": []
+    }
+  ]
+}

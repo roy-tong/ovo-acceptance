@@ -1,0 +1,34 @@
+{
+  "case_id": "G-S03-CASE-301",
+  "request_id": "hn-ask:32076747",
+  "source_type": "ask_hn",
+  "source_ref": "https://news.ycombinator.com/item?id=32076747",
+  "user_need": "回答这个问题：Is competitor monitoring worth it?",
+  "user_input": "Hi there ! In your experience/opinion, is it worth monitoring your competitors in the context of a start-up ? i.e. Is it worth tracking their roadmap or new product features, capterra reviews, domain traffic , backlinks etc. Thanks !",
+  "expected_result": "一个被社区接受的可执行答案",
+  "acceptance": [
+    "直接回答提问",
+    "给出可执行步骤或代码",
+    "说明限制与前提"
+  ],
+  "constraints": [
+    "不编造 API、价格或错误码",
+    "引用来源"
+  ],
+  "reference_answer": "Nope. A startup with growth potential is serving less than 5% of the total addressable market for their product – often more like 0.1%. Its challenge is reaching product-market fit and then cost-effective distribution/awareness.When prospective customers provide competitive feedback, consider it. Beyond that, don't sweat competition.(If you get over, say, 5%, that changes: it needs to either grow the TAM or take market share from other vendors. That's not what most people would call a startup, though.)\n\nI'd say yes but don't get hung up on it. It's good to be aware of what's happening in the landscape but it's easy to get sidetracked or diverted by what others are doing and that's rarely a good thing early on. Stick to testing and iterating.",
+  "answer_author": "troydavis, jamesq",
+  "answer_score": null,
+  "accepted": false,
+  "license": "public HN content",
+  "key_tokens": [
+    "startup",
+    "growth",
+    "potential",
+    "serving",
+    "addressable"
+  ],
+  "boundaries": [
+    "公开问答是便利样本，不是代表性用户面板",
+    "社区答案不是唯一正确解，评分需结合 Rubric 与人工复核"
+  ]
+}

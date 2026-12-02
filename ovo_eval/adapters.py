@@ -1,0 +1,223 @@
+"""Host adapters: run a real non-interactive Agent session in isolation.
+
+An adapter is a command template, not a hidden integration. If the command is
+empty or the executable is missing, the runner records ``BLOCKED`` instead of
+pretending a session ran. The defaults in ``eval_policies/host-adapters.json``
+are unverified on purpose until someone runs ``ovo-eval adapters`` on the host.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from . import constants, registry
+
+SCHEMA = constants.ADAPTERS_SCHEMA
+VERIFICATION_SCHEMA = "ovo.eval-adapter-verification/1"
+HOST_ALIASES = {
+    "codex": "codex",
+    "claude": "claude_code",
+    "claude-code": "claude_code",
+    "claude_code": "claude_code",
+    "kimi": "kimi_code",
+    "kimi-code": "kimi_code",
+    "kimi_code": "kimi_code",
+    "manual": "manual",
+}
+
+
+def normalize_host(value: str) -> str:
+    key = HOST_ALIASES.get(str(value or "").strip().lower())
+    if not key:
+        raise ValueError("unknown host %r (known: %s)"
+                         % (value, ", ".join(sorted(HOST_ALIASES))))
+    return key
+
+
+def default_path(root: Optional[Path] = None) -> Path:
+    if root is not None:
+        return Path(root) / "eval_policies" / "host-adapters.json"
+    return constants.DEFAULT_POLICIES / "host-adapters.json"
+
+
+def load_adapters(path: Optional[Path] = None) -> Dict[str, Any]:
+    return registry.load(Path(path) if path else default_path())
+
+
+def validate_adapters(doc: Dict[str, Any]) -> List[Dict[str, str]]:
+    errors: List[Dict[str, str]] = []
+    if not isinstance(doc, dict) or doc.get("schema") != SCHEMA:
+        return [{"code": "SCHEMA", "path": "schema", "message": "must be %s" % SCHEMA}]
+    adapters = doc.get("adapters")
+    if not isinstance(adapters, dict) or not adapters:
+        return [{"code": "ADAPTERS", "path": "adapters", "message": "must be non-empty"}]
+    for name, row in adapters.items():
+        path = "adapters.%s" % name
+        if not isinstance(row, dict):
+            errors.append({"code": "TYPE", "path": path, "message": "must be an object"})
+            continue
+        command = row.get("command")
+        if not isinstance(command, list) or not all(isinstance(item, str) and item
+                                                   for item in command):
+            errors.append({"code": "COMMAND", "path": path + ".command",
+                           "message": "must be an array of non-empty strings"})
+        env = row.get("env")
+        if env is not None and (not isinstance(env, dict)
+                                or not all(isinstance(key, str) and isinstance(value, str)
+                                           for key, value in env.items())):
+            errors.append({"code": "ENV", "path": path + ".env",
+                           "message": "must map strings to strings"})
+        timeout = row.get("timeout_seconds", 1800)
+        if not isinstance(timeout, int) or isinstance(timeout, bool) or timeout < 1:
+            errors.append({"code": "TIMEOUT", "path": path + ".timeout_seconds",
+                           "message": "must be a positive integer"})
+        if not isinstance(row.get("verified", False), bool):
+            errors.append({"code": "VERIFIED", "path": path + ".verified",
+                           "message": "must be boolean"})
+        usage_file = row.get("usage_file")
+        if usage_file is not None and (not isinstance(usage_file, str)
+                                       or not usage_file.strip()
+                                       or Path(usage_file).is_absolute()
+                                       or ".." in Path(usage_file).parts):
+            errors.append({"code": "USAGE_FILE", "path": path + ".usage_file",
+                           "message": "must be a relative path inside the workspace"})
+    return errors
+
+
+def _adapter_for(doc: Dict[str, Any], host: str) -> Dict[str, Any]:
+    key = normalize_host(host)
+    row = (doc.get("adapters") or {}).get(key)
+    if row is None:
+        raise ValueError("host %r has no adapter entry" % host)
+    return row
+
+
+def command_available(adapter: Dict[str, Any]) -> Dict[str, Any]:
+    command = [str(item) for item in adapter.get("command") or []]
+    if not command:
+        return {"configured": False, "available": False,
+                "reason": "command is empty; configure the host adapter first"}
+    executable = command[0]
+    resolved = shutil.which(executable)
+    if resolved is None and not Path(executable).is_file():
+        return {"configured": True, "available": False,
+                "reason": "executable %r is not on PATH" % executable}
+    return {"configured": True, "available": True, "executable": resolved or executable,
+            "reason": ""}
+
+
+def status_report(path: Optional[Path] = None) -> Dict[str, Any]:
+    doc = load_adapters(path)
+    errors = validate_adapters(doc)
+    rows = {}
+    for name, adapter in (doc.get("adapters") or {}).items():
+        probe = command_available(adapter)
+        rows[name] = {
+            "configured": probe["configured"],
+            "available": probe["available"],
+            "verified": adapter.get("verified") is True,
+            "reason": probe["reason"],
+            "timeout_seconds": adapter.get("timeout_seconds", 1800),
+        }
+    return {
+        "schema": "ovo.eval-adapter-status/1",
+        "adapters": rows,
+        "errors": errors,
+        "boundary": "verified=false means the command was not exercised on this host; "
+                    "availability is not a successful session.",
+    }
+
+
+def verify(adapter: Dict[str, Any], *, host: str, out_dir: Path,
+           timeout: int = 60, expected_marker: str = "OK") -> Dict[str, Any]:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    workspace = out_dir / "workspace"
+    workspace.mkdir(parents=True, exist_ok=True)
+    prompt_text = "这是宿主适配器连通性自检。请只输出 OK，不要执行其他操作。"
+    prompt_file = out_dir / "PROMPT.md"
+    prompt_file.write_text(prompt_text, encoding="utf-8")
+    probe = command_available(adapter)
+    base = {"schema": VERIFICATION_SCHEMA, "host": host,
+            "verified": False, "evidence_refs": [], "notes": probe["reason"]}
+    if not probe["available"]:
+        return dict(base, status="UNAVAILABLE", notes=probe["reason"])
+    command = render_command(adapter, prompt_file=prompt_file, prompt_text=prompt_text,
+                             workspace=workspace, run_id="adapter-verify",
+                             product="", case_id="adapter-verify")
+    result = run_session(adapter, command, workspace=workspace,
+                         env_overrides=adapter.get("env") or {}, timeout_seconds=timeout,
+                         stdout_path=out_dir / "stdout.log",
+                         stderr_path=out_dir / "stderr.log")
+    text = (out_dir / "stdout.log").read_text(encoding="utf-8", errors="replace")
+    ok = (not result["timed_out"] and result["exit_code"] == 0
+          and expected_marker in text)
+    return dict(base, status="VERIFIED" if ok else "FAILED",
+                verified=ok,
+                evidence_refs=["stdout.log", "stderr.log"],
+                notes="" if ok else (result["error"] or "marker %r not found"
+                                     % expected_marker),
+                command=command, stdout_excerpt=text[-200:])
+
+
+def render_command(adapter: Dict[str, Any], *, prompt_file: Path,
+                   prompt_text: str, workspace: Path, run_id: str,
+                   product: str, case_id: str) -> List[str]:
+    values = {
+        "{prompt_file}": str(prompt_file),
+        "{prompt}": prompt_text,
+        "{workspace}": str(workspace),
+        "{run_id}": run_id,
+        "{product}": product,
+        "{case_id}": case_id,
+    }
+    command = []
+    for item in adapter.get("command") or []:
+        rendered = str(item)
+        for key, value in values.items():
+            rendered = rendered.replace(key, value)
+        command.append(rendered)
+    return command
+
+
+def run_session(adapter: Dict[str, Any], command: List[str], *,
+                workspace: Path, env_overrides: Dict[str, str],
+                timeout_seconds: int, stdout_path: Path,
+                stderr_path: Path) -> Dict[str, Any]:
+    """Execute one session. Returns measured facts, never a verdict."""
+    env = dict(os.environ)
+    env.update(env_overrides)
+    stdout_path.parent.mkdir(parents=True, exist_ok=True)
+    with stdout_path.open("wb") as out, stderr_path.open("wb") as err:
+        try:
+            completed = subprocess.run(
+                command, cwd=str(workspace), env=env,
+                stdout=out, stderr=err, timeout=timeout_seconds,
+                check=False,
+            )
+            return {
+                "exit_code": completed.returncode,
+                "timed_out": False,
+                "error": "",
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "exit_code": None,
+                "timed_out": True,
+                "error": "session exceeded %d seconds" % timeout_seconds,
+            }
+        except OSError as exc:
+            return {
+                "exit_code": None,
+                "timed_out": False,
+                "error": str(exc),
+            }
+
+
+__all__ = ["SCHEMA", "VERIFICATION_SCHEMA", "HOST_ALIASES", "normalize_host",
+           "load_adapters", "validate_adapters", "command_available", "status_report",
+           "verify", "render_command", "run_session", "default_path"]

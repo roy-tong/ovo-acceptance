@@ -1,0 +1,83 @@
+{
+  "schema": "ovo.eval-scenario/1",
+  "scenario_id": "LAB-S02",
+  "revision": 1,
+  "product": "family",
+  "service": "cross_product",
+  "capability_ids": [
+    "LAB-C02"
+  ],
+  "business_goal": "帮我研究行业并写一篇公众号：在公开输入上完成场景交付",
+  "delegation_modes": [
+    "delegated"
+  ],
+  "applicable_hosts": [
+    "codex",
+    "claude_code",
+    "kimi_code"
+  ],
+  "case_refs": [
+    "LAB-S02-CASE-601"
+  ],
+  "evaluation": {
+    "target_maturity": "C3",
+    "hard_gates": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "H7"
+    ],
+    "graders": [
+      {
+        "type": "deterministic",
+        "ref": "graders/deterministic.json"
+      },
+      {
+        "type": "model_judge",
+        "ref": "rubrics/family.json",
+        "required_for": [
+          "C3",
+          "C4",
+          "C5"
+        ]
+      },
+      {
+        "type": "human_review",
+        "ref": "human-review.json",
+        "required_for": [
+          "C4",
+          "C5"
+        ]
+      }
+    ],
+    "acceptance": {
+      "min_quality_score": 80,
+      "max_human_minutes": 15,
+      "external_receipt_required": false
+    }
+  },
+  "experiment": {
+    "design": "paired_controlled",
+    "arms": [
+      "host_only",
+      "host_plus_ovo"
+    ],
+    "repetitions": 3,
+    "fresh_session": true,
+    "matched_inputs": true,
+    "randomized_order": true
+  },
+  "environment": {
+    "input_class": "public_corpus",
+    "external_writes": "disabled",
+    "network_policy": "none"
+  },
+  "ownership": {
+    "scenario_owner": "family",
+    "evaluator_owner": "ovo_lab"
+  },
+  "notes": "公开场景补齐；C3，未运行。"
+}

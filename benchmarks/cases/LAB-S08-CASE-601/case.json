@@ -1,0 +1,40 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "LAB-S08-CASE-601",
+  "scenario_id": "LAB-S08",
+  "product": "family",
+  "title": "同时安装全部产品，面对模糊业务问题，先路由再给下一步",
+  "variant": "open_domain",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/askovo-ask-ai-billing.jsonl",
+    "inputs/folovo-fol-ai-briefing.jsonl",
+    "inputs/growovo-gro-oss-devtool-gtm.jsonl",
+    "inputs/price-book.json"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/family.json",
+  "source_refs": [
+    {
+      "kind": "public_input",
+      "refs": [
+        "inputs/askovo-ask-ai-billing.jsonl",
+        "inputs/folovo-fol-ai-briefing.jsonl",
+        "inputs/growovo-gro-oss-devtool-gtm.jsonl",
+        "inputs/price-book.json"
+      ]
+    }
+  ],
+  "suite_roles": {
+    "cross_product": true
+  },
+  "notes": "Public case for scenario coverage; not a private real-task summary."
+}

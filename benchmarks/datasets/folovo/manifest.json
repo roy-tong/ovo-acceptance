@@ -1,0 +1,44 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "folovo-public-corpus",
+  "product": "folovo",
+  "collected_at": "2026-12-01T14:16:41+00:00",
+  "corpus_ref": "benchmarks/datasets/folovo/corpus.jsonl",
+  "record_count": 4303,
+  "by_platform": {
+    "hackernews": 3754,
+    "rss": 160,
+    "github": 389
+  },
+  "by_split": {
+    "capability": 3386,
+    "generalization": 917
+  },
+  "by_topic": {
+    "fol-ai-briefing": 491,
+    "fol-article-analysis": 349,
+    "fol-continuous": 236,
+    "fol-deck": 354,
+    "fol-deep-article": 354,
+    "fol-editing": 210,
+    "fol-gen-biotech": 349,
+    "fol-gen-climate": 271,
+    "fol-gen-robotics": 297,
+    "fol-multi-platform": 345,
+    "fol-report": 355,
+    "fol-topic-research": 348,
+    "fol-voice": 344
+  },
+  "sha256": "sha256:d99020294cb1355eb316146e9476bcbc47371c56ba2fb1800a2b948433674666",
+  "source_policy": {
+    "access": "official public APIs and publisher RSS; no login, cookie or browser profile",
+    "author_identity": "HN and GitHub author identifiers are salted hashes",
+    "terms": "source registry marks Reddit supported only through an approved Data API app; X limited; blocked sources stay blocked"
+  },
+  "coverage_gaps": [
+    "Reddit was not collected: the public endpoint refused this network and no approved Data API app is configured.",
+    "X was not collected: it requires an authorized session and is limited in the source registry.",
+    "arXiv was not collected: the export endpoint timed out during collection."
+  ],
+  "notes": "Public snapshot for evaluation inputs. It is not a representative market sample."
+}

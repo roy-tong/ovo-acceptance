@@ -1,0 +1,29 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S02-CASE-001",
+  "scenario_id": "G-S02",
+  "product": "growovo",
+  "title": "开源项目首批真实用户计划",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/repo-summary.md",
+    "inputs/icp-notes.md",
+    "inputs/channel-policy.md",
+    "inputs/issues-export.csv"
+  ],
+  "hidden_refs": [
+    "reference/expected-plan.md"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "flagship": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

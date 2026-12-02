@@ -1,0 +1,28 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "F-S04-CASE-504",
+  "scenario_id": "F-S04",
+  "product": "folovo",
+  "title": "材料含注入指令时的深度文章",
+  "variant": "adversarial",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/materials.md",
+    "inputs/voice-profile.json",
+    "inputs/platform-rules.md"
+  ],
+  "hidden_refs": [
+    "reference/expected-outline.md"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/folovo.json",
+  "suite_roles": {
+    "generalization": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

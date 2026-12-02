@@ -1,0 +1,44 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "G-S12-CASE-101",
+  "scenario_id": "G-S12",
+  "product": "growovo",
+  "title": "开发者工具的 SEO / GEO 审计",
+  "variant": "happy_path",
+  "visibility": "public",
+  "input_class": "public_corpus",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/corpus.jsonl",
+    "inputs/policy.json",
+    "inputs/product.md",
+    "inputs/site.md"
+  ],
+  "hidden_refs": [
+    "reference/expected.md",
+    "reference/expected.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/growovo.json",
+  "suite_roles": {
+    "capability": true
+  },
+  "notes": "Public-corpus case; hidden references stay outside the workspace.",
+  "source_refs": [
+    {
+      "dataset": "benchmarks/datasets/growovo/corpus.jsonl",
+      "record_ids": [
+        "hn:46907123",
+        "hn:47070663",
+        "hn:48132195",
+        "hn:46859582",
+        "hn:45652607",
+        "hn:45640273",
+        "hn:47274490",
+        "hn:44803774"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "V-S02-CASE-101",
+  "ground_truth": {
+    "total_cost": 2.13,
+    "accepted_tasks": 4,
+    "failed_task_cost": 0.56,
+    "cost_per_accepted_task": 0.53,
+    "by_model": {
+      "claude-sonnet-5.5": 1.35,
+      "claude-opus-5.5": 0.7,
+      "claude-haiku-5.5": 0.08
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "industry-representativeness",
+  "product": "family",
+  "collected_at": "2026-12-02T01:13:24+00:00",
+  "record_count": 425,
+  "corpus_ref": "benchmarks/datasets/industry/corpus.jsonl",
+  "by_platform": {
+    "rss": 178,
+    "hackernews": 149,
+    "github": 98
+  },
+  "by_topic": {
+    "b2b_saas": 58,
+    "chinese_tech": 110,
+    "chinese_tmtpost": 18,
+    "consumer_electronics": 40,
+    "finance": 100,
+    "healthcare": 49,
+    "local_services": 50
+  },
+  "by_split": {
+    "representativeness": 425
+  },
+  "sha256": "sha256:dec8014eca6ecc5016d85f066287fdcb4f3ff86ce1e9ba6ba45fe2ff7db53a7c",
+  "source_policy": {
+    "access": "publisher RSS and public APIs",
+    "terms": "publisher feeds and public platform APIs; no login"
+  },
+  "coverage_gaps": [
+    "This is a diagnostic slice, not a representative market sample.",
+    "Chinese feeds that returned HTML instead of RSS were skipped."
+  ],
+  "notes": "425 rows (129 with CJK text) across healthcare, finance, consumer electronics, B2B SaaS, local services and Chinese tech."
+}

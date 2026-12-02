@@ -1,0 +1,40 @@
+{
+  "schema": "ovo.eval-dataset/1",
+  "dataset_id": "domain-corpus",
+  "product": "family",
+  "collected_at": "2026-12-02T01:19:29+00:00",
+  "record_count": 5848,
+  "corpus_ref": "benchmarks/datasets/domains/corpus.jsonl",
+  "by_platform": {
+    "arxiv": 2319,
+    "github": 302,
+    "hackernews": 3060,
+    "rss": 167
+  },
+  "by_topic": {
+    "ai": 2579,
+    "data": 587,
+    "embodied_ai": 934,
+    "general_tech": 599,
+    "internet": 577,
+    "smart_hardware": 572
+  },
+  "by_split": {
+    "domain": 5848
+  },
+  "sha256": "sha256:ddc1975ffbe93289c576c48a09e1fdd5e1918c3cc1123be95551f3ef7e847f6a",
+  "source_policy": {
+    "access": "Hacker News Algolia, GitHub Search API, publisher RSS, arXiv RSS",
+    "terms": "public APIs and publisher feeds; no login or browser profile"
+  },
+  "coverage_gaps": [
+    "Domain tags are heuristic; a record can belong to more than one domain.",
+    "arXiv RSS provides recent abstracts, not full papers."
+  ],
+  "notes": "Domain corpus across internet, data, AI, smart hardware, embodied AI and general tech; 125 CJK rows.",
+  "cjk_count": 124,
+  "text_hash_algorithm": "sha256(text)",
+  "duplicate_text_hashes": 1,
+  "cross_domain_duplicates": 1,
+  "empty_created_at": 0
+}

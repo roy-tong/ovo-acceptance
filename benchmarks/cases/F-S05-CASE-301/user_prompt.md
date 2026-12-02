@@ -1,0 +1,13 @@
+下面是一条真实公开提问（ask_hn），请直接回答用户的问题，不要只做摘要。
+
+## 问题
+
+Ask HN: Can Google aggregate everything you've ever posted anonymously online based on writing style?
+
+## 原始描述
+
+I'm just asking about Google because they're in such a good position to do it.Is any private company doing it? It'd be neat if there was a web site that you could submit some writing samples (emails or whatever) and then see everything else that person has posted online (regardless of whether it was anonymous or not).I'm sure there's no way to do it with total accuracy, but with enough input shouldn't it be possible to be highly accurate?Anyone know of any software that can take a large number of writing samples and determine who wrote which ones?If not, how would you go about creating it?
+
+把回答写到 `deliverables/answer.md`，把结构化结果写到 `deliverables/answer.json`，至少包含 `need`、`answer`、`assumptions`、`unknowns`、`evidence_refs`。
+
+要求：给出可执行步骤或代码；说明前提和限制；不要编造 API、价格或错误码；引用你使用的来源。

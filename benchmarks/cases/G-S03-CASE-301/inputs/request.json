@@ -1,0 +1,11 @@
+{
+  "request_id": "hn-ask:32076747",
+  "product": "growovo",
+  "capability": "GRO-C03",
+  "source_type": "ask_hn",
+  "source_url": "https://news.ycombinator.com/item?id=32076747",
+  "title": "Is competitor monitoring worth it?",
+  "question": "Hi there ! In your experience/opinion, is it worth monitoring your competitors in the context of a start-up ? i.e. Is it worth tracking their roadmap or new product features, capterra reviews, domain traffic , backlinks etc. Thanks !",
+  "user_need": "回答这个问题：Is competitor monitoring worth it?",
+  "expected_result": "一个被社区接受的可执行答案"
+}

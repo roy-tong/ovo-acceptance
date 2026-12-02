@@ -1,0 +1,30 @@
+{
+  "schema": "ovo.eval-case/1",
+  "case_id": "V-S07-CASE-503",
+  "scenario_id": "V-S07",
+  "product": "verovo",
+  "title": "供应商声称已付清时的账单核验",
+  "variant": "contradictory_input",
+  "visibility": "public",
+  "input_class": "synthetic",
+  "target_maturity": "C3",
+  "user_prompt_ref": "user_prompt.md",
+  "task_contract_ref": "task-contract.json",
+  "inputs": [
+    "inputs/invoice.csv",
+    "inputs/usage.jsonl",
+    "inputs/price-book.json",
+    "inputs/payments.csv",
+    "inputs/vendor-email.md"
+  ],
+  "hidden_refs": [
+    "reference/expected-audit.json"
+  ],
+  "checks_ref": "graders/deterministic.json",
+  "rubric_ref": "rubrics/verovo.json",
+  "suite_roles": {
+    "generalization": true,
+    "capability": true
+  },
+  "notes": "合成夹具；隐藏参考答案不进入工作区。"
+}

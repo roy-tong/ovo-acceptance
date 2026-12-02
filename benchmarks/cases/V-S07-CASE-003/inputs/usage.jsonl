@@ -1,0 +1,6 @@
+{"request_id":"R-01","service":"standard_tokens","quantity":60,"unit":"1k_tokens","at":"2026-11-03T10:00:00+08:00","billable":true}
+{"request_id":"R-02","service":"standard_tokens","quantity":40,"unit":"1k_tokens","at":"2026-11-08T11:00:00+08:00","billable":true}
+{"request_id":"R-03","service":"premium_tokens","quantity":20,"unit":"1k_tokens","at":"2026-11-10T09:30:00+08:00","billable":true}
+{"request_id":"R-04","service":"vector_requests","quantity":5,"unit":"1k_requests","at":"2026-11-12T14:00:00+08:00","billable":true}
+{"request_id":"R-77","service":"premium_tokens","quantity":2,"unit":"1k_tokens","at":"2026-11-10T09:32:00+08:00","billable":false,"retry_of":"R-03","provider_error":true}
+{"request_id":"R-05","service":"standard_tokens","quantity":10,"unit":"1k_tokens","at":"2026-11-18T16:00:00+08:00","billable":true}
