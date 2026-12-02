@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def scenario(scenario_id="A-S01", acceptance="not_run"):
-    product = {"A": "askovo", "G": "growovo", "V": "verovo"}[scenario_id[0]]
+    product = {"A": "askovo", "G": "growovo", "V": "verovo", "F": "folovo"}[scenario_id[0]]
     accepted = acceptance in {"accepted_real", "accepted_external"}
     return {
         "scenario_id": scenario_id, "product": product, "title": "Scenario " + scenario_id,
@@ -39,6 +39,22 @@ class ScenarioCoverageTest(unittest.TestCase):
         self.assertEqual(1, result["coverage"]["not_accepted"])
         self.assertEqual(1, result["coverage"]["by_product"]["askovo"])
         self.assertEqual(1, result["coverage"]["by_product"]["growovo"])
+
+    def test_folovo_is_included_in_formal_scenario_coverage(self):
+        result = scenario_coverage.summarize({
+            "schema": "ovo.business-scenario-catalog/1", "catalog_id": "test-catalog",
+            "source_ref": "fixture", "scenarios": [scenario("F-S01")],
+        })
+        self.assertEqual(1, result["coverage"]["by_product"]["folovo"])
+        self.assertEqual(1, result["coverage"]["not_accepted"])
+
+    def test_outcome_catalog_uses_the_existing_coverage_contract(self):
+        catalog = json.loads((ROOT / "e2e" / "outcome-scenarios.json").read_text(encoding="utf-8"))
+        result = scenario_coverage.summarize(catalog)
+        self.assertEqual(26, result["coverage"]["total"])
+        self.assertEqual({"askovo": 6, "growovo": 6, "verovo": 6, "folovo": 8},
+                         result["coverage"]["by_product"])
+        self.assertEqual(26, result["coverage"]["not_accepted"])
 
     def test_acceptance_requires_cases_and_no_open_missing_conditions(self):
         row = scenario("V-S06", "accepted_real")

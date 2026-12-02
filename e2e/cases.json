@@ -78,6 +78,86 @@
       "required_result": "成本归集、成功分母、已验证价值及未知项",
       "required_inputs": ["真实任务、用量和费用记录", "经负责人确认的任务结果与价值证据"],
       "external_receipt_required": false
+    },
+    {
+      "case_id": "F-E2E-01",
+      "scenario_id": "F-S01",
+      "product": "folovo",
+      "intent": "根据这些资料帮我找到值得写的选题",
+      "required_result": "有证据支撑的候选选题、论点、缺口与风险",
+      "required_inputs": ["真实内容主题与目标读者", "用户合法持有且授权使用的来源材料"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-02",
+      "scenario_id": "F-S02",
+      "product": "folovo",
+      "intent": "把这个主题整理成一份能核对出处的证据简报",
+      "required_result": "逐条绑定来源、引文和证据边界的简报",
+      "required_inputs": ["真实主题与预期决策", "授权来源全文或摘录"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-03",
+      "scenario_id": "F-S03",
+      "product": "folovo",
+      "intent": "为选定的选题设计一份可确认的文章大纲",
+      "required_result": "论点、结构、证据分配与待补缺口清楚的大纲",
+      "required_inputs": ["已确认选题与目标平台", "授权证据账本及读者背景"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-04",
+      "scenario_id": "F-S04",
+      "product": "folovo",
+      "intent": "根据已确认的大纲写一篇目标平台初稿",
+      "required_result": "符合平台约束、保留引用并标明未决主张的初稿",
+      "required_inputs": ["已确认大纲与目标平台", "授权证据账本和真实风格要求"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-05",
+      "scenario_id": "F-S05",
+      "product": "folovo",
+      "intent": "把这篇已确认初稿改写到另一个发布平台",
+      "required_result": "不改变已核实事实且符合新平台规则的改写稿",
+      "required_inputs": ["用户授权的已确认初稿", "目标平台、读者与长度要求"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-06",
+      "scenario_id": "F-S06",
+      "product": "folovo",
+      "intent": "审查这篇稿子的引用、数字和无依据主张",
+      "required_result": "逐项审查结论、原文对照、问题位置与修复建议",
+      "required_inputs": ["真实待审稿", "授权来源全文或完整摘录"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-07",
+      "scenario_id": "F-S07",
+      "product": "folovo",
+      "intent": "把这篇已批准文章转成五页演示简报",
+      "required_result": "保留证据编号和缺口的五页 deck brief；渲染不可用时明确说明",
+      "required_inputs": ["用户已批准的文章与证据账本", "真实演示对象和使用场景"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "F-E2E-08",
+      "scenario_id": "F-S08",
+      "product": "folovo",
+      "intent": "按我的具体意见修订成可以交付的终稿",
+      "required_result": "逐条回应意见、事实不退化且经用户确认的终稿",
+      "required_inputs": ["真实初稿与具名审阅意见", "授权来源、交付平台和终稿标准"],
+      "external_receipt_required": false,
+      "status": "NOT_RUN"
     }
   ]
 }

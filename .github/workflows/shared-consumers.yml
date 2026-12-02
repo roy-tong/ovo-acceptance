@@ -1,0 +1,183 @@
+name: shared-consumers
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-identity:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.11"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Test runtime identity and consumer workflow contracts
+        run: python3 -m unittest tests.test_runtime_manifest tests.test_shared_consumer_ci -v
+
+  build-shared-wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Test the runtime identity contract
+        run: python3 -m unittest tests.test_runtime_manifest tests.test_shared_consumer_ci -v
+      - name: Build the current shared wheel
+        run: |
+          python3 -m pip install build
+          python3 -m build --wheel --outdir "$RUNNER_TEMP/shared-dist"
+      - name: Smoke installed shared wheel outside the source tree
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/shared-wheel-venv"
+          "$RUNNER_TEMP/shared-wheel-venv/bin/pip" install --no-deps "$RUNNER_TEMP"/shared-dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/shared-wheel-venv/bin/python" - <<'PY'
+          import importlib.metadata
+          import json
+          import os
+          from pathlib import Path
+          from ovo_acceptance import model, runtime_manifest
+
+          record = runtime_manifest.module_record(model, distribution="ovo-lab")
+          loaded = Path(record["path"])
+          assert loaded.is_file()
+          assert Path(os.environ["GITHUB_WORKSPACE"]).resolve() not in loaded.parents
+          assert record["distribution_version"] == importlib.metadata.version("ovo-lab")
+          assert record["source_commit"] is None
+          assert record["source_dirty"] is None
+          assert {"source_commit", "source_dirty", "source_root"} <= set(record["unknowns"])
+          document = runtime_manifest.build(
+              "family", "current-wheel", [model],
+              {"name": "github-actions", "skill_discovered": False})
+          assert document["host"]["skill_loaded"] is None
+          schema = json.loads((Path(runtime_manifest.__file__).parent /
+                               "contracts" / "runtime-manifest.schema.json").read_text(encoding="utf-8"))
+          assert model.validate_instance(document, schema) == []
+          print(json.dumps(document, ensure_ascii=False, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ovo-lab-current-wheel
+          path: ${{ runner.temp }}/shared-dist/*.whl
+          if-no-files-found: error
+
+  pinned-release:
+    needs: build-shared-wheel
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: askovo
+            repository: roy-tong/Askovo
+            tag: v2.29.0
+            package: .
+            working_directory: .
+            test_module: tests.test_proof_export
+          - product: growovo
+            repository: roy-tong/Growovo
+            tag: v1.7.1
+            package: .
+            working_directory: .
+            test_module: tests.test_proof_export
+          - product: verovo
+            repository: roy-tong/Verovo
+            tag: v1.3.1
+            package: healthcheck
+            working_directory: buyer-ledger
+            test_module: tests.test_reproduce_proof
+          - product: folovo
+            repository: roy-tong/Folovo
+            tag: v0.11.1
+            package: .
+            working_directory: .
+            test_module: tests.test_capability_log
+    steps:
+      - name: Check out the immutable consumer release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.tag }}
+          path: consumer
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ovo-lab-current-wheel
+          path: ${{ runner.temp }}/shared-wheel
+      - name: Install the pinned consumer and current shared wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/consumer-venv"
+          "$RUNNER_TEMP/consumer-venv/bin/pip" install --no-deps "$RUNNER_TEMP"/shared-wheel/*.whl
+          "$RUNNER_TEMP/consumer-venv/bin/pip" install --no-deps "./consumer/${{ matrix.package }}"
+      - name: Test the pinned consumer bridge against the installed shared wheel
+        working-directory: consumer/${{ matrix.working_directory }}
+        run: >-
+          "$RUNNER_TEMP/consumer-venv/bin/python" -m unittest ${{ matrix.test_module }} -v
+
+  latest-source:
+    needs: build-shared-wheel
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: askovo
+            repository: roy-tong/Askovo
+            package: .
+            working_directory: .
+            test_module: tests.test_proof_export
+          - product: growovo
+            repository: roy-tong/Growovo
+            package: .
+            working_directory: .
+            test_module: tests.test_proof_export
+          - product: verovo
+            repository: roy-tong/Verovo
+            package: healthcheck
+            working_directory: buyer-ledger
+            test_module: tests.test_reproduce_proof
+          - product: folovo
+            repository: roy-tong/Folovo
+            package: .
+            working_directory: .
+            test_module: tests.test_capability_log
+    steps:
+      - name: Check out the latest consumer source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: main
+          path: consumer
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ovo-lab-current-wheel
+          path: ${{ runner.temp }}/shared-wheel
+      - name: Install the latest consumer and current shared wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/consumer-venv"
+          "$RUNNER_TEMP/consumer-venv/bin/pip" install --no-deps "$RUNNER_TEMP"/shared-wheel/*.whl
+          "$RUNNER_TEMP/consumer-venv/bin/pip" install --no-deps "./consumer/${{ matrix.package }}"
+      - name: Test the latest consumer bridge against the installed shared wheel
+        working-directory: consumer/${{ matrix.working_directory }}
+        run: >-
+          "$RUNNER_TEMP/consumer-venv/bin/python" -m unittest ${{ matrix.test_module }} -v

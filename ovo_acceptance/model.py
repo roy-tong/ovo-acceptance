@@ -1,7 +1,8 @@
 """Executable validation for the OVO shared acceptance layer.
 
 Field-level rules live in ``contracts/*.schema.json`` (a small JSON-Schema
-subset: type / enum / required / pattern / minItems / minimum / const). This
+subset: type / enum / required / pattern / minItems / minimum / const /
+allOf / if / then / else / contains / not / uniqueItems). This
 module walks those schemas and adds the cross-document rules a single document
 cannot check:
 
@@ -118,7 +119,9 @@ def _join(path: str, key: str) -> str:
     return "%s.%s" % (path, key) if path else key
 
 
-def _type_ok(value: Any, expected: str) -> bool:
+def _type_ok(value: Any, expected: Any) -> bool:
+    if isinstance(expected, list):
+        return any(_type_ok(value, item) for item in expected)
     if expected == "object":
         return isinstance(value, dict)
     if expected == "array":
@@ -162,6 +165,22 @@ def _walk(value: Any, schema: Dict[str, Any], path: str,
         if "minItems" in schema and len(value) < int(schema["minItems"]):
             errors.append(_error("MIN_ITEMS", path or "$",
                                  "needs at least %d item(s)" % int(schema["minItems"])))
+        if schema.get("uniqueItems"):
+            if any(item == earlier for index, item in enumerate(value)
+                   for earlier in value[:index]):
+                errors.append(_error("UNIQUE_ITEMS", path or "$",
+                                     "items must be unique"))
+        if "contains" in schema:
+            contained = False
+            for item in value:
+                candidate_errors: List[Dict[str, str]] = []
+                _walk(item, schema["contains"], path or "$", candidate_errors)
+                if not candidate_errors:
+                    contained = True
+                    break
+            if not contained:
+                errors.append(_error("CONTAINS", path or "$",
+                                     "does not contain the required item"))
         item_schema = schema.get("items")
         if isinstance(item_schema, dict):
             for index, item in enumerate(value):
@@ -185,6 +204,19 @@ def _walk(value: Any, schema: Dict[str, Any], path: str,
         if value < schema["minimum"]:
             errors.append(_error("MINIMUM", path or "$",
                                  "must be >= %s" % schema["minimum"]))
+    if "not" in schema:
+        candidate_errors = []
+        _walk(value, schema["not"], path, candidate_errors)
+        if not candidate_errors:
+            errors.append(_error("NOT", path or "$", "matches a forbidden schema"))
+    if "if" in schema:
+        candidate_errors = []
+        _walk(value, schema["if"], path, candidate_errors)
+        branch = schema.get("then") if not candidate_errors else schema.get("else")
+        if isinstance(branch, dict):
+            _walk(value, branch, path, errors)
+    for sub_schema in schema.get("allOf", []):
+        _walk(value, sub_schema, path, errors)
 
 
 def _parse_instant(text: str) -> Optional[datetime]:
@@ -433,6 +465,23 @@ def validate_agent_e2e_run(doc: Dict[str, Any]) -> List[Dict[str, str]]:
     review = doc.get("human_review") or {}
     defects = doc.get("defect_ids") or []
     _check_unique([str(value) for value in defects], "defect_ids", errors)
+    if outcome != "REVIEW_REQUIRED":
+        for field in ("reviewed_by", "reviewed_at"):
+            if field in review and review[field] is None:
+                errors.append(_error(
+                    "TYPE", "human_review." + field, "expected string, got NoneType"))
+    if outcome != "REVIEW_REQUIRED" and "minutes" not in review:
+        errors.append(_error("REQUIRED", "human_review.minutes",
+                             "missing required field"))
+    if outcome == "REVIEW_REQUIRED":
+        if not evidence.get("deliverable_refs"):
+            errors.append(_error(
+                "REVIEW_REQUIRED_WITHOUT_DELIVERABLE", "evidence.deliverable_refs",
+                "REVIEW_REQUIRED requires at least one deliverable awaiting acceptance"))
+        if review.get("accepted") is not False:
+            errors.append(_error(
+                "REVIEW_REQUIRED_ACCEPTANCE_CONFLICT", "human_review.accepted",
+                "REVIEW_REQUIRED requires human_review.accepted=false"))
     if outcome == "REAL_SUCCESS":
         if doc.get("input_class") != "real_authorized":
             errors.append(_error(
@@ -468,6 +517,10 @@ def validate_agent_e2e_run(doc: Dict[str, Any]) -> List[Dict[str, str]]:
     if outcome == "INCORRECT_DELIVERY" and not defects:
         errors.append(_error("INCORRECT_WITHOUT_DEFECT", "defect_ids",
                              "incorrect delivery must open at least one tracked defect"))
+    if doc.get("reuse_or_adoption_claim") is True and not doc.get("second_task_ref"):
+        errors.append(_error(
+            "SECOND_TASK_REQUIRED", "second_task_ref",
+            "a reuse or adoption claim must link a second accepted task run"))
     return errors
 
 

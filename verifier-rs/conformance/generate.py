@@ -697,6 +697,37 @@ def targeted_vectors():
                     {"doc.json": _dump(document)}))
 
     agent_case("agent-e2e-valid", lambda document: None)
+
+    def review_required(document):
+        document.update({
+            "outcome": "REVIEW_REQUIRED",
+            "input_class": "real_authorized",
+            "notes": "Delivery exists; named human acceptance is still pending.",
+            "evidence": dict(document["evidence"],
+                             deliverable_refs=["examples/brief.md"]),
+            "human_review": dict(document["human_review"], accepted=False,
+                                 reviewed_by=None, reviewed_at=None),
+        })
+        document["human_review"].pop("minutes")
+
+    agent_case("agent-e2e-review-required", review_required)
+    def review_without_deliverable(document):
+        review_required(document)
+        document["evidence"]["deliverable_refs"] = []
+
+    agent_case("agent-e2e-review-required-without-deliverable", review_without_deliverable)
+    def review_with_acceptance(document):
+        review_required(document)
+        document["human_review"]["accepted"] = True
+
+    agent_case("agent-e2e-review-required-accepted", review_with_acceptance)
+    def review_with_numeric_reviewer(document):
+        review_required(document)
+        document["human_review"]["reviewed_by"] = 0
+
+    agent_case("agent-e2e-review-required-numeric-reviewer", review_with_numeric_reviewer)
+    agent_case("agent-e2e-refusal-needs-minutes",
+               lambda document: document["human_review"].pop("minutes"))
     agent_case("agent-e2e-incorrect-without-defect",
                lambda document: document.update({"outcome": "INCORRECT_DELIVERY",
                                                  "defect_ids": []}))
@@ -732,6 +763,27 @@ def targeted_vectors():
                                     deliverable_refs=["examples/brief.md"]),
                    "human_review": dict(document["human_review"], accepted=True),
                }))
+    agent_case("agent-e2e-real-success-null-review",
+               lambda document: document.update({
+                   "outcome": "REAL_SUCCESS",
+                   "input_class": "real_authorized",
+                   "evidence": dict(document["evidence"],
+                                    deliverable_refs=["examples/brief.md"]),
+                   "human_review": dict(document["human_review"], accepted=True,
+                                        reviewed_by=None, reviewed_at=None),
+               }))
+    def real_success_without_acceptance(document):
+        document.update({
+            "outcome": "REAL_SUCCESS",
+            "input_class": "real_authorized",
+            "evidence": dict(document["evidence"],
+                             deliverable_refs=["examples/brief.md"]),
+        })
+        document["human_review"].pop("accepted")
+
+    agent_case("agent-e2e-real-success-without-acceptance", real_success_without_acceptance)
+    agent_case("agent-e2e-reuse-needs-second-task",
+               lambda document: document.update({"reuse_or_adoption_claim": True}))
 
     def document_case(name, kind, example, mutate):
         document = json.loads((ROOT / "examples" / example).read_text(encoding="utf-8"))

@@ -554,6 +554,40 @@ pub fn validate_agent_e2e_run(doc: &Value) -> Vec<Finding> {
         "defect_ids",
         &mut errors,
     );
+    if outcome != "REVIEW_REQUIRED" {
+        for field in ["reviewed_by", "reviewed_at"] {
+            if matches!(map_get(review, field), Some(Value::Null)) {
+                errors.push(error(
+                    "TYPE",
+                    format!("human_review.{field}"),
+                    "expected string, got NoneType",
+                ));
+            }
+        }
+    }
+    if outcome != "REVIEW_REQUIRED" && map_get(review, "minutes").is_none() {
+        errors.push(error(
+            "REQUIRED",
+            "human_review.minutes",
+            "missing required field",
+        ));
+    }
+    if outcome == "REVIEW_REQUIRED" {
+        if !py::truthy(map_get(evidence, "deliverable_refs")) {
+            errors.push(error(
+                "REVIEW_REQUIRED_WITHOUT_DELIVERABLE",
+                "evidence.deliverable_refs",
+                "REVIEW_REQUIRED requires at least one deliverable awaiting acceptance",
+            ));
+        }
+        if !is_false(map_get(review, "accepted")) {
+            errors.push(error(
+                "REVIEW_REQUIRED_ACCEPTANCE_CONFLICT",
+                "human_review.accepted",
+                "REVIEW_REQUIRED requires human_review.accepted=false",
+            ));
+        }
+    }
     if outcome == "REAL_SUCCESS" {
         if !eq_text(doc.get("input_class"), "real_authorized") {
             errors.push(error(
@@ -623,6 +657,13 @@ pub fn validate_agent_e2e_run(doc: &Value) -> Vec<Finding> {
             "INCORRECT_WITHOUT_DEFECT",
             "defect_ids",
             "incorrect delivery must open at least one tracked defect",
+        ));
+    }
+    if is_true(doc.get("reuse_or_adoption_claim")) && !py::truthy(doc.get("second_task_ref")) {
+        errors.push(error(
+            "SECOND_TASK_REQUIRED",
+            "second_task_ref",
+            "a reuse or adoption claim must link a second accepted task run",
         ));
     }
     errors

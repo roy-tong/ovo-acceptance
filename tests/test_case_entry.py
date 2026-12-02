@@ -14,6 +14,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CaseEntryTests(unittest.TestCase):
+    def test_folovo_is_canonical_product_and_explicit_reference(self) -> None:
+        def case(product):
+            return {
+                "case_id": "DEMO-FOL-OVO", "product": product, "title": "Demo",
+                "status": "delivered", "time_window": "2026", "goal": "demo",
+                "source_sessions": [{"host": "fixture", "id": "session-1"}],
+                "artifacts": [],
+                "outcome": {"artifact": "demo", "execution": "demo",
+                            "business": "unknown", "adoption": "unknown"},
+                "replay": {"mode": "manual_only"}, "sensitivity": "private",
+            }
+
+        for product in ("Folovo", "Topicovo"):
+            with self.subTest(product=product):
+                self.assertEqual([], casebook.validate_cases(
+                    [case(product)], root=ROOT, check_paths=False))
+        self.assertEqual(["DEMO-FOL-OVO: invalid product"], casebook.validate_cases(
+            [case("Unknown")], root=ROOT, check_paths=False))
+        self.assertTrue(casebook.OVO_EXPLICIT_RE.search("Produce this brief with Folovo"))
+
     def test_shared_case_list(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             registry = Path(directory) / "cases.jsonl"

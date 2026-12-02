@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.runtime-manifest/1",
+  "title": "OVO actual runtime identity manifest",
+  "description": "Actual process, runtime, host and loaded-module identities. Null values and unknowns preserve missing metadata; Skill discovery never establishes host loading.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "product", "release", "generated_at", "process", "runtime",
+    "host", "modules", "capabilities", "boundary"
+  ],
+  "properties": {
+    "schema": {"const": "ovo.runtime-manifest/1"},
+    "product": {"type": "string", "minLength": 1},
+    "release": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pid", "executable"],
+      "properties": {
+        "pid": {"type": "integer", "minimum": 1},
+        "executable": {"type": "string", "minLength": 1}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementation", "python_version", "platform"],
+      "properties": {
+        "implementation": {"type": "string", "minLength": 1},
+        "python_version": {"type": "string", "minLength": 1},
+        "platform": {"type": "string", "minLength": 1}
+      }
+    },
+    "host": {
+      "type": "object",
+      "required": ["name", "skill_loaded", "unknowns"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "skill_loaded": {"type": ["boolean", "null"]},
+        "skill_discovered": {"type": "boolean"},
+        "unknowns": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "module", "path", "source_sha256", "distribution", "distribution_version",
+          "source_commit", "source_dirty", "source_root", "unknowns"
+        ],
+        "properties": {
+          "module": {"type": "string", "minLength": 1},
+          "path": {"type": ["string", "null"], "pattern": "^.*$"},
+          "source_sha256": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"},
+          "distribution": {"type": ["string", "null"], "pattern": "^.+$"},
+          "distribution_version": {"type": ["string", "null"], "pattern": "^.+$"},
+          "source_commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+          "source_dirty": {"type": ["boolean", "null"]},
+          "source_root": {"type": ["string", "null"], "pattern": "^.*$"},
+          "unknowns": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["path", "source_sha256", "distribution", "distribution_version", "source_commit", "source_dirty", "source_root"]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {"required": ["path"], "properties": {"path": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "path"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "path"}}}}}
+          },
+          {
+            "if": {"required": ["source_sha256"], "properties": {"source_sha256": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "source_sha256"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "source_sha256"}}}}}
+          },
+          {
+            "if": {"required": ["distribution"], "properties": {"distribution": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "distribution"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "distribution"}}}}}
+          },
+          {
+            "if": {"required": ["distribution_version"], "properties": {"distribution_version": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "distribution_version"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "distribution_version"}}}}}
+          },
+          {
+            "if": {"required": ["source_commit"], "properties": {"source_commit": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "source_commit"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "source_commit"}}}}}
+          },
+          {
+            "if": {"required": ["source_dirty"], "properties": {"source_dirty": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "source_dirty"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "source_dirty"}}}}}
+          },
+          {
+            "if": {"required": ["source_root"], "properties": {"source_root": {"type": "null"}}},
+            "then": {"properties": {"unknowns": {"contains": {"const": "source_root"}}}},
+            "else": {"properties": {"unknowns": {"not": {"contains": {"const": "source_root"}}}}}
+          }
+        ]
+      }
+    },
+    "capabilities": {"type": "object"},
+    "boundary": {"type": "string", "minLength": 1}
+  }
+}

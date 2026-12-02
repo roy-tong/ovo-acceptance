@@ -110,6 +110,11 @@ class ExperimentContractTests(unittest.TestCase):
         doc["design_sha256"] = model.experiment_design_hash(doc)
         self.assertTrue(model.validate_document(doc))
 
+    def test_folovo_is_a_supported_experiment_origin(self) -> None:
+        doc = load()
+        doc["origin_product"] = "folovo"
+        self.assertEqual([], model.validate_document(doc))
+
     def test_unknown_fields_are_rejected(self) -> None:
         doc = copy.deepcopy(load())
         doc["surprise"] = True

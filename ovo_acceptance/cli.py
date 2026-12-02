@@ -8,6 +8,7 @@
   python3 -m ovo_acceptance adapter --product askovo|growovo|verovo --out FILE
   python3 -m ovo_acceptance model-upgrade FILE [--json]
   python3 -m ovo_acceptance experience FILE [--json]
+  python3 -m ovo_acceptance experiment-verify EXPERIMENT RUN... --manifests FILE [--json]
   python3 -m ovo_acceptance resolution FILE [--json]
   python3 -m ovo_acceptance host-matrix FILE [--json]
   python3 -m ovo_acceptance roadmap-coverage FILE [--json]
@@ -216,6 +217,21 @@ def _cmd_experience(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_verify(args: argparse.Namespace) -> int:
+    from . import formal_experiment
+    experiment = model.load_json(Path(args.experiment))
+    runs = [model.load_json(Path(path)) for path in args.runs]
+    manifests = model.load_json(Path(args.manifests))
+    result = formal_experiment.validate(experiment, runs, manifests)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print("正式实验校验：%s（experiment %s）" % (
+            result["status"], result["experiment_id"] or "?"))
+        _print_errors(result["errors"])
+    return 0 if result["ok"] else 1
+
+
 def _cmd_resolution(args: argparse.Namespace) -> int:
     from . import resolution
     try:
@@ -354,6 +370,16 @@ def build_parser() -> argparse.ArgumentParser:
     experience_parser.add_argument("file", help="runs + effort + human_limits + failures JSON")
     experience_parser.add_argument("--json", action="store_true")
     experience_parser.set_defaults(func=_cmd_experience)
+
+    formal_parser = sub.add_parser(
+        "experiment-verify", help="严格校验预登记、成对输入、授权与实际产物字节")
+    formal_parser.add_argument("experiment", help="ovo.experiment-contract/1 JSON")
+    formal_parser.add_argument("runs", nargs="+", help="ovo.agent-e2e-run/1 JSON files")
+    formal_parser.add_argument(
+        "--manifests", required=True,
+        help="paired_input/authorization/artifacts 的实际本地文件路径清单")
+    formal_parser.add_argument("--json", action="store_true")
+    formal_parser.set_defaults(func=_cmd_experiment_verify)
 
     resolution_parser = sub.add_parser(
         "resolution", help="校验 Problem Resolution Contract 并给出安全的下一步建议")

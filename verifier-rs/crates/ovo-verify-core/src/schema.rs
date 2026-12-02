@@ -159,15 +159,25 @@ pub fn walk(value: &Value, schema: &Value, path: &str, findings: &mut Vec<Findin
         return;
     };
 
-    if let Some(Value::String(expected)) = schema.get("type") {
-        if !type_ok(value, expected) {
-            findings.push(Finding::new(
-                "TYPE",
-                at_root(path),
-                format!("expected {expected}, got {}", py_type_name(value)),
-            ));
-            return;
+    let invalid_type = match schema.get("type") {
+        Some(Value::String(expected)) if !type_ok(value, expected) => Some(expected.clone()),
+        Some(Value::Array(expected))
+            if !expected.iter().any(|item| match item {
+                Value::String(name) => type_ok(value, name),
+                _ => true,
+            }) =>
+        {
+            Some(py::py_repr(&Value::Array(expected.clone())))
         }
+        _ => None,
+    };
+    if let Some(expected) = invalid_type {
+        findings.push(Finding::new(
+            "TYPE",
+            at_root(path),
+            format!("expected {expected}, got {}", py_type_name(value)),
+        ));
+        return;
     }
 
     if let Some(expected) = schema.get("const") {

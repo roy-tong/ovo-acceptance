@@ -17,6 +17,10 @@ class ProductPatternTests(unittest.TestCase):
         self.assertIn("Verovo", casebook._products("Verovo 账期核验与 AgentMeasure 对账"))
         self.assertIn("Verovo", casebook._products("buyer-ledger close review"))
 
+    def test_folovo_is_tagged_and_standalone_path_is_recognized(self) -> None:
+        self.assertIn("Folovo", casebook._products("Folovo 选题与证据简报"))
+        self.assertTrue(casebook.OVO_PATH_RE.search("/Users/demo/Folovo"))
+
     def test_case_validator_accepts_verovo(self) -> None:
         case = {
             "case_id": "V-DEMO-01",

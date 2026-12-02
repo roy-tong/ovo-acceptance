@@ -8,7 +8,7 @@
 | `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记 |
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
-| `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（464 条一致性向量） |
+| `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（472 条一致性向量） |
 
 旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
 
@@ -188,6 +188,22 @@ python3 -m ovo_acceptance host-matrix examples/host-compatibility.json --json
 
 `PASS/FAIL` 必须引用运行和证据，`CAPABILITY_ONLY` 必须有探测证据但绝不等同后台运营通过，`UNSUPPORTED` 必须解释原因，`NOT_RUN` 与不支持的语义保持分离。高阶任务和自然语言交付都通过时，矩阵才给出结构性 `core_l3_status=PASS`；关联的 `agent-e2e-run` 仍须独立满足新鲜会话、真实输入和人工验收，才能声称真实 L3/L4。矩阵只汇总已有观察，不执行新测试，也不生成“完全兼容”总标签。
 
+## 实际运行身份与消费者兼容
+
+`ovo_acceptance/runtime_manifest.py` 输出 `ovo.runtime-manifest/1`。`module_record(module, distribution=None, artifact_path=None)` 只接受实际加载的模块对象，记录解析后的 `module.__file__`、完整源文件 SHA-256、`importlib.metadata` 中的安装分发版本。只有模块文件本身通过该 checkout 的只读 `git ls-files --error-unmatch -- <relative-path>` 确认为 tracked，才记录完整 commit 与整个 checkout 的 dirty 状态；位于无关 Git 仓库里的 untracked 安装文件不会继承该仓库身份。分发名与版本只有在加载路径和该分发 `files` / `locate_file` 中的实际文件相等时才可登记；源码 checkout 不会继承一个无关的已安装 `ovo-lab` 版本。非 Git 的 wheel 安装没有 commit/dirty 可猜，相关字段保持 `null` 并列入 `unknowns`；`artifact_path` 只供没有 `__file__` 的 loader 显式补充实际工件路径。schema 要求身份字段显式为 string/boolean 或 null，`unknowns` 不得重复，并用 draft-07 `if/then/else` 保证 null 字段必须登记、非 null 字段不得假装未知。
+
+```python
+from ovo_acceptance import model, runtime_manifest
+module = runtime_manifest.module_record(model, distribution="ovo-lab")
+manifest = runtime_manifest.build("askovo", "v2.29.0", [model], {"name": "kimi-code"})
+```
+
+`build(product, release, modules, host, capabilities=None)` 另记当前 PID、Python 可执行文件、实现/版本/平台、宿主身份与显式能力观察。`skill_discovered` 不会升级成 `skill_loaded`；没有实际加载证据时后者为 `null`。Askovo、Growovo、Verovo buyer-ledger 的共享校验桥和 Folovo 能力报告只把各自已经加载的共享模块对象传给该接口，不把 Skill 发现当加载证明。
+
+`ovo_content.voice_modules.load_module_record(name, home=None)` 按 My Voice `manifest.json` 加载单个模块的实际 entry 文本，返回 manifest/module 版本、解析后的 entry/executable 路径，以及 manifest、entry 和每个 executable 的完整 `sha256:` 哈希。manifest 只读取一次，解析和哈希使用同一份 bytes，避免两次读取之间版本漂移。entry 与 executable 都必须解析到 My Voice home 内的实际文件，路径逃逸会被拒绝。原有 `load_module()` 继续只返回文本并保留旧发现/错误行为。
+
+`.github/workflows/shared-consumers.yml` 先在 `runtime-identity` 的 Python 3.9（Ubuntu 22.04）与 3.11（Ubuntu latest）矩阵运行身份和 CI 契约测试，再构建并安装当前共享 wheel，在源码树外核对实际加载路径、哈希、分发归属/版本和未知 Git 字段。`pinned-release` 固定 Askovo `v2.29.0`、Growovo `v1.7.1`、Verovo `v1.3.1`、Folovo `v0.11.1`；`latest-source` 单独覆盖各产品 `main`。两条轨道都用当前共享 wheel 的安装副本，不用源码树 `PYTHONPATH`；各产品仓库已有 latest-source/latest-shared 全量 CI 保持不变。
+
 ## 家族词汇映射
 
 `contracts/family-vocabulary.json` 是一张声明式映射表：产品别名（含 `AgentMeasure`/`buyer-ledger`）、四产品生命周期状态到家族状态的映射、六套判决词表到家族判决的映射、证据轴、结果分层和 `P0`/`G-xx` 命名空间。`ovo_acceptance/vocabulary.py` 负责加载、校验和翻译：
@@ -211,7 +227,7 @@ python3 -m ovo_acceptance vocabulary --json   # 词汇表
 python3 -c "from ovo_acceptance import schema_registry as r; d=r.load_registry(); print(len(d['schemas']), d['counts'])"
 ```
 
-当前 278 条：14 条家族契约、18 条族级模块类型、246 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
+当前 335 条：22 条家族契约、35 条族级模块类型、278 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
 
 它扫的是 **Python 源码**，不是 example/data 里的产物 JSON：生产者才是权威，扫产物的话每加一个样例都要改这张表，它很快会退化成噪声。`tests/`、`data/`、`profiles/`、`90-历史版本/`、`历史副本/`、`临时工作区/` 不参与扫描。产品目录不在时（`ovo-acceptance` 单独取用）跳过；根目录在、扫描结果却是空的，算失败。
 
@@ -229,7 +245,7 @@ proof-bundle/
 └── replay/             可复跑脚本、环境与输入说明
 ```
 
-当前十四份 schema 中，五份核心记录覆盖合同、轨迹、证据、验收与升级基础；另有 `agent-e2e-run`、`proof`、`proof-checks`、`replay-manifest` 四份，C-01 的 `result-receipt`、`delegated-task`、`service-capability` 三份，以及跨产品 `experiment-contract` 和 `task-result`。`proof` 命令进一步校验 `checks.json`、`proof.json`、P0–P4 分级、五态、产物哈希、投影一致性和 `replay/manifest.json`。三个产品的只读导出器分别位于各自仓库；真实外部采用、语义复核和买方处置仍须独立回执，导出成功不会替代它们。
+当前二十二份 schema 中，五份核心记录覆盖合同、轨迹、证据、验收与升级基础；另有 `agent-e2e-run`、`proof`、`proof-checks`、`replay-manifest` 四份，C-01 的 `result-receipt`、`delegated-task`、`service-capability` 三份，以及跨产品 `experiment-contract` 和 `task-result`。`proof` 命令进一步校验 `checks.json`、`proof.json`、P0–P4 分级、五态、产物哈希、投影一致性和 `replay/manifest.json`。三个产品的只读导出器分别位于各自仓库；真实外部采用、语义复核和买方处置仍须独立回执，导出成功不会替代它们。
 
 协议中的 `PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED` 必须分开：未检查不是成功，无法判断不是失败，过期结论不能冒充当前结论。`bundle` 保留原有验收总体结论，`proof` 使用五态并输出各等级计数，不给整个任务计算最高证明等级。Proof 输出同时包含 `contract_validation.status` 与 `business_verdict.status`：前者为 `PASS` 只表示结构和格式有效，后者为 `FAIL / BLOCKED / INDETERMINATE / EXPIRED` 时必须使对应业务验收失败或保持未决，不能仅凭 `errors=[]` 认定任务成功。时间戳沿用合同的可选时区形式；无时区时间按 UTC 参与顺序比较并记录 `time_semantics.timezone_assumed=UTC` 和字段路径，混合时区不会导致校验器崩溃，但潜在业务 `PASS` 会降级为 `INDETERMINATE`。
 

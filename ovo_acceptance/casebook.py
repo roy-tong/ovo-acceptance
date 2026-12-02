@@ -15,6 +15,7 @@ PRODUCT_PATTERNS = {
     "Askovo": re.compile(r"askovo|SURE|高尔夫|省钱小助手|七节点|HMC|用户研究|场景.{0,12}用户.{0,12}需求", re.I),
     "Growovo": re.compile(r"growovo|GTM|增长|launch|营销|发帖|回帖|外联|KOC|获客|运营", re.I),
     "Verovo": re.compile(r"verovo|agentmeasure|buyer.?ledger|核验|账期|对账|费用审计|回执核验", re.I),
+    "Folovo": re.compile(r"folovo", re.I),
 }
 SECRET_PATTERNS = [
     re.compile(r"AIza[0-9A-Za-z_-]{20,}"),
@@ -25,9 +26,9 @@ SECRET_PATTERNS = [
 ]
 STATUSES = {"delivered", "partial", "learning", "needs_relink"}
 REPLAY_MODES = {"askovo_study", "growovo_retro", "growovo_reply_case", "golden_script", "artifact_audit", "manual_only", "not_ready"}
-OVO_PATH_RE = re.compile(r"ovo family|Askovo|Growovo|Verovo|askovo", re.I)
+OVO_PATH_RE = re.compile(r"ovo family|Askovo|Growovo|Verovo|Folovo|askovo", re.I)
 OVO_EXPLICIT_RE = re.compile(
-    r"askovo|growovo|verovo|ovo family|agentmeasure|buyer.?ledger", re.I)
+    r"askovo|growovo|verovo|folovo|ovo family|agentmeasure|buyer.?ledger", re.I)
 
 
 def load_jsonl(path):
@@ -623,7 +624,7 @@ def validate_cases(cases, *, root, check_paths=True, require_scene_case=False):
         if case_id in seen:
             errors.append(f"duplicate case_id: {case_id}")
         seen.add(case_id)
-        if case.get("product") not in {"Askovo", "Growovo", "Verovo", "Topicovo", "Cross"}:
+        if case.get("product") not in {"Askovo", "Growovo", "Verovo", "Folovo", "Topicovo", "Cross"}:
             errors.append(f"{label}: invalid product")
         if case.get("status") not in STATUSES:
             errors.append(f"{label}: invalid status")

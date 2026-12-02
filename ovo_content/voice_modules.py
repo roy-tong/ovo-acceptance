@@ -1,6 +1,7 @@
 """Load independently versioned My Voice modules from its manifest."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -28,11 +29,7 @@ def _home(home=None) -> Optional[Path]:
     return None
 
 
-def _manifest(home: Path) -> Dict[str, Any]:
-    path = home / "manifest.json"
-    if not path.is_file():
-        raise ValueError("My Voice manifest.json is required")
-    data = json.loads(path.read_text(encoding="utf-8"))
+def _manifest_data(data: Any) -> Dict[str, Any]:
     if not isinstance(data, dict) or data.get("schema") != MANIFEST_SCHEMA:
         raise ValueError("My Voice manifest schema must be %s" % MANIFEST_SCHEMA)
     if not str(data.get("version") or "").strip():
@@ -41,6 +38,25 @@ def _manifest(home: Path) -> Dict[str, Any]:
     if not isinstance(modules, dict):
         raise ValueError("My Voice manifest modules must be an object")
     return data
+
+
+def _manifest(home: Path) -> Dict[str, Any]:
+    path = home / "manifest.json"
+    if not path.is_file():
+        raise ValueError("My Voice manifest.json is required")
+    return _manifest_data(json.loads(path.read_bytes()))
+
+
+def _declared_file(home: Path, value: Any, kind: str) -> Path:
+    if not str(value or "").strip():
+        raise ValueError("module %s is required" % kind)
+    root = home.resolve()
+    path = (home / str(value)).resolve()
+    if root != path and root not in path.parents:
+        raise ValueError("module %s must stay inside My Voice home" % kind)
+    if not path.is_file():
+        raise ValueError("module %s does not exist: %s" % (kind, value))
+    return path
 
 
 def _entry(home: Path, spec: Dict[str, Any]) -> Path:
@@ -52,13 +68,11 @@ def _entry(home: Path, spec: Dict[str, Any]) -> Path:
     for key in ("inputs", "outputs"):
         if not isinstance(spec.get(key), list):
             raise ValueError("module %s must be an array" % key)
-    root = home.resolve()
-    path = (home / str(spec["entry"])).resolve()
-    if root != path and root not in path.parents:
-        raise ValueError("module entry must stay inside My Voice home")
-    if not path.is_file():
-        raise ValueError("module entry does not exist: %s" % spec["entry"])
-    return path
+    return _declared_file(home, spec["entry"], "entry")
+
+
+def _sha256(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
 def discover(home=None) -> Dict[str, Any]:
@@ -88,6 +102,48 @@ def discover(home=None) -> Dict[str, Any]:
             "available": {name: name in modules for name in MODULES},
             "missing": [name for name in MODULES if name not in modules],
             "boundary": BOUNDARY}
+
+
+def load_module_record(name: str, home=None) -> Dict[str, Any]:
+    """Load one declared module and bind its text to exact on-disk identities."""
+    if name not in MODULES:
+        raise ValueError("unknown My Voice module: %s" % name)
+    root = _home(home)
+    if root is None:
+        raise ValueError("My Voice module %s is unavailable: My Voice home not found" % name)
+    manifest_path = root / "manifest.json"
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = _manifest_data(json.loads(manifest_bytes))
+    spec = (manifest.get("modules") or {}).get(name)
+    if spec is None:
+        raise ValueError("My Voice module %s is unavailable: not declared" % name)
+    entry = _entry(root, spec)
+    entry_bytes = entry.read_bytes()
+    declarations = spec.get("executables") or []
+    if not isinstance(declarations, list):
+        raise ValueError("module executables must be an array")
+    executables = []
+    for declaration in declarations:
+        path = _declared_file(root, declaration, "executable")
+        executables.append({
+            "path": str(path),
+            "sha256": _sha256(path.read_bytes()),
+        })
+    return {
+        "name": name,
+        "home": str(root),
+        "text": entry_bytes.decode("utf-8"),
+        "manifest_path": str(manifest_path),
+        "manifest_version": str(manifest["version"]),
+        "module_version": str(spec["version"]),
+        "version": str(spec["version"]),
+        "entry": str(entry),
+        "inputs": list(spec["inputs"]),
+        "outputs": list(spec["outputs"]),
+        "manifest_sha256": _sha256(manifest_bytes),
+        "entry_sha256": _sha256(entry_bytes),
+        "executables": executables,
+    }
 
 
 def load_module(name: str, home=None) -> str:
