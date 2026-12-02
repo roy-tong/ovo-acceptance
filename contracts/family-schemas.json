@@ -15,8 +15,8 @@
     "product-local": "产品自用，家族层不校验"
   },
   "counts": {
-    "module": 72,
-    "product-local": 270,
+    "module": 73,
+    "product-local": 277,
     "schema": 24
   },
   "schemas": {
@@ -1579,6 +1579,39 @@
       "owner": "family",
       "status": "module",
       "module": "ovo_eval/adapters.py"
+    },
+    "ovo.deck-review/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/deck.py"
+    },
+    "folovo.evaluation-run/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.review-packet/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-mapping/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.review-submission/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-reveal/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-report/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.adoption-record/1": {
+      "owner": "folovo",
+      "status": "product-local"
     }
   }
 }
