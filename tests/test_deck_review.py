@@ -112,6 +112,18 @@ class ClaimCountTest(unittest.TestCase):
                           if item["code"] == "claim_count_mismatch"])
 
 
+    def test_promised_count_without_measured_items_is_not_a_pass(self):
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover"),
+            page(2, title="7 个产品资产，各自独立验收", items=None),
+            page(3),
+        ]))
+        self.assertEqual("UNCHECKED", result["verdict"])
+        self.assertIn("claim_counts", result["unchecked"])
+        self.assertTrue([item for item in result["findings"]
+                         if item["code"] == "claim_count_unverified"])
+
+
 class LegibilityTest(unittest.TestCase):
     def test_body_below_the_canvas_floor_is_an_error(self):
         result = deck.review(document(type_scale={"body": 12, "title": 44}))
@@ -264,6 +276,20 @@ class MeasuredLayoutTest(unittest.TestCase):
         self.assertEqual("PASS", result["verdict"], result["findings"])
         self.assertTrue(result["dimensions"]["geometry"])
         self.assertTrue(result["dimensions"]["type_floor"])
+
+    def test_measured_theme_flip_and_item_count_are_caught(self):
+        pages = [
+            page(index, theme="light" if index % 2 else "dark",
+                 body_font_px=20, geometry={"x": 0.05, "y": 0.1, "w": 0.9, "h": 0.8})
+            for index in range(1, 7)
+        ]
+        pages[1]["title"] = "7 个产品资产，各自独立验收"
+        pages[1]["items"] = 3
+        result = deck.review(self.creative_doc(pages=pages))
+        codes = {item["code"] for item in result["findings"]}
+        self.assertIn("theme_alternation", codes)
+        self.assertIn("claim_count_mismatch", codes)
+        self.assertFalse(result["ok"])
 
     def test_underfilled_page_is_an_error(self):
         result = deck.review(self.creative_doc(pages=[

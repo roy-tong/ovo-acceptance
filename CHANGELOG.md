@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.1 — 2026-12-03
+
+### Added
+
+- Private history-regression suite: 9 distilled cases from the real-task asset library (Askovo data corpora, Growovo GTM/Gmail, Folovo deck/BP) with 83 deterministic checks and a runner that calls the current product CLI. The suite stays in the ignored `benchmarks-private/` tree and is not published.
+
+### Fixed
+
+- `ovo.deck-review/1` now reports `claim_count_unverified` when a title or claim promises a count but the page has no measured item count, and marks `claim_counts` unchecked. A creative deck with four or more pages and no measured theme also stays `UNCHECKED` instead of passing.
+- Case evidence may declare `required: false`; a historical path that moved no longer fails `ovo_acceptance case validate`.
+
+### Verification
+
+- 477 ovo-lab tests pass; `ovo_eval validate --private-root benchmarks-private` and `ovo_acceptance case validate` pass; the history-regression runner passes 9/9 cases and 83/83 checks.
+
 ## 0.9.0 — 2026-12-03
 
 ### Added
