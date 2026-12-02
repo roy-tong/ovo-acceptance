@@ -10,6 +10,7 @@
 
 - `ovo.deck-review/1` now reports `claim_count_unverified` when a title or claim promises a count but the page has no measured item count, and marks `claim_counts` unchecked. A creative deck with four or more pages and no measured theme also stays `UNCHECKED` instead of passing.
 - Case evidence may declare `required: false`; a historical path that moved no longer fails `ovo_acceptance case validate`.
+- `verifier-rs` is bumped to 0.9.1 with the Python package; the parity test requires the two versions to match.
 
 ### Verification
 
