@@ -886,6 +886,29 @@ def validate_task_result(doc: Dict[str, Any]) -> List[Dict[str, str]]:
     return errors
 
 
+def validate_eval_dataset(doc: Dict[str, Any]) -> List[Dict[str, str]]:
+    errors = _schema_errors(doc, "eval_dataset")
+    if doc.get("schema") != EVAL_DATASET_SCHEMA:
+        return errors
+    if not _parse_instant(str(doc.get("collected_at") or "")):
+        errors.append(_error("COLLECTED_AT_INVALID", "collected_at",
+                             "must be an ISO timestamp"))
+    if doc.get("sha256") and not HASH_RE.match(str(doc["sha256"])):
+        errors.append(_error("HASH_FORMAT", "sha256",
+                             "must be sha256:<64 lowercase hex>"))
+    count = doc.get("record_count")
+    if isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+        for field in ("by_platform", "by_split", "by_topic"):
+            counts = doc.get(field)
+            if isinstance(counts, dict) and counts:
+                total = sum(value for value in counts.values()
+                            if isinstance(value, int) and not isinstance(value, bool))
+                if total != count:
+                    errors.append(_error("DATASET_COUNT_MISMATCH", field,
+                                         "the counts must sum to record_count"))
+    return errors
+
+
 VALIDATORS = {
     "task": validate_task_contract,
     "trace": validate_execution_trace,
@@ -900,6 +923,7 @@ VALIDATORS = {
     "task_result": validate_task_result,
     "eval_scenario": validate_eval_scenario,
     "eval_run": validate_eval_run,
+    "eval_dataset": validate_eval_dataset,
 }
 
 
@@ -1211,7 +1235,7 @@ __all__ = [
     "BUNDLE_SCHEMA", "TASK_SCHEMA", "TRACE_SCHEMA", "LEDGER_SCHEMA",
     "ACCEPTANCE_SCHEMA", "ESCALATION_SCHEMA", "AGENT_E2E_SCHEMA",
     "RESULT_RECEIPT_SCHEMA", "DELEGATED_TASK_SCHEMA", "SERVICE_CAPABILITY_SCHEMA",
-    "EXPERIMENT_SCHEMA", "EVAL_SCENARIO_SCHEMA", "EVAL_RUN_SCHEMA",
+    "EXPERIMENT_SCHEMA", "EVAL_SCENARIO_SCHEMA", "EVAL_RUN_SCHEMA", "EVAL_DATASET_SCHEMA",
     "KIND_BY_SCHEMA", "SCHEMA_BY_KIND",
     "VERDICTS", "DECISIONS", "TRIGGERS", "GENERALIZATIONS", "CONTEXT_FIELDS",
     "EVAL_PRODUCT_PREFIX", "EVAL_CAPABILITY_PREFIX", "MATURITY_LEVELS",
@@ -1225,7 +1249,7 @@ __all__ = [
     "validate_result_receipt", "validate_delegated_task",
     "validate_service_capability", "experiment_design_hash",
     "validate_experiment_contract", "validate_task_result",
-    "validate_eval_scenario", "validate_eval_run",
+    "validate_eval_scenario", "validate_eval_run", "validate_eval_dataset",
     "validate_document", "validate_bundle", "validate_instance",
     "observation_scope_note",
 ]

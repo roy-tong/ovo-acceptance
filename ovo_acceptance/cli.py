@@ -300,7 +300,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--kind", default="",
         choices=["", "task", "trace", "evidence", "acceptance", "escalation", "agent_e2e",
                  "result_receipt", "delegated_task", "service_capability", "experiment",
-                 "eval_scenario", "eval_run"],
+                 "eval_scenario", "eval_run", "eval_dataset"],
         help="默认按文档的 schema 字段自动识别")
     validate_parser.add_argument("--json", action="store_true")
     validate_parser.set_defaults(func=_cmd_validate)
