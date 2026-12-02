@@ -34,6 +34,7 @@ jobs:
           python3 -m unittest discover -s tests -v > /tmp/ovo-eval-tests.log 2>&1
           code=$?
           if [ "$code" -ne 0 ]; then
+            cat /tmp/ovo-eval-tests.log
             {
               echo "### Failed tests"
               grep -E "^(FAIL|ERROR):" /tmp/ovo-eval-tests.log || true
