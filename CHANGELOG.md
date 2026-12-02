@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.9.0 — 2026-12-03
+
+### Added
+
+- **Formal paired experiments.** `ovo.formal-experiment-validation/1` checks preregistration timing and design, product/origin binding, paired input and authorization manifests, actual artifact bytes, host/model comparability, registered sample size and second-task evidence where an adoption or reuse claim is made.
+- **Outcome scenario catalog.** `e2e/outcome-scenarios.json` registers 26 core scenarios across Askovo, Growovo, Verovo and Folovo, with three unseen tasks each (78 total), explicit input/write classes, acceptance metrics and `NOT_RUN` status.
+- **Arm-separated experience metrics.** Experience summaries now keep product and baseline buckets, exact release version + commit + artifact identity, unknown coverage, and descriptive differences in accepted delivery, effort, cost, duration and major errors.
+- **Runtime identity manifests.** Products can record the actual loaded module path, installed distribution, full source hash, source commit/dirty state and explicit unknowns, including host-loaded capability observations without treating discovery as loading.
+- **Pinned consumer CI.** A current shared wheel is tested against immutable Askovo `v2.29.0`, Growovo `v1.7.3`, Verovo `v1.3.1` and Folovo `v0.12.0`, alongside a separate latest-source track.
+- **`REVIEW_REQUIRED`.** A run with a real deliverable but no named acceptance stays in the denominator, carries no fabricated reviewer or minutes, and cannot be counted as success.
+
+### Changed
+
+- Folovo is accepted as a canonical family case product while `Topicovo` history stays valid.
+- Schema registry totals are derived from the merged content: 25 schemas, 74 module kinds and 278 product-local types (377 total).
+
+### Verification
+
+- 539 shared tests, acceptance-bundle validation, evaluation validation, 472 Python/Rust conformance vectors, `twine check` and an installed-wheel smoke run pass locally.
+- Real task evidence remains separate: the 24-session E-01 round is recorded as `REVIEW_REQUIRED`, not as accepted business success.
+
 ## 0.8.0 — 2026-12-02
 
 ### Added

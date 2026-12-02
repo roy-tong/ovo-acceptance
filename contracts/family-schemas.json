@@ -16,7 +16,7 @@
   },
   "counts": {
     "module": 74,
-    "product-local": 278,
+    "product-local": 290,
     "schema": 25
   },
   "schemas": {
@@ -180,7 +180,23 @@
       "owner": "askovo",
       "status": "product-local"
     },
+    "folovo.adoption-record/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
     "folovo.capability-report/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.content-coverage/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.coverage-check/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.creative-plan/1": {
       "owner": "folovo",
       "status": "product-local"
     },
@@ -188,7 +204,39 @@
       "owner": "folovo",
       "status": "product-local"
     },
-    "folovo.creative-plan/1": {
+    "folovo.delivery-event/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.delivery/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.design-check/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.design-request/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-mapping/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-report/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-reveal/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.evaluation-run/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.false-ready/1": {
       "owner": "folovo",
       "status": "product-local"
     },
@@ -200,7 +248,35 @@
       "owner": "folovo",
       "status": "product-local"
     },
+    "folovo.measurement-source/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.measurements/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.narrative-spine/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.pdf-check/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.production-path/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
     "folovo.production-plan/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.review-packet/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
+    "folovo.review-submission/1": {
       "owner": "folovo",
       "status": "product-local"
     },
@@ -293,6 +369,10 @@
       "status": "product-local"
     },
     "growovo.cycle-feasibility/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.cycle-postmortem/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -541,10 +621,6 @@
       "status": "product-local"
     },
     "growovo.policy-lifecycle/1": {
-      "owner": "growovo",
-      "status": "product-local"
-    },
-    "growovo.cycle-postmortem/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -835,6 +911,11 @@
       "status": "schema",
       "contract": "content-artifact.schema.json"
     },
+    "ovo.deck-review/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_content/deck.py"
+    },
     "ovo.delegated-task/1": {
       "owner": "family",
       "status": "schema",
@@ -854,6 +935,211 @@
       "owner": "family",
       "status": "schema",
       "contract": "escalation-record.schema.json"
+    },
+    "ovo.eval-ablation-plan/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/ablation.py"
+    },
+    "ovo.eval-adapter-status/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
+    },
+    "ovo.eval-adapter-verification/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
+    },
+    "ovo.eval-asset-audit/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/audit.py"
+    },
+    "ovo.eval-calibration-samples/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-calibration-template/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-capability-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-case/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-checks/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-cost-ledger/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "scripts/capture_host_cost.py"
+    },
+    "ovo.eval-dataset/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-dataset.schema.json"
+    },
+    "ovo.eval-defect-drafts/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/attribution.py"
+    },
+    "ovo.eval-experiment-defaults/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-export-manifest/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/export.py"
+    },
+    "ovo.eval-grade/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-host-adapters/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/adapters.py"
+    },
+    "ovo.eval-judge-calibration-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/calibration.py"
+    },
+    "ovo.eval-judge-calibration/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-metrics/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/metrics.py"
+    },
+    "ovo.eval-module-registry/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/ablation.py"
+    },
+    "ovo.eval-plan/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/experiment.py"
+    },
+    "ovo.eval-platform-action/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-platform-receipt/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-platform-state/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/sandbox.py"
+    },
+    "ovo.eval-policy-conflicts/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policy_health.py"
+    },
+    "ovo.eval-policy-health/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policy_health.py"
+    },
+    "ovo.eval-policy-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-real-task-intake/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/intake.py"
+    },
+    "ovo.eval-registry-coverage/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-release-gate-result/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/gates.py"
+    },
+    "ovo.eval-release-gates/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/policies.py"
+    },
+    "ovo.eval-rubric/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/graders.py"
+    },
+    "ovo.eval-run-batch/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/runner.py"
+    },
+    "ovo.eval-run/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-run.schema.json"
+    },
+    "ovo.eval-scenario-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-scenario/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "eval-scenario.schema.json"
+    },
+    "ovo.eval-selftest/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/selftest.py"
+    },
+    "ovo.eval-simulator-transcript/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/simulator.py"
+    },
+    "ovo.eval-suite-catalog/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
+    },
+    "ovo.eval-user-simulator/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/simulator.py"
+    },
+    "ovo.eval-validation/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "ovo_eval/registry.py"
     },
     "ovo.evidence-ledger/1": {
       "owner": "family",
@@ -1387,244 +1673,6 @@
     },
     "verovo.usage-rule-map/1": {
       "owner": "verovo",
-      "status": "product-local"
-    },
-    "ovo.eval-scenario/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "eval-scenario.schema.json"
-    },
-    "ovo.eval-run/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "eval-run.schema.json"
-    },
-    "ovo.eval-adapter-status/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/adapters.py"
-    },
-    "ovo.eval-capability-catalog/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-case/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-checks/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/graders.py"
-    },
-    "ovo.eval-dataset/1": {
-      "owner": "family",
-      "status": "schema",
-      "contract": "eval-dataset.schema.json"
-    },
-    "ovo.eval-defect-drafts/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/attribution.py"
-    },
-    "ovo.eval-experiment-defaults/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policies.py"
-    },
-    "ovo.eval-grade/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/graders.py"
-    },
-    "ovo.eval-host-adapters/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/adapters.py"
-    },
-    "ovo.eval-judge-calibration/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policies.py"
-    },
-    "ovo.eval-metrics/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/metrics.py"
-    },
-    "ovo.eval-plan/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/experiment.py"
-    },
-    "ovo.eval-policy-validation/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policies.py"
-    },
-    "ovo.eval-registry-coverage/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-release-gates/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policies.py"
-    },
-    "ovo.eval-rubric/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/graders.py"
-    },
-    "ovo.eval-run-batch/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/runner.py"
-    },
-    "ovo.eval-scenario-catalog/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-suite-catalog/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-validation/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/registry.py"
-    },
-    "ovo.eval-user-simulator/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/simulator.py"
-    },
-    "ovo.eval-simulator-transcript/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/simulator.py"
-    },
-    "ovo.eval-platform-state/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/sandbox.py"
-    },
-    "ovo.eval-platform-action/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/sandbox.py"
-    },
-    "ovo.eval-platform-receipt/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/sandbox.py"
-    },
-    "ovo.eval-calibration-samples/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/calibration.py"
-    },
-    "ovo.eval-judge-calibration-result/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/calibration.py"
-    },
-    "ovo.eval-release-gate-result/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/gates.py"
-    },
-    "ovo.eval-policy-health/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policy_health.py"
-    },
-    "ovo.eval-policy-conflicts/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/policy_health.py"
-    },
-    "ovo.eval-export-manifest/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/export.py"
-    },
-    "ovo.eval-real-task-intake/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/intake.py"
-    },
-    "ovo.eval-module-registry/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/ablation.py"
-    },
-    "ovo.eval-ablation-plan/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/ablation.py"
-    },
-    "ovo.eval-asset-audit/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/audit.py"
-    },
-    "ovo.eval-selftest/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/selftest.py"
-    },
-    "ovo.eval-cost-ledger/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "scripts/capture_host_cost.py"
-    },
-    "ovo.eval-calibration-template/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/calibration.py"
-    },
-    "ovo.eval-adapter-verification/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_eval/adapters.py"
-    },
-    "ovo.deck-review/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "ovo_content/deck.py"
-    },
-    "folovo.evaluation-run/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.review-packet/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.evaluation-mapping/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.review-submission/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.evaluation-reveal/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.evaluation-report/1": {
-      "owner": "folovo",
-      "status": "product-local"
-    },
-    "folovo.adoption-record/1": {
-      "owner": "folovo",
       "status": "product-local"
     }
   }

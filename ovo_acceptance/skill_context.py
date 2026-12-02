@@ -38,7 +38,9 @@ BUDGETS: Dict[str, int] = {
     "growovo-gtm": 380,
     "github-project-ops": 130,
     "verovo": 200,
-    "folovo": 260,
+    # 0.13 adds the professional-delivery loop and joined host/evaluation operations;
+    # keep those operational rules in the main skill because they gate real delivery.
+    "folovo": 300,
 }
 
 #: 缺省预算：没列进 BUDGETS 的新 skill 也不能无上限。

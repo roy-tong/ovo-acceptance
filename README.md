@@ -332,7 +332,7 @@ python3 -m ovo_acceptance vocabulary --json   # 词汇表
 python3 -c "from ovo_acceptance import schema_registry as r; d=r.load_registry(); print(len(d['schemas']), d['counts'])"
 ```
 
-当前 335 条：22 条家族契约、35 条族级模块类型、278 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
+当前 389 条：25 条家族契约、74 条族级模块类型、290 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
 
 它扫的是 **Python 源码**，不是 example/data 里的产物 JSON：生产者才是权威，扫产物的话每加一个样例都要改这张表，它很快会退化成噪声。`tests/`、`data/`、`profiles/`、`90-历史版本/`、`历史副本/`、`临时工作区/` 不参与扫描。产品目录不在时（`ovo-acceptance` 单独取用）跳过；根目录在、扫描结果却是空的，算失败。
 
@@ -350,7 +350,7 @@ proof-bundle/
 └── replay/             可复跑脚本、环境与输入说明
 ```
 
-当前二十二份 schema 中，五份核心记录覆盖合同、轨迹、证据、验收与升级基础；另有 `agent-e2e-run`、`proof`、`proof-checks`、`replay-manifest` 四份，C-01 的 `result-receipt`、`delegated-task`、`service-capability` 三份，以及跨产品 `experiment-contract` 和 `task-result`。`proof` 命令进一步校验 `checks.json`、`proof.json`、P0–P4 分级、五态、产物哈希、投影一致性和 `replay/manifest.json`。三个产品的只读导出器分别位于各自仓库；真实外部采用、语义复核和买方处置仍须独立回执，导出成功不会替代它们。
+当前二十五份 schema 中，五份核心记录覆盖合同、轨迹、证据、验收与升级基础；另有 `agent-e2e-run`、`proof`、`proof-checks`、`replay-manifest` 四份，C-01 的 `result-receipt`、`delegated-task`、`service-capability` 三份，以及跨产品 `experiment-contract` 和 `task-result`。`proof` 命令进一步校验 `checks.json`、`proof.json`、P0–P4 分级、五态、产物哈希、投影一致性和 `replay/manifest.json`。三个产品的只读导出器分别位于各自仓库；真实外部采用、语义复核和买方处置仍须独立回执，导出成功不会替代它们。
 
 协议中的 `PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED` 必须分开：未检查不是成功，无法判断不是失败，过期结论不能冒充当前结论。`bundle` 保留原有验收总体结论，`proof` 使用五态并输出各等级计数，不给整个任务计算最高证明等级。Proof 输出同时包含 `contract_validation.status` 与 `business_verdict.status`：前者为 `PASS` 只表示结构和格式有效，后者为 `FAIL / BLOCKED / INDETERMINATE / EXPIRED` 时必须使对应业务验收失败或保持未决，不能仅凭 `errors=[]` 认定任务成功。时间戳沿用合同的可选时区形式；无时区时间按 UTC 参与顺序比较并记录 `time_semantics.timezone_assumed=UTC` 和字段路径，混合时区不会导致校验器崩溃，但潜在业务 `PASS` 会降级为 `INDETERMINATE`。
 

@@ -47,6 +47,8 @@ class CaseEntryTests(unittest.TestCase):
     def test_validate_uses_registry_workspace(self) -> None:
         if not casebook._default_registry().is_file():
             self.skipTest("family case registry is not part of this checkout")
+        if os.environ.get("OVO_LIVE_CASE_REGISTRY") != "1":
+            self.skipTest("set OVO_LIVE_CASE_REGISTRY=1 to validate the private family registry")
         result = subprocess.run([sys.executable, "-m", "ovo_acceptance", "case", "validate"], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(0, result.returncode, result.stderr + result.stdout)
 
