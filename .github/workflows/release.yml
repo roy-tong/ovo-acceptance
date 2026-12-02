@@ -65,6 +65,7 @@ jobs:
       - name: Execute real DOCX, HTML and PDF through the optional backends
         run: |
           python3 -m pip install 'markitdown[docx]' docling trafilatura reportlab
+          python3 -m pip install --no-deps .
           python3 scripts/smoke_document_backends.py
 
   rust:

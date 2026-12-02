@@ -9,6 +9,8 @@
 
 两边只给自然语言意图和用户合法持有、授权使用的相同材料，不给命令、预期调用链或答案。保存原始会话、工具轨迹、授权与外部回执、最终交付物、人工验收和缺陷编号。人工分钟与费用缺失时保持未知，不填 0。
 
+运行记录可绑定发布版本、40 位 commit 与产物哈希，并用 `task_class` 区分历史回归、未见过的新任务和真实业务委托。`preregistered` / `preregistration_ref` 保存预登记状态，`cost` 保存有来源的实际成本，`major_errors` 保存重大错误，`second_task_ref` 链接第二次任务；未采集的可选字段保持缺省，不补造数值。
+
 运行记录使用 `contracts/agent-e2e-run.schema.json`；示例 `examples/agent-e2e-refusal.json` 只是合成输入下合理拒绝的格式示例，不是产品成绩。校验器会拒绝以下记录：
 
 - 合成或 demo 输入标成 `REAL_SUCCESS`；
@@ -27,6 +29,6 @@ python3 -m unittest tests.test_agent_e2e -v
 
 完成弱/强模型四臂运行后，可用 `python3 -m ovo_acceptance model-upgrade examples/valid-model-upgrade.json --json` 计算 OVO 增益是否放大。比较器要求唯一运行和证据引用、同任务/输入/授权/验收/预算；单任务 `amplified / stable / diminishing` 是描述性结果，不替代这些真实 E2E 验收或因果分析。
 
-用 `python3 -m ovo_acceptance experience examples/experience-summary.json --json` 汇总低人工干预有效交付率。分母保留全部真实已开始任务；人工上限、独立耗时和 11 类失败按 run/case 登记，缺数据不进入低人工分子。
+用 `python3 -m ovo_acceptance experience examples/experience-summary.json --json` 汇总低人工干预有效交付率。分母保留全部真实已开始任务；人工上限、独立耗时和 11 类体验失败按 run/case 登记，缺数据不进入低人工分子。每次失败还可用 `failure_attribution` 归为需求、宿主、专业知识、上下文、工具、权限、Harness 或产品设计（`requirements / host / professional_knowledge / context / tool / permission / harness / product_design`），并链接归因证据；不默认归为 Prompt。
 
 用 `python3 -m ovo_acceptance host-matrix examples/host-compatibility.json --json` 汇总 Skill/CLI/MCP、高阶任务、文件访问、恢复、后台能力和自然语言交付。实测状态必须引用运行与证据；能力探测、未测和不支持分别记录。矩阵不执行新测试，示例的 `INCOMPLETE` 不是宿主实测失败，也不是真实 L3 通过。

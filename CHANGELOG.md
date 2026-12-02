@@ -32,6 +32,21 @@
 ### Boundary
 
 - No real Codex, Claude Code or Kimi Code session was run in this release; adapter commands stay empty and `verified=false` until exercised on the host. The four flagship cases are synthetic and cannot support C4/C5 or a real business claim.
+## 0.6.2 — 2026-12-01
+
+### Added
+
+- Agent E2E records can bind a release, task class, preregistration, observed cost, major errors, second-task link and evidence-backed R&D failure attribution. Folovo uses the same run contract. Experience summaries count the eight R&D attribution categories separately from the existing experience failure taxonomy. These optional records do not upgrade L1 results to L2/L3/L4 or fill unknown cost and human-time values.
+
+### Verification
+
+- 313 tests, 464 Python/Rust conformance vectors, acceptance-bundle validation and a non-editable 0.6.2 wheel install pass. These are L1/release checks, not new L3/L4 evidence.
+
+## 0.6.1 — 2026-12-01
+
+### Fixed
+
+- Install the current package before the release workflow's open-source document smoke. The 0.6.0 tag remains immutable; its failed backend job is retained, and 0.6.1 is the release replacement. Runtime behavior is unchanged.
 
 ## 0.6.0 — 2026-12-01
 

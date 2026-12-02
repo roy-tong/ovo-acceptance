@@ -87,6 +87,43 @@ class AgentE2ERunTest(unittest.TestCase):
         doc["started_at"] = "2026-11-22T11:00:00+08:00"
         self.assertIn("TIME_ORDER", _codes(model.validate_document(doc)))
 
+    def test_run_records_release_experiment_cost_errors_attribution_and_followup(self):
+        doc = _example()
+        doc["outcome"] = "INCORRECT_DELIVERY"
+        doc["defect_ids"] = ["A-P0-1"]
+        doc.update({
+            "release": {
+                "version": "2.28.1",
+                "commit": "cc3cfff45de55839a85e5c62d658d7b76858f8b2",
+                "artifact_sha256": "sha256:" + "a" * 64,
+            },
+            "task_class": "unseen_task",
+            "preregistered": True,
+            "preregistration_ref": "e2e/cases.json#A-E2E-01",
+            "cost": {"amount": 1.23, "currency": "USD", "source_ref": "receipts/model.json"},
+            "major_errors": [{"description": "wrong delivery", "evidence_ref": "defects/A-P0-1"}],
+            "failure_attribution": {
+                "category": "product_design",
+                "evidence_ref": "defects/A-P0-1",
+                "notes": "The released workflow accepted an incomplete result.",
+            },
+            "second_task_ref": "runs/A-E2E-02-product.json",
+        })
+        self.assertEqual([], model.validate_document(doc))
+
+    def test_folovo_is_a_supported_product(self):
+        doc = _example()
+        doc["product"] = "folovo"
+        self.assertEqual([], model.validate_document(doc))
+
+    def test_failure_attribution_rejects_an_unregistered_category(self):
+        doc = _example()
+        doc["failure_attribution"] = {
+            "category": "prompt",
+            "evidence_ref": "defects/A-P0-1",
+        }
+        self.assertIn("ENUM", _codes(model.validate_document(doc)))
+
 
 class AgentE2ECaseMatrixTest(unittest.TestCase):
     def test_nine_cases_cover_three_products_and_require_paired_arms(self):
