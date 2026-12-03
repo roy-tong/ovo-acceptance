@@ -1,0 +1,48 @@
+{
+  "schema": "ovo.capability-manifest/1",
+  "updated_at": "2026-12-03",
+  "release_source": "https://roy-tong.github.io/ovo/agent-tools.json",
+  "positioning": "Agent 说完成了，只是一项待验证的声明。",
+  "about": {
+    "zh": "https://roy-tong.github.io/ovo/ovo-lab/",
+    "en": "https://roy-tong.github.io/ovo/ovo-lab/en.html"
+  },
+  "products": {
+    "ovo-lab": {
+      "user_intents": [
+        "verify an agent completion claim",
+        "validate a proof bundle",
+        "agent delivery acceptance",
+        "review evidence for automated work"
+      ],
+      "capabilities": [
+        "proof bundle validation",
+        "five-state verdicts",
+        "single-record contract validation",
+        "registered case replay",
+        "public-redacted acceptance view"
+      ],
+      "installation": {
+        "stable": "pip install ovo-lab==0.10.1",
+        "preview": "pip install ovo-lab==0.10.1"
+      },
+      "prerequisites": [
+        "one task with a completion claim",
+        "the contract, trace and evidence that back the claim"
+      ],
+      "first_task": "git clone https://github.com/roy-tong/ovo-lab && cd ovo-lab && python3 -m ovo_acceptance bundle examples/unproven-bundle.json",
+      "expected_output": [
+        "PASS, FAIL, UNCHECKED, INDETERMINATE or EXPIRED per check",
+        "blocked deliverables with the missing evidence named",
+        "replay manifest status"
+      ],
+      "entry": "https://roy-tong.github.io/ovo/ovo-lab/",
+      "evidence": "The bundle validates structure and registered evidence. It does not prove business outcome, demand or causality.",
+      "limitations": [
+        "does not replace professional sign-off",
+        "UNCHECKED is not PASS; INDETERMINATE is not failure",
+        "exporting a bundle is not external adoption"
+      ]
+    }
+  }
+}
