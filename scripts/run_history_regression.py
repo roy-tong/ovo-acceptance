@@ -30,6 +30,7 @@ ASKOVO = FAMILY / "Askovo"
 ASKOVO_CLI = ASKOVO / "skills/askovo/scripts/askovo.py"
 GROWOVO = FAMILY / "Growovo/代码仓库/Growovo"
 FOLOVO = FAMILY / "Folovo"
+VEROVO = FAMILY / "Verovo/代码仓库/healthcheck"
 SUMMARY_ROOT = (FAMILY / "ai输出/ovo-真实任务资产库/runs")
 
 sys.path.insert(0, str(ROOT))
@@ -364,6 +365,97 @@ print(json.dumps({"review": quality, "next": step, "newsletter": adapted},
 
 
 # --------------------------------------------------------------------------- #
+# Verovo
+# --------------------------------------------------------------------------- #
+
+def verovo_cost_case(case: dict, workspace: Path, work: Path) -> None:
+    inputs = CASES / case["case_id"] / "inputs"
+    probe = """
+import json
+from pathlib import Path
+from verovo_healthcheck import telemetry_adapter, telemetry_identity
+inputs = Path(%r)
+litellm = [json.loads(line) for line in
+           (inputs / "litellm.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+ccusage = json.loads((inputs / "ccusage.json").read_text(encoding="utf-8"))
+mappings = json.loads((inputs / "mappings.json").read_text(encoding="utf-8"))
+batches = [telemetry_adapter.normalize(litellm, "litellm"),
+           telemetry_adapter.normalize(ccusage, "ccusage")]
+result = telemetry_identity.associate(batches, mappings)
+partitions = {}
+for row in result["economics"]:
+    key = "%%s.%%s.%%s" %% (row["task_id"], row["grain"], row["currency"] or "UNKNOWN")
+    partitions[key] = {
+        "fully_loaded_cost": row["result"]["totals"]["fully_loaded_cost"],
+        "attributed_cost_subtotal": row["result"]["totals"]["attributed_cost_subtotal"],
+        "cost_status": row["result"]["totals"]["cost_status"],
+    }
+print(json.dumps({"partitions": partitions, "partition_count": len(partitions),
+                  "open_codes": sorted({item["code"] for item in result["open_items"]})},
+                 ensure_ascii=False))
+""" % str(inputs)
+    result = product_script(VEROVO, probe, work)
+    out = workspace / "deliverables"
+    write_json(out / "summary.json", result)
+    write_text(out / "open-codes.txt", "\n".join(result["open_codes"]))
+
+
+def verovo_bill_case(case: dict, workspace: Path, work: Path) -> None:
+    inputs = CASES / case["case_id"] / "inputs"
+    probe = """
+import json
+from pathlib import Path
+from verovo_healthcheck import evidence_review
+case = json.loads((Path(%r) / "case.json").read_text(encoding="utf-8"))
+result = evidence_review.evaluate(case)
+tiers = "\\n".join("%%s %%s" %% (key, value)
+                   for key, value in result["evidence_tiers"].items())
+print(json.dumps({"result": result, "tiers": tiers}, ensure_ascii=False))
+""" % str(inputs)
+    result = product_script(VEROVO, probe, work)
+    out = workspace / "deliverables"
+    write_json(out / "result.json", result["result"])
+    write_text(out / "tiers.txt", result["tiers"])
+
+
+def verovo_attribution_case(case: dict, workspace: Path, work: Path) -> None:
+    inputs = CASES / case["case_id"] / "inputs"
+    probe = """
+import json
+from decimal import Decimal
+from pathlib import Path
+from verovo_healthcheck import telemetry_identity
+inputs = Path(%r)
+documents = json.loads((inputs / "documents.json").read_text(encoding="utf-8"))
+mappings = json.loads((inputs / "mappings.json").read_text(encoding="utf-8"))
+
+def signature(result):
+    parts = {}
+    for row in result["economics"]:
+        parts[row["task_id"]] = {
+            "attributed_cost_subtotal": row["result"]["totals"]["attributed_cost_subtotal"],
+            "fully_loaded_cost": row["result"]["totals"]["fully_loaded_cost"],
+        }
+    pool = result["unallocated_charges"]
+    amount = str(Decimal(pool[0]["amount"]).quantize(Decimal("0.01"))) if pool else None
+    return {"partitions": parts,
+            "unallocated": {"amount": amount, "count": len(pool)},
+            "open_codes": sorted({item["code"] for item in result["open_items"]})}
+
+forward = signature(telemetry_identity.associate(documents, mappings))
+backward = signature(telemetry_identity.associate(list(reversed(documents)), mappings))
+print(json.dumps({"permutation_equal": forward == backward,
+                  "partitions": forward["partitions"],
+                  "unallocated": forward["unallocated"],
+                  "open_codes": forward["open_codes"]}, ensure_ascii=False))
+""" % str(inputs)
+    result = product_script(VEROVO, probe, work)
+    out = workspace / "deliverables"
+    write_json(out / "result.json", result)
+    write_text(out / "open-codes.txt", "\n".join(result["open_codes"]))
+
+
+# --------------------------------------------------------------------------- #
 # Grading
 # --------------------------------------------------------------------------- #
 
@@ -399,22 +491,63 @@ def grade_case(case_id: str, workspace: Path) -> dict:
     }
 
 
+def discover_cases(cases_root: Path) -> list[Path]:
+    return sorted(path for path in cases_root.iterdir()
+                  if path.is_dir() and (path / "case.json").is_file()
+                  and (path / "case.json").read_text(encoding="utf-8").find(
+                      '"history_regression"') >= 0)
+
+
+def select_cases(case_dirs: list[Path], requested: list[str]) -> tuple[list[Path], list[str]]:
+    """Resolve requested case ids; a missing or non-regression id is never dropped."""
+    if not requested:
+        return list(case_dirs), []
+    by_name = {path.name: path for path in case_dirs}
+    wanted = list(dict.fromkeys(requested))
+    missing = [case_id for case_id in wanted if case_id not in by_name]
+    selected = [by_name[case_id] for case_id in wanted if case_id in by_name]
+    return selected, missing
+
+
+def finalize_summary(summary: dict, *, registered_total: int,
+                     missing: list[str]) -> dict:
+    """A run passes only when cases actually executed and every case ran checks."""
+    summary["registered_total"] = registered_total
+    summary["selected_total"] = len(summary["cases"])
+    summary["missing_case_ids"] = list(missing)
+    suite_errors = []
+    if missing:
+        suite_errors.append("requested cases not found: %s" % ", ".join(missing))
+    if not summary["cases"]:
+        suite_errors.append("no cases selected: zero-case execution is not a pass")
+    for row in summary["cases"]:
+        if row.get("total", 0) <= 0 and row.get("status") == "passed":
+            row["status"] = "error"
+            row["failed_checks"] = list(row.get("failed_checks") or []) + [{
+                "check_id": "no_checks_executed",
+                "detail": "case ran zero checks; an empty check set is not a pass",
+            }]
+    summary["suite_errors"] = suite_errors
+    summary["passed"] = sum(1 for row in summary["cases"] if row["status"] == "passed")
+    summary["failed"] = sum(1 for row in summary["cases"] if row["status"] != "passed")
+    summary["total"] = len(summary["cases"])
+    summary["ok"] = not suite_errors and summary["total"] > 0 and summary["failed"] == 0
+    return summary
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="")
     parser.add_argument("--case", action="append", default=[])
+    parser.add_argument("--cases-root", default="",
+                        help="override the regression case directory (tests/replays)")
     args = parser.parse_args()
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out_root = Path(args.out) if args.out else (SUMMARY_ROOT / ("history-regression-" + stamp))
     out_root.mkdir(parents=True, exist_ok=True)
-    case_dirs = sorted(path for path in CASES.iterdir()
-                       if path.is_dir() and (path / "case.json").is_file()
-                       and (path / "case.json").read_text(encoding="utf-8").find(
-                           '"history_regression"') >= 0)
-    if args.case:
-        wanted = set(args.case)
-        case_dirs = [path for path in case_dirs
-                     if path.name in wanted]
+    cases_root = Path(args.cases_root).expanduser() if args.cases_root else CASES
+    registered = discover_cases(cases_root)
+    case_dirs, missing = select_cases(registered, args.case)
     summary = {"schema": "ovo.history-regression/1", "started_at": stamp,
                "suite": "history_regression", "cases": []}
     for case_dir in case_dirs:
@@ -444,6 +577,12 @@ def main() -> int:
                     deck_review_case(case, workspace, work)
                 elif case_id.startswith("F-S06"):
                     folovo_polish(case, workspace, work)
+                elif case_id.startswith("V-S02-CASE-701"):
+                    verovo_cost_case(case, workspace, work)
+                elif case_id.startswith("V-S03-CASE-701"):
+                    verovo_bill_case(case, workspace, work)
+                elif case_id.startswith("V-S10-CASE-701"):
+                    verovo_attribution_case(case, workspace, work)
                 else:
                     raise RuntimeError("unknown case driver: %s" % case_id)
                 summary["cases"].append(grade_case(case_id, workspace))
@@ -454,14 +593,15 @@ def main() -> int:
                     "failed_checks": [{"check_id": "driver", "detail": str(exc)}],
                 })
     summary["finished_at"] = datetime.now().strftime("%Y%m%d-%H%M%S")
-    summary["passed"] = sum(1 for row in summary["cases"] if row["status"] == "passed")
-    summary["failed"] = sum(1 for row in summary["cases"] if row["status"] != "passed")
-    summary["total"] = len(summary["cases"])
+    finalize_summary(summary, registered_total=len(registered), missing=missing)
     write_json(out_root / "summary.json", summary)
     print(json.dumps({"summary": str(out_root / "summary.json"),
                       "passed": summary["passed"], "failed": summary["failed"],
-                      "total": summary["total"]}, ensure_ascii=False, indent=2))
-    return 0 if summary["failed"] == 0 else 1
+                      "total": summary["total"], "ok": summary["ok"],
+                      "missing": summary["missing_case_ids"],
+                      "suite_errors": summary["suite_errors"]},
+                     ensure_ascii=False, indent=2))
+    return 0 if summary["ok"] else 1
 
 
 if __name__ == "__main__":

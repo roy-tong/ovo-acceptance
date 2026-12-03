@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.10.0 — 2026-12-03
+
+### Added
+
+- **Family CI and release checks.** `scripts/family_ci.py` runs the six product suites, eval asset checks and history regression; `scripts/install_check.py` builds every product wheel and verifies an isolated install; `scripts/preflight.py` checks parsers, browser, My Voice and disk; `scripts/perf_baseline.py` records cold-start timings.
+- **Scenario namespace map.** `contracts/scenario-catalog-map.json` gives every core, private and history scenario a `catalog + scenario_id` identity, so the same `F-S06` label cannot silently mean two different tasks.
+- **Policy and schema admission.** `contracts/family-ports.md` names the four family ports; `tests/test_family_schema_admission.py` and `tests/test_platform_pack_ownership.py` reject unregistered schemas and undeclared rule prefixes.
+- **Enhanced baseline comparison.** Eval plans and metrics now expose `host_plus_external` as the enhanced baseline, with separate `user_increment` and `capability_barrier` comparisons.
+
+### Fixed
+
+- History regression now fails on zero selected cases, missing requested cases and cases that execute zero checks; it can no longer report success from an empty run.
+- Three Verovo history cases cover telemetry aggregation, a desensitized supplier bill and multi-source duplicate-cost attribution.
+
+### Verification
+
+- 568 ovo-lab tests pass (one existing skip); `ovo_eval validate`, `audit`, `selftest` and the 12-case history regression pass; clean wheel installs pass for all four products.
+- Real business tasks and the 26 outcome scenarios remain `NOT_RUN`; these checks are not product acceptance.
+
 ## 0.9.1 — 2026-12-03
 
 ### Added

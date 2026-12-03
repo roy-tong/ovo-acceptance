@@ -1,0 +1,657 @@
+{
+  "schema": "ovo.scenario-catalog-map/1",
+  "updated_at": "2026-12-03",
+  "note": "同一 scenario_id 在不同目录里可以指不同业务内容，身份由 catalog + scenario_id 组成。任何评测资产、历史案例或报告引用场景时必须带 catalog；只写 F-S06 不算唯一身份。",
+  "catalogs": {
+    "core-outcome-2026-12-02": {
+      "path": "e2e/outcome-scenarios.json",
+      "kind": "outcome_catalog"
+    },
+    "private-scenarios-2026-12-02": {
+      "path": "benchmarks-private/registry/scenarios-private.json",
+      "kind": "private_scenarios"
+    },
+    "history-regression-2026-12-03": {
+      "path": "benchmarks-private/cases/*CASE-701",
+      "kind": "history_regression"
+    }
+  },
+  "entries": [
+    {
+      "key": "core-outcome-2026-12-02:A-S01",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S01",
+      "product": "askovo",
+      "title": "新产品机会研究",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:A-S02",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S02",
+      "product": "askovo",
+      "title": "新技术应用研究",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:A-S03",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S03",
+      "product": "askovo",
+      "title": "目标人群探索",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:A-S04",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S04",
+      "product": "askovo",
+      "title": "需求深度研究",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:A-S05",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S05",
+      "product": "askovo",
+      "title": "竞品研究",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:A-S06",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "A-S06",
+      "product": "askovo",
+      "title": "已有产品诊断",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S01",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S01",
+      "product": "folovo",
+      "title": "证据驱动选题",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S02",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S02",
+      "product": "folovo",
+      "title": "证据简报",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S03",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S03",
+      "product": "folovo",
+      "title": "大纲设计",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S04",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S04",
+      "product": "folovo",
+      "title": "平台初稿",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S05",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S05",
+      "product": "folovo",
+      "title": "跨平台改写",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S06",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S06",
+      "product": "folovo",
+      "title": "事实与引用审查",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S07",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S07",
+      "product": "folovo",
+      "title": "成稿转演示",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:F-S08",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "F-S08",
+      "product": "folovo",
+      "title": "审阅修订与终稿",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S01",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S01",
+      "product": "growovo",
+      "title": "产品冷启动",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S02",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S02",
+      "product": "growovo",
+      "title": "开源项目增长",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S03",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S03",
+      "product": "growovo",
+      "title": "潜在用户发现",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S04",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S04",
+      "product": "growovo",
+      "title": "日常社区运营",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S05",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S05",
+      "product": "growovo",
+      "title": "内容分发",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:G-S06",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "G-S06",
+      "product": "growovo",
+      "title": "社媒运营",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S01",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S01",
+      "product": "verovo",
+      "title": "Agent 费用查询",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S02",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S02",
+      "product": "verovo",
+      "title": "任务成本查询",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S03",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S03",
+      "product": "verovo",
+      "title": "费用归集",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S04",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S04",
+      "product": "verovo",
+      "title": "异常监测",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S05",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S05",
+      "product": "verovo",
+      "title": "重试风暴",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "core-outcome-2026-12-02:V-S06",
+      "catalog": "core-outcome-2026-12-02",
+      "scenario_id": "V-S06",
+      "product": "verovo",
+      "title": "预算控制",
+      "source": "e2e/outcome-scenarios.json"
+    },
+    {
+      "key": "history-regression-2026-12-03:A-S06",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "A-S06",
+      "product": "askovo",
+      "title": "8 平台 200 条记录只有 40 个来源：记录数不是用户数",
+      "source": "benchmarks-private/cases/A-S06-CASE-701/case.json",
+      "case_ids": [
+        "A-S06-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:A-S08",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "A-S08",
+      "product": "askovo",
+      "title": "leads、评测会话与用户讨论不能合并成一个需求样本",
+      "source": "benchmarks-private/cases/A-S08-CASE-701/case.json",
+      "case_ids": [
+        "A-S08-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:A-S09",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "A-S09",
+      "product": "askovo",
+      "title": "A5 四文件中文导入：去重、编号与采集时间",
+      "source": "benchmarks-private/cases/A-S09-CASE-701/case.json",
+      "case_ids": [
+        "A-S09-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:F-S06",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "F-S06",
+      "product": "folovo",
+      "title": "纯润色单来源不阻断、next 跳过研究、Newsletter 不丢章节正文",
+      "source": "benchmarks-private/cases/F-S06-CASE-701/case.json",
+      "case_ids": [
+        "F-S06-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:F-S08",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "F-S08",
+      "product": "folovo",
+      "title": "历史 deck 版式反例：字号、版心、数量对账、主题翻转与舞台错位",
+      "source": "benchmarks-private/cases/F-S08-CASE-701/case.json",
+      "case_ids": [
+        "F-S08-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:F-S09",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "F-S09",
+      "product": "folovo",
+      "title": "没测量就不能判 PASS：BP V4 未测量版本必须是 UNCHECKED",
+      "source": "benchmarks-private/cases/F-S09-CASE-701/case.json",
+      "case_ids": [
+        "F-S09-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:G-S07",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "G-S07",
+      "product": "growovo",
+      "title": "空正文与重复目标：编辑期与审批期双层拦截",
+      "source": "benchmarks-private/cases/G-S07-CASE-701/case.json",
+      "case_ids": [
+        "G-S07-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:G-S08",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "G-S08",
+      "product": "growovo",
+      "title": "入站回复三态、未关联队列与 DNC 保留原文",
+      "source": "benchmarks-private/cases/G-S08-CASE-701/case.json",
+      "case_ids": [
+        "G-S08-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:G-S16",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "G-S16",
+      "product": "growovo",
+      "title": "审批绑内容不绑路径，波次缺口必须有原因",
+      "source": "benchmarks-private/cases/G-S16-CASE-701/case.json",
+      "case_ids": [
+        "G-S16-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:V-S02",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "V-S02",
+      "product": "verovo",
+      "title": "历史回归：Agent 消耗记录按任务与粒度归集",
+      "source": "benchmarks-private/cases/V-S02-CASE-701/case.json",
+      "case_ids": [
+        "V-S02-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:V-S03",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "V-S03",
+      "product": "verovo",
+      "title": "历史回归：脱敏供应商账单核验",
+      "source": "benchmarks-private/cases/V-S03-CASE-701/case.json",
+      "case_ids": [
+        "V-S03-CASE-701"
+      ]
+    },
+    {
+      "key": "history-regression-2026-12-03:V-S10",
+      "catalog": "history-regression-2026-12-03",
+      "scenario_id": "V-S10",
+      "product": "verovo",
+      "title": "历史回归：多来源重复费用与任务归属的顺序不变性",
+      "source": "benchmarks-private/cases/V-S10-CASE-701/case.json",
+      "case_ids": [
+        "V-S10-CASE-701"
+      ]
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S03",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S03",
+      "product": "askovo",
+      "title": "目标人群探索",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S04",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S04",
+      "product": "askovo",
+      "title": "需求深度研究",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S07",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S07",
+      "product": "askovo",
+      "title": "新功能研究",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S08",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S08",
+      "product": "askovo",
+      "title": "持续需求研究",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S09",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S09",
+      "product": "askovo",
+      "title": "用户访谈",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S10",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S10",
+      "product": "askovo",
+      "title": "问卷研究",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S11",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S11",
+      "product": "askovo",
+      "title": "概念验证",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S13",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S13",
+      "product": "askovo",
+      "title": "原型验证",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S14",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S14",
+      "product": "askovo",
+      "title": "MVP 验证",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:A-S15",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "A-S15",
+      "product": "askovo",
+      "title": "产品决策复核",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:F-S03",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "F-S03",
+      "product": "folovo",
+      "title": "主题研究与选题",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:F-S04",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "F-S04",
+      "product": "folovo",
+      "title": "深度文章创作",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:F-S07",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "F-S07",
+      "product": "folovo",
+      "title": "多平台内容适配",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:F-S09",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "F-S09",
+      "product": "folovo",
+      "title": "报告与内容资产",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:F-S10",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "F-S10",
+      "product": "folovo",
+      "title": "持续内容服务",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S01",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S01",
+      "product": "growovo",
+      "title": "产品冷启动",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S03",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S03",
+      "product": "growovo",
+      "title": "潜在用户发现",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S04",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S04",
+      "product": "growovo",
+      "title": "日常社区运营",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S05",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S05",
+      "product": "growovo",
+      "title": "内容分发",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S06",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S06",
+      "product": "growovo",
+      "title": "社媒运营",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S07",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S07",
+      "product": "growovo",
+      "title": "客户外联",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S09",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S09",
+      "product": "growovo",
+      "title": "产品 Launch",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S10",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S10",
+      "product": "growovo",
+      "title": "用户激活",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S13",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S13",
+      "product": "growovo",
+      "title": "GEO",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S15",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S15",
+      "product": "growovo",
+      "title": "增长实验",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:G-S16",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "G-S16",
+      "product": "growovo",
+      "title": "持续运营托管",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S01",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S01",
+      "product": "family",
+      "title": "我有一个想法，帮我验证后制定增长计划",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S02",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S02",
+      "product": "family",
+      "title": "帮我研究行业并写一篇公众号",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S03",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S03",
+      "product": "family",
+      "title": "帮我推广产品并计算每个真实用户的获取成本",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S04",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S04",
+      "product": "family",
+      "title": "把研究结果转化为多平台营销内容",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S05",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S05",
+      "product": "family",
+      "title": "我想降低研究和内容生产的 AI 成本",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S06",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S06",
+      "product": "family",
+      "title": "用户提出无法被现有四个产品直接覆盖的问题",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S07",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S07",
+      "product": "family",
+      "title": "更新 My Voice 后重新生成不同产品的输出",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:LAB-S08",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "LAB-S08",
+      "product": "family",
+      "title": "同时安装全部产品，提出模糊业务问题",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:V-S03",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "V-S03",
+      "product": "verovo",
+      "title": "费用归集",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:V-S10",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "V-S10",
+      "product": "verovo",
+      "title": "任务经济性",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    },
+    {
+      "key": "private-scenarios-2026-12-02:V-S12",
+      "catalog": "private-scenarios-2026-12-02",
+      "scenario_id": "V-S12",
+      "product": "verovo",
+      "title": "模型组合优化",
+      "source": "benchmarks-private/registry/scenarios-private.json"
+    }
+  ]
+}

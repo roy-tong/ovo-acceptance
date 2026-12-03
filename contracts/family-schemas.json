@@ -16,8 +16,8 @@
   },
   "counts": {
     "module": 75,
-    "product-local": 290,
-    "schema": 25
+    "product-local": 296,
+    "schema": 29
   },
   "schemas": {
     "askovo.cdp-session/1": {
@@ -256,6 +256,10 @@
       "owner": "folovo",
       "status": "product-local"
     },
+    "folovo.metric-binding/1": {
+      "owner": "folovo",
+      "status": "product-local"
+    },
     "folovo.narrative-spine/1": {
       "owner": "folovo",
       "status": "product-local"
@@ -396,11 +400,19 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.engagement-plan/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.error/1": {
       "owner": "growovo",
       "status": "product-local"
     },
     "growovo.execution-quality/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.execution-recheck/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -624,7 +636,19 @@
       "owner": "growovo",
       "status": "product-local"
     },
+    "growovo.policy-lint/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
     "growovo.policy-source/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.policy-trace/1": {
+      "owner": "growovo",
+      "status": "product-local"
+    },
+    "growovo.policy-usage/1": {
       "owner": "growovo",
       "status": "product-local"
     },
@@ -1171,6 +1195,11 @@
       "status": "module",
       "module": "ovo_acceptance/experiment_stats.py"
     },
+    "ovo.family-ci/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "family-ci.schema.json"
+    },
     "ovo.family-schemas/1": {
       "owner": "family",
       "status": "module",
@@ -1186,6 +1215,11 @@
       "status": "module",
       "module": "ovo_acceptance/formal_experiment.py"
     },
+    "ovo.history-regression/1": {
+      "owner": "family",
+      "status": "module",
+      "module": "scripts/run_history_regression.py"
+    },
     "ovo.host-capability-profile/1": {
       "owner": "family",
       "status": "module",
@@ -1200,6 +1234,11 @@
       "owner": "family",
       "status": "module",
       "module": "ovo_acceptance/host_matrix.py"
+    },
+    "ovo.install-check/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "install-check.schema.json"
     },
     "ovo.mcp-sdk-probe/1": {
       "owner": "family",
@@ -1221,6 +1260,11 @@
       "status": "module",
       "module": "ovo_content/compat.py"
     },
+    "ovo.perf-baseline/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "perf-baseline.schema.json"
+    },
     "ovo.platform-execution-profile/1": {
       "owner": "family",
       "status": "module",
@@ -1240,6 +1284,11 @@
       "owner": "family",
       "status": "schema",
       "contract": "platform-rule.schema.json"
+    },
+    "ovo.preflight/1": {
+      "owner": "family",
+      "status": "schema",
+      "contract": "preflight.schema.json"
     },
     "ovo.problem-resolution-result/1": {
       "owner": "family",
@@ -1674,11 +1723,6 @@
     "verovo.usage-rule-map/1": {
       "owner": "verovo",
       "status": "product-local"
-    },
-    "ovo.history-regression/1": {
-      "owner": "family",
-      "status": "module",
-      "module": "scripts/run_history_regression.py"
     }
   }
 }

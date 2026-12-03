@@ -126,6 +126,17 @@ def build_plan(root: Optional[Path] = None, suite_id: str = "flagship",
         "product_versions": product_versions,
         "host_versions": host_versions,
         "arms": arm_list,
+        "comparisons": [
+            pair for pair in (
+                {"baseline": "host_only", "treatment": "host_plus_ovo",
+                 "kind": "user_increment"}
+                if "host_only" in arm_list and "host_plus_ovo" in arm_list else None,
+                {"baseline": "host_plus_external", "treatment": "host_plus_ovo",
+                 "kind": "capability_barrier"}
+                if "host_plus_external" in arm_list and "host_plus_ovo" in arm_list else None,
+            ) if pair
+        ],
+        "enhanced_baseline": "host_plus_external" in arm_list,
         "repetitions": repetitions,
         "seed": seed,
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),

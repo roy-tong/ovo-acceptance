@@ -48,6 +48,18 @@ class PlanTest(unittest.TestCase):
         plan["runs"][1]["run_id"] = plan["runs"][0]["run_id"]
         self.assertIn("RUN_ID", [item["code"] for item in experiment.validate_plan(plan)])
 
+    def test_three_arm_plan_declares_user_and_barrier_comparisons(self):
+        plan = experiment.build_plan(
+            BENCH, suite_id="flagship", hosts=["manual"],
+            arms=["host-only", "host-plus-external", "host-plus-ovo"],
+            repetitions=1, experiment_id="EXP-THREE-ARM")
+        self.assertTrue(plan["enhanced_baseline"])
+        kinds = {row["kind"]: row for row in plan["comparisons"]}
+        self.assertEqual({"user_increment", "capability_barrier"}, set(kinds))
+        self.assertEqual("host_plus_external", kinds["capability_barrier"]["baseline"])
+        self.assertEqual([], experiment.validate_plan(plan))
+        self.assertEqual(len(plan["cases"]) * 3, len(plan["runs"]))
+
     def test_planned_suite_is_not_runnable(self):
         data = experiment.registry.load_catalog(BENCH)
         planned = [name for name, suite in data["suites"].items()

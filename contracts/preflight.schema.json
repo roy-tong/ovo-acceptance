@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.preflight/1",
+  "title": "OVO local preflight",
+  "description": "Read-only local dependency and path check; not an account, platform or task authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "status",
+    "checks",
+    "boundary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ovo.preflight/1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "boundary": {
+      "type": "string"
+    }
+  }
+}

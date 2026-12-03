@@ -1,0 +1,66 @@
+name: family-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  family:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: roy-tong/Askovo
+          path: Askovo
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: roy-tong/Growovo
+          path: Growovo
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: roy-tong/Verovo
+          path: Verovo
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: roy-tong/Folovo
+          path: Folovo
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: roy-tong/agent-tool-center
+          path: agent-tool-center
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Install ovo-lab and test dependencies
+        run: |
+          python3 -m pip install -e .
+          python3 -m pip install playwright pypdf python-docx openpyxl jieba
+      - name: Family quick checks
+        env:
+          ASKKOVO_HOME: ${{ github.workspace }}/Askovo
+          GROWOVO_HOME: ${{ github.workspace }}/Growovo
+          VEROVO_HOME: ${{ github.workspace }}/Verovo/healthcheck
+          FOLOVO_HOME: ${{ github.workspace }}/Folovo
+          MYVOICE_HOME: ${{ github.workspace }}/agent-tool-center/skills/my-voice
+        run: python3 scripts/family_ci.py --quick --public --json
+      - name: Family product checks
+        env:
+          ASKKOVO_HOME: ${{ github.workspace }}/Askovo
+          GROWOVO_HOME: ${{ github.workspace }}/Growovo
+          VEROVO_HOME: ${{ github.workspace }}/Verovo/healthcheck
+          FOLOVO_HOME: ${{ github.workspace }}/Folovo
+          MYVOICE_HOME: ${{ github.workspace }}/agent-tool-center/skills/my-voice
+        run: python3 scripts/family_ci.py --public --json
+      - name: Clean install check
+        env:
+          ASKKOVO_HOME: ${{ github.workspace }}/Askovo
+          GROWOVO_HOME: ${{ github.workspace }}/Growovo
+          VEROVO_HOME: ${{ github.workspace }}/Verovo/healthcheck
+          FOLOVO_HOME: ${{ github.workspace }}/Folovo
+        run: python3 scripts/install_check.py --json

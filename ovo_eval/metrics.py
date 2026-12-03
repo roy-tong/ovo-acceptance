@@ -276,6 +276,12 @@ def summarize(runs: Iterable[Dict[str, Any]],
     if baseline and treatment and baseline.get("rate") is not None \
             and treatment.get("rate") is not None:
         delta = round(treatment["rate"] - baseline["rate"], 4)
+    enhanced = (arms.get("host_plus_external") or {}).get("eadr")
+    enhanced_delta = None
+    if enhanced and treatment and enhanced.get("rate") is not None \
+            and treatment.get("rate") is not None:
+        enhanced_delta = round(treatment["rate"] - enhanced["rate"], 4)
+    barrier = paired_compare(rows, "host_plus_external", "host_plus_ovo")
     return {
         "schema": SCHEMA,
         "scope": {
@@ -293,6 +299,9 @@ def summarize(runs: Iterable[Dict[str, Any]],
         "delta_eadr": delta,
         "delta_eadr_reason": None if delta is not None else
                             "control/treatment 两臂缺少可比的真实授权运行",
+        "delta_eadr_vs_enhanced": enhanced_delta,
+        "delta_eadr_vs_enhanced_reason": None if enhanced_delta is not None else
+                                        "增强基线（host_plus_external）与 OVO 臂缺少可比的真实授权运行",
         "by_arm": arms,
         "by_product": products,
         "by_input_class": by_input,
@@ -300,6 +309,10 @@ def summarize(runs: Iterable[Dict[str, Any]],
         "by_case": by_case,
         "pass_k": pass_k(rows, repetitions_for_pass_k),
         "paired": paired,
+        "comparisons": {
+            "user_increment": paired,
+            "capability_barrier": barrier,
+        },
         "maturity": maturity,
         "quality": {
             "measured": len(quality_values),

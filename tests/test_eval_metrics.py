@@ -61,6 +61,24 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(1.0, result["paired"]["mcnemar"]["exact_p"])
         self.assertEqual(5.0, result["human_minutes"]["mean"])
 
+    def test_enhanced_baseline_separates_user_and_barrier_delta(self):
+        runs = [
+            real_run("RUN-A1", "host_only", 1, False),
+            real_run("RUN-A2", "host_only", 2, False),
+            real_run("RUN-B1", "host_plus_external", 1, True),
+            real_run("RUN-B2", "host_plus_external", 2, False),
+            real_run("RUN-C1", "host_plus_ovo", 1, True),
+            real_run("RUN-C2", "host_plus_ovo", 2, True),
+        ]
+        result = metrics.summarize(runs, SCENARIOS, repetitions_for_pass_k=2)
+        self.assertEqual(0.5, result["by_arm"]["host_plus_external"]["eadr"]["rate"])
+        self.assertEqual(1.0, result["by_arm"]["host_plus_ovo"]["eadr"]["rate"])
+        self.assertEqual(1.0, result["delta_eadr"])
+        self.assertEqual(0.5, result["delta_eadr_vs_enhanced"])
+        barrier = result["comparisons"]["capability_barrier"]
+        self.assertEqual(2, barrier["matched_pairs"])
+        self.assertEqual(1, barrier["mcnemar"]["treatment_only_success"])
+
     def test_mcnemar_exact_on_discordant_pairs(self):
         result = metrics.mcnemar_exact(0, 3, 0, 0)
         self.assertEqual(3, result["discordant_pairs"])

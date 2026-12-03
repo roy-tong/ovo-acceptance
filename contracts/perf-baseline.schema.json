@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.perf-baseline/1",
+  "title": "OVO local performance baseline",
+  "description": "Cold-start local timings for selected product paths; not a capacity limit or SLA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generated_at",
+    "python",
+    "platform",
+    "benchmarks",
+    "boundary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ovo.perf-baseline/1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "python": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "units",
+          "status",
+          "duration_ms",
+          "detail"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "units": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ]
+          },
+          "duration_ms": {
+            "type": "number"
+          },
+          "detail": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boundary": {
+      "type": "string"
+    }
+  }
+}

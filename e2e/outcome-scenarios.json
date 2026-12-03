@@ -1,6 +1,7 @@
 {
   "schema": "ovo.business-scenario-catalog/1",
   "catalog_id": "ovo-outcome-scenarios-2026-12-02",
+  "catalog_key": "core-outcome-2026-12-02",
   "source_ref": "docs/superpowers/plans/2026-12-02-outcome-driven-development.md#task-2-e-03-full-outcome-scenario-catalog-including-folovo",
   "scenarios": [
     {
