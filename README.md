@@ -1,22 +1,49 @@
-# ovo-lab — OVO Lab 共享层（验收 + 内容 + 研究来源）
+# ovo-lab
 
-> 分类：商业项目｜状态：实验｜最后整理：2026-12-02
-> 一句话：OVO Lab 共享层（验收 + 内容 + 研究来源）；版本由仓库管理。
+**Agent 说完成了，只是一项待验证的声明。**
+
+OVO Lab 的开源交付验收层：把一次 Agent 任务整理成可携带的 Proof Bundle，校验任务合同、执行轨迹、证据、产物哈希与重放清单，用 `PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED` 五态给出结论。
+
+- 给谁：构建或部署 Agent 的开发者、需要复核自动化交付的开源维护者。
+- 不是什么：不证明业务结果或因果，不替代专业签署，也不替代各产品自己的状态机。
+- 仓库：https://github.com/roy-tong/ovo-lab
+- 官网：https://roy-tong.github.io/ovo/ovo-lab/
+- 安装：`pip install ovo-lab`（PyPI 当前 0.10.1；CLI 名仍为 `ovo-lab`）
+- 状态：实验（experimental）；外部采用与业务结果尚未验证。
+
+## 五分钟第一次运行
+
+```bash
+git clone https://github.com/roy-tong/ovo-lab
+cd ovo-lab
+
+# 一份通过的验收包
+python3 -m ovo_acceptance bundle examples/valid-bundle.json
+
+# 同一任务，两份交付：文件通过，能力声明未证明
+python3 -m ovo_acceptance bundle examples/unproven-bundle.json
+```
+
+第一条输出 `PASS`；第二条输出 `BLOCKED`，其中 `d1` 的文件可以验证，`d2` 的「已经交付业务能力」没有具名用户接受，因此不能算完成。
+
+命令分工：`validate` 只接收单份记录（合同、轨迹、证据、验收、升级记录）；bundle 文件用 `bundle`；Proof Bundle 目录用 `proof`。
+
+## 仓库结构
 
 `ovo-lab` 是四个产品共用的家族共享仓库。它包含三个 Python 包和两层数据：
 
 | 目录 | 作用 |
 | --- | --- |
-| `ovo_acceptance/` | 交付验收：任务合同、执行轨迹、证据账本、结果回执、案例重放（原 `ovo-acceptance` 仓库，保留同名 CLI 与包名） |
+| `ovo_acceptance/` | 交付验收：任务合同、执行轨迹、证据账本、结果回执、案例重放（原 `ovo-acceptance` 仓库，包名保留 `ovo_acceptance`） |
 | `ovo_content/` | 内容知识：平台规则、Voice Profile、内容工件、有效内容策略、研究来源登记、deck 版式审查（`ovo.deck-review/1`） |
 | `ovo_eval/` | 研发期评测引擎：能力/场景/用例注册、真实宿主运行、独立评分、失败归因与 EADR；不进入产品生产运行时 |
 | `contracts/` | 家族 JSON Schema；新增 URI 必须登记进 `contracts/family-schemas.json` |
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
 | `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（472 条一致性向量） |
 
-旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-acceptance` 包，不依赖内容层。
+旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-lab` 包，不依赖内容层。
 
-> **发布注意**：分发名已改为 `ovo-lab`。tag 会先跑完整测试并创建 GitHub Release；PyPI 发布默认关闭，需先在 PyPI 创建 `ovo-lab` 项目、配置 trusted publisher，再把仓库变量 `PUBLISH_PYPI` 设为 `true`。旧的 `ovo-acceptance` 分发停在 0.3.x，不自动升级。`ovo-acceptance` CLI 与 `ovo_acceptance` 包名保持不变。
+> **发布注意**：分发名已改为 `ovo-lab`。tag 会先跑完整测试并创建 GitHub Release；PyPI 发布默认关闭，需先在 PyPI 创建 `ovo-lab` 项目、配置 trusted publisher，再把仓库变量 `PUBLISH_PYPI` 设为 `true`。旧的 `ovo-acceptance` 分发停在 0.3.x，不自动升级。`ovo-lab` CLI 与 `ovo_acceptance` 包名保持不变。
 
 ## 内容层（ovo_content）
 
@@ -143,7 +170,7 @@ python3 -m ovo_acceptance experiment-dataset \
 `ovo_acceptance/roadmap_coverage.py` 校验编号工单目录，并分别汇总实现、验收、优先级和范围决定：
 
 ```bash
-python3 -m ovo_acceptance roadmap-coverage ../ai输出/研发交付/roadmap-work-items-20261125.json --json
+python3 -m ovo_acceptance roadmap-coverage ../01-族级文档/研发交付/roadmap-work-items-20261125.json --json
 ```
 
 每项 `A1-01` 类工单必须绑定所属模块、产品、标题、优先级、实现/验收状态、证据、测试、案例、范围决定和未决条件。`unknown` 与 `pending` 不会被实现文档自动消除；`accepted_external` 必须有案例且无未决条件。无子编号模块单独计数。目录用于安排研发与补验，不把范围决定或局部测试冒充外部产品完成。
@@ -153,7 +180,7 @@ python3 -m ovo_acceptance roadmap-coverage ../ai输出/研发交付/roadmap-work
 `ovo_acceptance/scenario_coverage.py` 校验机器可读场景目录，并把实现状态与验收状态分开：
 
 ```bash
-python3 -m ovo_acceptance scenario-coverage ../ai输出/研发交付/business-scenario-catalog-20261125.json --json
+python3 -m ovo_acceptance scenario-coverage ../01-族级文档/研发交付/business-scenario-catalog-20261125.json --json
 ```
 
 每个 `A-Sxx / G-Sxx / V-Sxx` 场景必须声明产品、入口、实现状态、验收状态、已有线索、测试、案例和未决条件。`accepted_real` / `accepted_external` 必须引用案例且不能保留未决条件；本地实现、合成通过或真实业务的部分证据都不能自动升级成整场景接受。当前目录覆盖 15／16／16 个场景，输出只报告分层计数，不给出虚假的整体完成百分比。
@@ -334,7 +361,7 @@ python3 -c "from ovo_acceptance import schema_registry as r; d=r.load_registry()
 
 当前 389 条：25 条家族契约、74 条族级模块类型、290 条产品内部文档类型。三条方向都有守卫（`tests/test_schema_registry_coverage.py`）：新增 URI 未登记失败、登记了但源码不再使用失败、产品占用 `ovo.` 前缀失败。`counts` 由校验器重算比对。
 
-它扫的是 **Python 源码**，不是 example/data 里的产物 JSON：生产者才是权威，扫产物的话每加一个样例都要改这张表，它很快会退化成噪声。`tests/`、`data/`、`profiles/`、`90-历史版本/`、`历史副本/`、`临时工作区/` 不参与扫描。产品目录不在时（`ovo-acceptance` 单独取用）跳过；根目录在、扫描结果却是空的，算失败。
+它扫的是 **Python 源码**，不是 example/data 里的产物 JSON：生产者才是权威，扫产物的话每加一个样例都要改这张表，它很快会退化成噪声。`tests/`、`data/`、`profiles/`、`90-历史版本/`、`历史副本/`、`临时工作区/` 不参与扫描。产品目录不在时（`ovo-lab` 单独取用）跳过；根目录在、扫描结果却是空的，算失败。
 
 ## Prove Anything Proof Bundle 协议（当前实现）
 
@@ -375,11 +402,12 @@ Verified Capability Factory（VCF）是后续开源研究候选，生产带对�
 ```bash
 cd ovo-lab
 
-# 校验单份文档（按 schema 字段自动识别类型）
-python3 -m ovo_acceptance validate examples/valid-bundle.json
+# 校验单份记录（按 schema 字段自动识别类型）
+python3 -m ovo_acceptance validate examples/valid-result-receipt.json
 
-# 校验整个验收包，输出 PASS / PASS_WITH_GAP / BLOCKED / FAIL / INVALID
+# 校验一个验收包（bundle 文件或目录），输出 PASS / PASS_WITH_GAP / BLOCKED / FAIL / INVALID
 python3 -m ovo_acceptance bundle examples/valid-bundle.json
+python3 -m ovo_acceptance bundle examples/unproven-bundle.json
 python3 -m ovo_acceptance bundle path/to/bundle-dir/     # 目录下的 bundle.json
 
 # 输入契约：bundle 接受单个 bundle 文件，或含 bundle.json/acceptance-bundle.json 的目录。
@@ -403,7 +431,7 @@ python3 -m unittest discover -s tests
 python3 -m ovo_acceptance case list
 python3 -m ovo_acceptance case intents
 python3 -m ovo_acceptance case show A-HMC-RESEARCH-01
-python3 -m ovo_acceptance case incidents --out ../ai输出/ovo-真实任务资产库/INCIDENTS.md
+python3 -m ovo_acceptance case incidents --out ../01-族级文档/ovo-真实任务资产库/INCIDENTS.md
 python3 -m ovo_acceptance case validate
 python3 -m ovo_acceptance case verify --root .. --run-root ../临时工作区/ovo-case-verify
 ```
@@ -412,7 +440,7 @@ python3 -m ovo_acceptance case verify --root .. --run-root ../临时工作区/ov
 
 `case` 复用同一份案例运行时和注册表，不再由四个产品分别实现案例逻辑。Askovo、Growovo、Verovo、Folovo 也分别提供 `case` 薄入口；`OVO_ACCEPTANCE_HOME` 可覆盖运行时位置，`OVO_CASE_REGISTRY` 可为隔离测试指定另一份注册表，`OVO_CASE_ROOT` 可显式覆盖证据根目录。默认家族注册表确定家族工作区根路径；自定义注册表默认使用当前工作目录，因此从任一产品仓库调用都能正确解析案例证据。
 
-`case intents` 列出真实用户意图测试合同；`case validate` 校验案例、执行问题、用户意图、路径、重复 ID 与常见凭据材料。`case replay` 在隔离目录重跑一个任务；`case verify` 重跑全部可重放案例并区分 `task_rerun` 与 `evidence_only`。外部写案例只复核账本与证据，不重新发送、付款或签核。详细案例与问题全景见 `../ai输出/ovo-真实任务资产库/README.md` 和 `../ai输出/ovo-真实任务资产库/INCIDENTS.md`。
+`case intents` 列出真实用户意图测试合同；`case validate` 校验案例、执行问题、用户意图、路径、重复 ID 与常见凭据材料。`case replay` 在隔离目录重跑一个任务；`case verify` 重跑全部可重放案例并区分 `task_rerun` 与 `evidence_only`。外部写案例只复核账本与证据，不重新发送、付款或签核。详细案例与问题全景见 `../01-族级文档/ovo-真实任务资产库/README.md` 和 `../01-族级文档/ovo-真实任务资产库/INCIDENTS.md`。
 
 `golden_script` 用于已经人工审查过的真实任务重放器。注册表给出 `script`、`inputs` 和 argv；`--cli`、`--inputs`、`--ocr-source` 的相对路径跟随案例工作区根目录，`{run_dir}` 指向隔离运行目录。脚本必须输出结果 JSON，且不能声明外部写；它不是执行原始会话文本或下载脚本的通道。
 
@@ -421,15 +449,15 @@ python3 -m ovo_acceptance case verify --root .. --run-root ../临时工作区/ov
 ```bash
 python3 -m pip wheel --no-deps --no-build-isolation .
 python3 -m venv /tmp/ovo-case-venv
-/tmp/ovo-case-venv/bin/pip install --no-deps dist/ovo_acceptance-0.3.1rc1-py3-none-any.whl
+/tmp/ovo-case-venv/bin/pip install --no-deps dist/ovo_lab-*.whl
 cd /path/to/case-workspace
 OVO_CASE_REGISTRY=/path/to/case-workspace/cases.jsonl \
-  /tmp/ovo-case-venv/bin/ovo-acceptance case validate
+  /tmp/ovo-case-venv/bin/ovo-lab case validate
 OVO_CASE_REGISTRY=/path/to/case-workspace/cases.jsonl \
-  /tmp/ovo-case-venv/bin/ovo-acceptance case replay CASE-ID --run-root runs
+  /tmp/ovo-case-venv/bin/ovo-lab case replay CASE-ID --run-root runs
 ```
 
-wheel 包含校验器和合同，不复制整个家族证据库。自定义注册表默认以当前目录为证据根；家族工作区也可用 `OVO_CASE_ROOT` 显式指定。完整重放写入临时 `--run-root`，跑完只把 `summary.json` 归档到 `ai输出/ovo-真实任务资产库/runs/verification-<时间戳>/` 并删除副本，不直接指向资产库 `runs/`。默认家族注册表仍是本机增强能力，不冒充所有证据都能随 wheel 携带。
+wheel 包含校验器和合同，不复制整个家族证据库。自定义注册表默认以当前目录为证据根；家族工作区也可用 `OVO_CASE_ROOT` 显式指定。完整重放写入临时 `--run-root`，跑完只把 `summary.json` 归档到 `01-族级文档/ovo-真实任务资产库/runs/verification-<时间戳>/` 并删除副本，不直接指向资产库 `runs/`。默认家族注册表仍是本机增强能力，不冒充所有证据都能随 wheel 携带。
 
 退出码：`0` 通过，`1` 校验失败，`2` 文件读不到或用法错误。
 

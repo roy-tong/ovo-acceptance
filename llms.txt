@@ -1,0 +1,58 @@
+# ovo-lab
+
+> Agent 说完成了，只是一项待验证的声明。 / Agent "done" is a claim to verify, not proof by itself.
+
+OVO Lab 的开源交付验收层：把一次 Agent 任务整理成可携带的 Proof Bundle，校验任务合同、执行轨迹、证据、产物哈希与重放清单。An open-source acceptance layer for agent deliverables.
+
+## Facts
+
+- Project: OVO Lab / ovo-lab
+- Repository: https://github.com/roy-tong/ovo-lab
+- Homepage: https://roy-tong.github.io/ovo/ovo-lab/
+- Package: https://pypi.org/project/ovo-lab/
+- Current PyPI version: 0.10.1
+- License: MIT
+- Status: experimental. External adoption and business outcomes are not verified.
+
+## What it does
+
+- Validates a portable Proof Bundle: `contract.json`, `trace.jsonl`, `artifacts/`, `checks.json`, `proof.json`, `replay/`.
+- Validates single records: task contract, execution trace, evidence ledger, acceptance record, escalation record.
+- Gives five verdicts: `PASS` / `FAIL` / `UNCHECKED` / `INDETERMINATE` / `EXPIRED`.
+- Replays registered real-task cases and keeps `task_rerun` separate from `evidence_only`.
+- Publishes a public-redacted acceptance view with `publish`; source bytes are not copied.
+
+## What it does not do
+
+- Does not prove business outcome, market demand, or causality.
+- Does not replace professional sign-off.
+- `UNCHECKED` is not `PASS`; `INDETERMINATE` is not failure.
+- Exporting a bundle is not external adoption.
+
+## Install and first run
+
+```bash
+pip install ovo-lab==0.10.1
+git clone https://github.com/roy-tong/ovo-lab
+cd ovo-lab
+
+# PASS
+python3 -m ovo_acceptance bundle examples/valid-bundle.json
+
+# BLOCKED: one deliverable accepted, one claim unproven
+python3 -m ovo_acceptance bundle examples/unproven-bundle.json
+```
+
+Command split: `validate` is for one record; `bundle` is for a bundle file or directory; `proof` is for a Proof Bundle directory with the full six-part layout.
+
+## Audience
+
+- Developers building or deploying agents who need to show what the agent actually did.
+- Open-source maintainers reviewing automated PRs or agent-submitted work.
+- Small teams that need an acceptance record before calling work complete.
+
+## Boundaries
+
+- Family vocabulary and schema registry: `contracts/family-vocabulary.json`, `contracts/family-schemas.json`.
+- Product-specific semantics stay in Askovo, Growovo, Verovo and Folovo; this repo only provides the shared contract layer.
+- Synthetic and public-redacted examples only in `publish`; never upload credentials, cookies, private DMs or raw customer data.
