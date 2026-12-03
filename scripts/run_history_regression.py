@@ -492,6 +492,8 @@ def grade_case(case_id: str, workspace: Path) -> dict:
 
 
 def discover_cases(cases_root: Path) -> list[Path]:
+    if not cases_root.is_dir():
+        return []
     return sorted(path for path in cases_root.iterdir()
                   if path.is_dir() and (path / "case.json").is_file()
                   and (path / "case.json").read_text(encoding="utf-8").find(

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.1 — 2026-12-03
+
+### Fixed
+
+- The v0.10.0 GitHub Release workflow failed because two new tests assumed the private `benchmarks-private/` tree exists. `run_history_regression.discover_cases` now returns an empty set for a missing root, and the scenario-map/history-guard tests skip when private fixtures are absent. 0.10.0 was never published; this patch is the published replacement.
+
+### Verification
+
+- 568 ovo-lab tests pass locally; the same suite passes without private fixtures (affected tests skip).
+- No product behavior changed from 0.10.0.
+
 ## 0.10.0 — 2026-12-03
 
 ### Added

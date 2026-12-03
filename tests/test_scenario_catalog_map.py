@@ -19,6 +19,8 @@ class ScenarioCatalogMapTest(unittest.TestCase):
             if spec["kind"] == "history_regression":
                 continue
             path = ROOT / spec["path"]
+            if not path.is_file():
+                continue
             data = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(catalog, data.get("catalog_key"), path)
             for scenario in data["scenarios"]:
@@ -29,7 +31,10 @@ class ScenarioCatalogMapTest(unittest.TestCase):
                     self.assertEqual(scenario["title"], row["title"])
 
     def test_every_history_case_declares_its_catalog_key(self):
-        for case_path in sorted((ROOT / "benchmarks-private" / "cases").glob("*CASE-701/case.json")):
+        cases_root = ROOT / "benchmarks-private" / "cases"
+        if not cases_root.is_dir():
+            self.skipTest("private history cases are not present in this checkout")
+        for case_path in sorted(cases_root.glob("*CASE-701/case.json")):
             case = json.loads(case_path.read_text(encoding="utf-8"))
             with self.subTest(case=case["case_id"]):
                 self.assertIn("catalog", case)

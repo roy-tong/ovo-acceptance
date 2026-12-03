@@ -40,6 +40,8 @@ class HistoryRegressionGuardTest(unittest.TestCase):
         self.assertEqual(summary["failed"], 1)
 
     def test_cli_unknown_case_exits_nonzero(self) -> None:
+        if not (ROOT / "benchmarks-private" / "cases").is_dir():
+            self.skipTest("private history cases are not present in this checkout")
         with tempfile.TemporaryDirectory() as tmp:
             done = subprocess.run(
                 [sys.executable, str(SCRIPT), "--out", tmp,
