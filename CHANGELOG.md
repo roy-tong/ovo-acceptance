@@ -22,6 +22,7 @@
 - **Verovo `verovo_healthcheck/console.py` 里 `_icon` 定义了两次**（同名同体，后一份覆盖前一份），删掉重复的一份。
 - **`case incidents` 不再因单条记录缺字段整份崩掉。** `render_incidents` 直接取 `resolution['unresolved']`，而 6 条记录（`I-20261129-01..05`、`I-X480-ACCOUNT-KEY-20261205`）只写了当前解法，于是整本事故全景 `KeyError`。改成 `.get()` 加默认值，缺段显示「（未单独记录）」；`tests/test_case_workspace.py` 新增 3 条回归（缺段、纯字符串 resolution、状态总览计数）。
 - **产品侧 `case` 入口同时认 `ovo-lab/` 与旧目录名 `ovo-acceptance/`。** 族级仓库改名后，Growovo（`mkt.py`）、Verovo（`healthcheck/cli.py`）、Askovo（`askovo.py`、`shared_capabilities.py`）和 Folovo（`knowledge.py`、`capability_log.py`）只找新名；`临时工作区/<agent>/` 里在改名前建的 4 套旧 checkout 上，`case` 会报"运行时未找到"。四处统一成同时认两个名字，新名优先。
+- **CI 覆盖单仓与家族标准目录。** `eval` 在四个产品目录都不存在时明确跳过家族源码扫描，部分检出仍报错；`family-ci` 将 Growovo / Verovo 放到它们真实的 `代码仓库/` 层级，避免跨仓契约测试因平铺 checkout 假红；排除规则按仓库相对路径计算，官网也进入版本一致性检查。
 - **三处共享层守卫不再静默跳过。** `Growovo/tests/test_native_case_entry.py`、`test_grow_delegation_contract.py` 与 `Verovo/healthcheck/tests/test_native_case_entry.py` 用旧目录名做 `skipUnless`，改名后条件恒假：13 + 2 个测试从未执行，套件仍报 OK。
 - **品牌术语表守卫重新生效。** `tests/test_brand_glossary_consistency.py` 指向已废弃的 `ai输出/`，整个文件 9 条断言被 `SkipTest` 吞掉。改到 `01-族级文档/`，并让比对忽略 Markdown 行内代码——族目录本身就叫 `01-商业项目/ovo family/`，README 引用它的真实路径不算"还在用旧族名"。
 - **三个构建脚本不再读 `ai输出/`**：`scripts/build_coverage_cases.py`、`build_real_requests.py`、`build_eval_benchmarks.py`。
