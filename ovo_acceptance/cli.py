@@ -305,7 +305,7 @@ def _cmd_experiment_dataset(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ovo-acceptance",
+        prog="ovo-lab",
         description="OVO 共同验收层：任务合同、执行轨迹、证据账本与验收结论")
     sub = parser.add_subparsers(dest="command", required=True)
 

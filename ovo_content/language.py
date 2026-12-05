@@ -14,6 +14,8 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, Iterable, List, Optional
 
+from ovo_acceptance.verdicts import aggregate
+
 POLICY = "business-language/1"
 
 #: Empty claims that usually survive because they sound professional.
@@ -271,7 +273,7 @@ def audit_text(text: str, profile: str = "business") -> Dict[str, Any]:
         "policy": POLICY,
         "profile": profile,
         "ok": not errors,
-        "verdict": "FAIL" if errors else ("PASS_WITH_WARNING" if warnings else "PASS"),
+        "verdict": aggregate(errors=len(errors), warnings=len(warnings)),
         "findings": findings,
         "counts": {"error": len(errors), "warning": len(warnings), "info": len(notes)},
         "body_chars": len(re.sub(r"\s", "", body)),

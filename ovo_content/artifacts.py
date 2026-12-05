@@ -11,10 +11,17 @@ import hashlib
 import json
 from typing import Any, Dict, List
 
+from ovo_acceptance.verdicts import CHECK_LEVEL
+
 from . import schema
 from .contracts import CONTENT_ARTIFACT_SCHEMA
 
-VERDICTS = ("PASS", "FAIL", "UNCHECKED", "INDETERMINATE", "EXPIRED")
+#: 单项检查的结论，不是家族汇总判决。名字按层分开：以前叫 VERDICTS，报错文案
+#: 还写「is not a family verdict」，于是它和七判决表互相冒充。
+CHECK_VERDICTS = CHECK_LEVEL
+
+#: 旧名保留，避免外部按属名导入时直接断掉。
+VERDICTS = CHECK_VERDICTS
 
 
 class ArtifactError(ValueError):
@@ -34,8 +41,10 @@ def validate_artifact(doc: Any) -> List[str]:
         if check_id in seen:
             errors.append("checks[%d].id %r is duplicated" % (index, check_id))
         seen.add(check_id)
-        if check.get("verdict") not in VERDICTS:
-            errors.append("checks[%d].verdict %r is not a family verdict" % (index, check.get("verdict")))
+        if check.get("verdict") not in CHECK_VERDICTS:
+            errors.append("checks[%d].verdict %r is not a check-level verdict "
+                          "(one of %s)" % (index, check.get("verdict"),
+                                           ", ".join(CHECK_VERDICTS)))
     if doc.get("status") == "draft_ready" and doc.get("delivery_state") == "published":
         errors.append("draft_ready must not claim delivery_state=published")
     return errors
@@ -55,7 +64,7 @@ def artifact_digest(doc: Dict[str, Any]) -> str:
 
 
 def summary(doc: Dict[str, Any]) -> Dict[str, Any]:
-    counts = {verdict: 0 for verdict in VERDICTS}
+    counts = {verdict: 0 for verdict in CHECK_VERDICTS}
     for check in doc.get("checks") or []:
         counts[check["verdict"]] = counts.get(check["verdict"], 0) + 1
     worst = "PASS"

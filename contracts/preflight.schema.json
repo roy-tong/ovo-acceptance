@@ -22,7 +22,7 @@
     "status": {
       "enum": [
         "PASS",
-        "PASS_WITH_WARNINGS",
+        "PASS_WITH_GAP",
         "FAIL"
       ]
     },

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "ovo.suite-integrity/1",
+  "title": "OVO family suite collection integrity",
+  "description": "Per-repository reconciliation between the test methods a module defines and the cases unittest actually collects. A pass means every defined test is collected exactly once; it says nothing about whether the assertions are meaningful.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "repos",
+    "boundary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ovo.suite-integrity/1"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repo",
+          "status"
+        ],
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIPPED"
+            ]
+          },
+          "defined": {
+            "type": "integer"
+          },
+          "collected": {
+            "type": "integer"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "boundary": {
+      "type": "string"
+    }
+  }
+}

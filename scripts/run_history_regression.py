@@ -31,7 +31,7 @@ ASKOVO_CLI = ASKOVO / "skills/askovo/scripts/askovo.py"
 GROWOVO = FAMILY / "Growovo/代码仓库/Growovo"
 FOLOVO = FAMILY / "Folovo"
 VEROVO = FAMILY / "Verovo/代码仓库/healthcheck"
-SUMMARY_ROOT = (FAMILY / "ai输出/ovo-真实任务资产库/runs")
+SUMMARY_ROOT = (FAMILY / "01-族级文档/ovo-真实任务资产库/runs")
 
 sys.path.insert(0, str(ROOT))
 from ovo_eval import graders  # noqa: E402
@@ -598,6 +598,7 @@ def main() -> int:
     finalize_summary(summary, registered_total=len(registered), missing=missing)
     write_json(out_root / "summary.json", summary)
     print(json.dumps({"summary": str(out_root / "summary.json"),
+                      "status": "passed" if summary["ok"] else "failed",
                       "passed": summary["passed"], "failed": summary["failed"],
                       "total": summary["total"], "ok": summary["ok"],
                       "missing": summary["missing_case_ids"],

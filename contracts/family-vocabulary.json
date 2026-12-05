@@ -1,6 +1,6 @@
 {
   "schema": "ovo.family-vocabulary/1",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-04",
   "note": "Declared mapping, not a runtime replacement. Product-internal states stay canonical; this file tells a family reviewer how to read them without inventing a second truth.",
   "product_identifiers": {
     "askovo": {
@@ -130,7 +130,12 @@
         "external_review": "BLOCKED"
       }
     },
-    "note": "UNPROVEN (not accepted), UNPROVABLE (evidence seen but undecidable), UNCHECKED (not inspected) and INDETERMINATE (inspected but undecidable) all map to the family UNPROVEN bucket; they are not interchangeable in the source product."
+    "note": "UNPROVEN (not accepted), UNPROVABLE (evidence seen but undecidable), UNCHECKED (not inspected) and INDETERMINATE (inspected but undecidable) all map to the family UNPROVEN bucket; they are not interchangeable in the source product.",
+    "two_layers": {
+      "canonical": "聚合判决只有 canonical 这七个；内容审查、策略体检、preflight 的汇总结论都用它们。",
+      "check_level": "单项检查另有五个词（sources.proof 的键）：PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED。UNCHECKED 与 INDETERMINATE 不是七判决，它们存在的意义是「没测」不能读成「通过」；跨到家族表时按 sources.proof 翻译。",
+      "rule": "aggregate(errors, unchecked, warnings)：有 error 判 FAIL，有未测判 UNCHECKED，有提示判 PASS_WITH_GAP，都没有才 PASS。唯一实现是 ovo_acceptance/verdicts.py，守卫是 tests/test_verdict_vocabulary.py。"
+    }
   },
   "evidence": {
     "sources": {

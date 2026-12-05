@@ -73,6 +73,9 @@ def main() -> int:
     steps = []
     steps.append(run_step("ovo-lab-tests",
                           [sys.executable, "-m", "unittest", "discover", "-s", "tests"], ROOT))
+    steps.append(run_step("suite-integrity",
+                          [sys.executable, "scripts/suite_integrity.py", "--only",
+                           "ovo-lab" if args.quick else ""], ROOT))
     steps.append(run_step("eval-validate", [sys.executable, "-m", "ovo_eval", "validate"], ROOT))
     steps.append(run_step("eval-audit", [sys.executable, "-m", "ovo_eval", "audit"], ROOT))
     steps.append(run_step("eval-selftest", [sys.executable, "-m", "ovo_eval", "selftest"], ROOT))

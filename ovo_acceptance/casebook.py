@@ -550,15 +550,17 @@ def render_incidents(incidents):
         resolution = row.get("resolution")
         if not isinstance(resolution, dict):
             resolution = {"then": "", "current": str(resolution or ""), "unresolved": ""}
+        # 已固化的条目常常只写当前解法，没有「未解决」一段；缺字段是正常状态，
+        # 不是错误——按空处理，不为此 KeyError。
         lines.extend([
             f"## {row['incident_id']}｜{row['title']}",
             "",
             f"- 状态：{row['status']}；关联案例：`{row['case_id']}`",
             f"- 症状：{row['symptom']}",
             f"- 根因：{row['root_cause']}",
-            f"- 当时解决：{resolution['then'] or '（未单独记录）'}",
-            f"- 当前证据：{resolution['current']}",
-            f"- 未解决/边界：{resolution['unresolved'] or '（未单独记录）'}",
+            f"- 当时解决：{resolution.get('then') or '（未单独记录）'}",
+            f"- 当前证据：{resolution.get('current') or '（未单独记录）'}",
+            f"- 未解决/边界：{resolution.get('unresolved') or '（未单独记录）'}",
             f"- 下一步：{row.get('next_action') or '保持现有边界并持续复核'}",
             "- 来源会话：" + "、".join(f"{session['host']}:{session['id']}" for session in row["source_sessions"]),
             "",
@@ -637,6 +639,11 @@ def validate_cases(cases, *, root, check_paths=True, require_scene_case=False):
         replay = case.get("replay") or {}
         if replay.get("mode") not in REPLAY_MODES:
             errors.append(f"{label}: invalid replay mode")
+        fields_by_mode = {"growovo_retro": ("facts", "scan_path"), "askovo_study": ("study_path",),
+                          "growovo_reply_case": ("accounts", "messages")}
+        for field in fields_by_mode.get(replay.get("mode"), ()):
+            if not replay.get(field):
+                errors.append(f"{label}: missing replay.{field}")
         if replay.get("mode") == "golden_script":
             if check_paths and not _resolve(root, replay.get("script", "")).is_file():
                 errors.append(f"{label}: missing golden replay script {replay.get('script')}")
@@ -955,7 +962,12 @@ def verify_cases(cases, *, root, run_root):
         if case["replay"]["mode"] in {"manual_only", "not_ready"}:
             result = {"case_id": case["case_id"], "status": "blocked", "verification_type": "none", "problems": [case["replay"].get("reason") or "case is not replayable"]}
         else:
-            result = replay_case(cases, case["case_id"], root=root, run_root=run_dir)
+            try:
+                result = replay_case(cases, case["case_id"], root=root, run_root=run_dir)
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                result = {"case_id": case["case_id"], "status": "failed",
+                          "verification_type": "replay_error",
+                          "problems": [f"{type(exc).__name__}: {exc}"]}
             if result["status"] == "passed" and result.get("verification_type") == "task_rerun" and result.get("workspace"):
                 result["pruned_derived_copies"] = prune_replay_workspace(result["workspace"])
                 (run_dir / case["case_id"] / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -984,7 +996,7 @@ def _run_root(args, registry):
 
 
 def _default_registry() -> Path:
-    relative = Path("ai输出/ovo-真实任务资产库/registry/cases.jsonl")
+    relative = Path("01-族级文档/ovo-真实任务资产库/registry/cases.jsonl")
     source = Path(__file__).resolve()
     for ancestor in source.parents:
         candidate = ancestor / relative

@@ -17,6 +17,8 @@ import math
 import re
 from typing import Any, Dict, Iterable, List, Optional
 
+from ovo_acceptance.verdicts import aggregate
+
 POLICY = "content-boundary/1"
 
 #: A boundary block is a heading plus at most four lines. Longer than this is
@@ -190,7 +192,7 @@ def audit_text(text: str) -> Dict[str, Any]:
     return {
         "policy": POLICY,
         "ok": not errors,
-        "verdict": "FAIL" if errors else ("PASS_WITH_WARNING" if warnings else "PASS"),
+        "verdict": aggregate(errors=len(errors), warnings=len(warnings)),
         "findings": findings,
         "counts": {"error": len(errors), "warning": len(warnings)},
         "block": block,
