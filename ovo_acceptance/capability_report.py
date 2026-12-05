@@ -122,7 +122,7 @@ def main(argv: List[str] | None = None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(
-        prog="ovo-acceptance usage",
+        prog="ovo-lab usage",
         description="共享能力接线率：读 ovo.capability-usage/1 记录，给出成功率区间")
     parser.add_argument("paths", nargs="+", help="JSONL 记录文件或目录（读目录下所有 *.jsonl）")
     parser.add_argument("--json", action="store_true")

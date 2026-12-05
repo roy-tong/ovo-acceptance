@@ -57,7 +57,7 @@ class DistributionTests(unittest.TestCase):
             content = subprocess.run([str(python), "-m", "ovo_content", "platforms", "validate"],
                                      cwd=workspace, env=env, text=True, capture_output=True)
             self.assertEqual(0, content.returncode, content.stderr + content.stdout)
-            executable = root / "venv/bin/ovo-acceptance"
+            executable = root / "venv/bin/ovo-lab"
             validated = subprocess.run([str(executable), "case", "validate"], cwd=workspace, env=env,
                                        text=True, capture_output=True)
             self.assertEqual(0, validated.returncode, validated.stderr + validated.stdout)

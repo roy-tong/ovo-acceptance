@@ -36,6 +36,9 @@ def page(index: int, **overrides):
         "text_chars": 180,
         "notes": "讲这一页",
         "covers": ["A1"],
+        "label": str(index),
+        "blocks": [{"role": "text", "text": "正文", "font": 20,
+                    "rect": {"x": 0.06, "y": 0.12, "w": 0.86, "h": 0.72}}],
     }
     body.update(overrides)
     return body
@@ -72,10 +75,32 @@ class DocumentContractTest(unittest.TestCase):
         self.assertTrue(any("role" in error for error in errors), errors)
         self.assertTrue(any("duplicated" in error for error in errors), errors)
 
-    def test_a_clean_deck_passes(self):
-        result = deck.review(document())
+    def test_a_deck_without_findings_passes(self):
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover", text_chars=60,
+                 title="企业开始按结果采购专业劳动",
+                 claim="三个行业把验收标准写成了结果"),
+            page(2, title="采购标准已经从工具转向结果",
+                 claim="三家客户把付款条件改成按交付结果结算"),
+            page(3, title="先做一次付费试点，再谈年度合同",
+                 claim="付费试点能在四周内暴露交付缺口"),
+        ]))
+        self.assertEqual([], result["findings"])
         self.assertTrue(result["ok"], result["findings"])
         self.assertEqual("PASS", result["verdict"])
+
+    def test_a_deck_with_remarks_passes_with_gap(self):
+        """有提示、但每一条都测到了：PASS_WITH_GAP。
+
+        `document()` 这份「基本稿」带 3 条提示（两页标题只有主题词、两页论点
+        重复）。以前它报 PASS——同一份 deck 里的 `title_is_topic` 在 language
+        检查下算 warning，汇总判决却算通过，于是「标题只有主题词」的稿子一路
+        绿灯。判决词统一之后，有提示就是 PASS_WITH_GAP，`ok` 仍为真。
+        """
+        result = deck.review(document())
+        self.assertEqual(3, result["counts"]["warning"], result["findings"])
+        self.assertTrue(result["ok"], result["findings"])
+        self.assertEqual("PASS_WITH_GAP", result["verdict"])
 
 
 class ClaimCountTest(unittest.TestCase):
@@ -271,9 +296,9 @@ class MeasuredLayoutTest(unittest.TestCase):
         self.assertIn("type_floor", result["unchecked"])
         self.assertIn("geometry", result["unchecked"])
 
-    def test_creative_with_measurements_can_pass(self):
+    def test_creative_with_measurements_is_judged_not_unchecked(self):
         result = deck.review(self.creative_doc())
-        self.assertEqual("PASS", result["verdict"], result["findings"])
+        self.assertNotEqual("UNCHECKED", result["verdict"], result["findings"])
         self.assertTrue(result["dimensions"]["geometry"])
         self.assertTrue(result["dimensions"]["type_floor"])
 
@@ -499,3 +524,246 @@ class DeckDiffTest(unittest.TestCase):
         self.assertEqual([{"page": 4, "title": "新增融资页"}], diff["added"])
         self.assertEqual(2, diff["changed"][0]["page"])
         self.assertIn("claim", diff["changed"][0]["fields"])
+
+
+class PageContractTest(unittest.TestCase):
+    """读者会报的三句话：第几页、字压住了、这个数字什么意思。
+
+    机器必须能用同一套话复述，否则每次返工都靠人重新对页码、重新指位置。
+    """
+
+    def doc(self, pages, **overrides):
+        body = {
+            "schema": deck.SCHEMA,
+            "canvas": {"width": 1600, "height": 900},
+            "type_scale": {"body": 20, "title": 44},
+            "pages": pages,
+        }
+        body.update(overrides)
+        return body
+
+    @staticmethod
+    def block(text, rect, font=20, role="text", **extra):
+        row = {"role": role, "text": text, "font": font, "rect": rect}
+        row.update(extra)
+        return row
+
+    def test_stacked_text_blocks_are_an_error_and_cite_the_printed_label(self):
+        pages = [page(4, label="03", blocks=[
+            self.block("左侧正文段落", {"x": 0.05, "y": 0.60, "w": 0.40, "h": 0.12}),
+            self.block("页脚上方说明", {"x": 0.05, "y": 0.64, "w": 0.40, "h": 0.10}),
+        ])]
+        result = deck.review(self.doc(pages))
+        item = [row for row in result["findings"] if row["code"] == "text_collision"]
+        self.assertEqual(1, len(item), result["findings"])
+        self.assertEqual("03", item[0]["page_label"])
+        self.assertEqual(4, item[0]["page"])
+        self.assertIn("左侧正文段落", item[0]["detail"])
+        self.assertFalse(result["ok"])
+
+    def test_a_nested_box_is_not_a_collision(self):
+        pages = [page(1, blocks=[
+            self.block("外层卡片文字", {"x": 0.05, "y": 0.10, "w": 0.50, "h": 0.30}),
+            dict(self.block("内层数字", {"x": 0.07, "y": 0.12, "w": 0.30, "h": 0.10}), parent=0),
+        ])]
+        result = deck.review(self.doc(pages))
+        self.assertFalse([row for row in result["findings"]
+                          if row["code"] == "text_collision"], result["findings"])
+
+    def test_text_under_the_footer_is_an_error(self):
+        pages = [page(1, blocks=[
+            self.block("最后一行正文", {"x": 0.06, "y": 0.84, "w": 0.70, "h": 0.10}),
+            self.block("OVO LAB / INTELLIGENCE INTO WORK",
+                       {"x": 0.06, "y": 0.90, "w": 0.40, "h": 0.06}, role="footer"),
+        ])]
+        result = deck.review(self.doc(pages))
+        self.assertTrue([row for row in result["findings"]
+                         if row["code"] == "chrome_overlap"], result["findings"])
+
+    def test_display_number_without_a_metric_is_an_error(self):
+        pages = [page(2, label="02", body_font_px=20, blocks=[
+            self.block("5,000万次", {"x": 0.10, "y": 0.30, "w": 0.30, "h": 0.12}, font=64),
+        ])]
+        result = deck.review(self.doc(pages))
+        item = [row for row in result["findings"] if row["code"] == "number_unexplained"]
+        self.assertEqual(1, len(item), result["findings"])
+        self.assertEqual("02", item[0]["page_label"])
+        self.assertIn("5,000万次", item[0]["detail"])
+
+    def test_a_metric_that_names_the_number_and_scope_passes(self):
+        pages = [page(2, body_font_px=20, blocks=[
+            self.block("5,000万次", {"x": 0.10, "y": 0.30, "w": 0.30, "h": 0.12}, font=64),
+        ], metrics=[{"value": "5000", "unit": "万次",
+                     "label": "Agent 发起的调用",
+                     "scope": "Upwork MCP，2026 年累计",
+                     "source": "Upwork 2026Q3 财报"}])]
+        result = deck.review(self.doc(pages))
+        self.assertFalse([row for row in result["findings"]
+                          if row["code"] == "number_unexplained"], result["findings"])
+        self.assertFalse([row for row in result["findings"]
+                          if row["code"] == "metric_incomplete"], result["findings"])
+
+    def test_a_metric_without_scope_is_incomplete(self):
+        pages = [page(2, metrics=[{"value": "98", "label": "关注 AI 支出的团队",
+                                   "scope": "", "source": "FinOps 调查"}])]
+        result = deck.review(self.doc(pages))
+        item = [row for row in result["findings"] if row["code"] == "metric_incomplete"]
+        self.assertEqual(1, len(item), result["findings"])
+        self.assertIn("scope", item[0]["missing"])
+
+    def test_creative_without_measured_boxes_is_unchecked(self):
+        result = deck.review({
+            "schema": deck.SCHEMA, "mode": "creative",
+            "canvas": {"width": 1600, "height": 900},
+            "type_scale": {"body": 20, "title": 44},
+            "pages": [{"index": 1, "role": "argument", "title": "页",
+                       "text_chars": 180, "body_font_px": 20,
+                       "geometry": {"x": 0.05, "y": 0.1, "w": 0.9, "h": 0.8}}],
+        })
+        self.assertEqual("UNCHECKED", result["verdict"])
+        self.assertIn("collisions", result["unchecked"])
+
+    def test_partial_page_labels_are_a_warning(self):
+        result = deck.review(self.doc([
+            page(1, label="01"), page(2, label="")]))
+        self.assertTrue([row for row in result["findings"]
+                         if row["code"] == "label_partial"], result["findings"])
+
+    def test_diff_reports_the_printed_label(self):
+        old = {"pages": [{"index": 1, "label": "01", "title": "封面"}]}
+        new = {"pages": [{"index": 1, "label": "01", "title": "封面"},
+                         {"index": 2, "label": "02", "title": "市场"}]}
+        diff = deck.diff_documents(old, new)
+        self.assertEqual([{"page": 2, "title": "市场", "label": "02"}], diff["added"])
+
+    def test_a_big_year_or_page_label_is_not_an_unexplained_metric(self):
+        pages = [page(1, label="07", body_font_px=20, blocks=[
+            self.block("2026", {"x": 0.10, "y": 0.20, "w": 0.20, "h": 0.10}, font=64),
+            self.block("07", {"x": 0.90, "y": 0.90, "w": 0.05, "h": 0.04}, font=48),
+        ])]
+        result = deck.review(self.doc(pages))
+        self.assertFalse([row for row in result["findings"]
+                          if row["code"] == "number_unexplained"], result["findings"])
+
+
+class RevisionLedgerTest(unittest.TestCase):
+    """返工要被记账：同一条问题保持同一身份，新出现的问题算回归。
+
+    2026-12-03 的 BP 会话里，41 页"逐页通过"后仍有 11 页压字；重排第一轮
+    又压出 3 处新问题，第二、三轮才收敛。只报数量，看不出"修好两个、压坏三个"。
+    """
+
+    def doc(self, blocks, **overrides):
+        body = {
+            "schema": deck.SCHEMA, "mode": "creative",
+            "canvas": {"width": 1600, "height": 900},
+            "type_scale": {"body": 20, "title": 44},
+            "pages": [page(1, label="03", body_font_px=20, blocks=blocks,
+                           geometry={"x": 0.05, "y": 0.1, "w": 0.9, "h": 0.8})],
+        }
+        body.update(overrides)
+        return body
+
+    @staticmethod
+    def stacked(second_top):
+        return [
+            {"role": "text", "text": "左侧正文段落", "font": 20,
+             "rect": {"x": 0.05, "y": 0.60, "w": 0.40, "h": 0.12}},
+            {"role": "text", "text": "叠上来的说明", "font": 20,
+             "rect": {"x": 0.05, "y": second_top, "w": 0.40, "h": 0.10}},
+        ]
+
+    def test_same_defect_keeps_its_id_when_the_measurement_moves(self):
+        first = deck.review(self.doc(self.stacked(0.66)))
+        second = deck.review(self.doc(self.stacked(0.64)))
+        left = {row["id"] for row in first["findings"] if row["code"] == "text_collision"}
+        right = {row["id"] for row in second["findings"] if row["code"] == "text_collision"}
+        self.assertEqual(left, right, (left, right))
+
+    def test_every_error_must_be_fixed_or_named(self):
+        blocks = self.stacked(0.64) + [
+            {"role": "text", "text": "98%", "font": 64,
+             "rect": {"x": 0.62, "y": 0.20, "w": 0.20, "h": 0.10}}]
+        result = deck.review(self.doc(blocks))
+        errors = [row for row in result["findings"] if row["severity"] == "error"]
+        self.assertGreaterEqual(len(errors), 1)
+        partial = deck.discharge(result["findings"], [
+            {"id": errors[0]["id"], "reason": "这一处是设计稿的叠层说明"}])
+        self.assertFalse(partial["ok"])
+        self.assertEqual(len(errors) - 1, partial["counts"]["outstanding"])
+        full = deck.discharge(result["findings"], [
+            {"id": row["id"], "reason": "设计稿的叠层说明"} for row in errors])
+        self.assertTrue(full["ok"])
+        self.assertEqual(len(errors), full["counts"]["waived"])
+
+    def test_two_revisions_report_regressions_not_just_counts(self):
+        old = {"schema": deck.SCHEMA, "verdict": "FAIL", "findings": [
+            {"id": "a", "code": "text_collision", "severity": "error", "detail": "旧问题"},
+            {"id": "b", "code": "footer_overlap", "severity": "error", "detail": "仍在"},
+        ]}
+        new = {"schema": deck.SCHEMA, "verdict": "FAIL", "findings": [
+            {"id": "b", "code": "footer_overlap", "severity": "error", "detail": "仍在"},
+            {"id": "c", "code": "chrome_overlap", "severity": "error", "detail": "新压字"},
+        ]}
+        result = deck.diff_reviews(old, new)
+        self.assertEqual(1, result["counts"]["resolved"])
+        self.assertEqual(1, result["counts"]["new_errors"])
+        self.assertEqual(["a"], [row["id"] for row in result["resolved"]])
+        self.assertEqual(["c"], [row["id"] for row in result["regressions"]])
+
+    def test_adjacent_pages_arguing_the_same_thing_get_merged(self):
+        same = "企业按可验收的项目范围采购专业工作，不再按人头估算工时"
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover"),
+            page(2, title="采购单位从岗位转向项目", claim=same),
+            page(3, title="采购单位从岗位转向项目", claim=same),
+        ]))
+        self.assertTrue([row for row in result["findings"]
+                         if row["code"] == "argument_repeated"], result["findings"])
+
+    def test_a_merged_page_is_reported_as_moved_not_deleted(self):
+        old = {"pages": [
+            {"index": 10, "title": "做什么与不做什么"},
+            {"index": 11, "title": "有预算与可服务市场"},
+            {"index": 12, "title": "数据资产"},
+        ]}
+        new = {"pages": [
+            {"index": 9, "title": "做什么与不做什么"},
+            {"index": 10, "title": "有预算与可服务市场"},
+            {"index": 11, "title": "数据资产"},
+        ]}
+        diff = deck.diff_documents(old, new)
+        self.assertEqual([], diff["removed"])
+        self.assertEqual([], diff["added"])
+        self.assertEqual(3, diff["counts"]["moved"])
+        self.assertEqual({"from": 12, "to": 11, "title": "数据资产"}, diff["moved"][2])
+
+    def test_a_numeric_claim_without_evidence_is_an_error(self):
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover"),
+            page(2, claim="复杂交付占比提升 30%", covers=[]),
+            page(3, claim="客户开始按项目范围采购", covers=[]),
+        ]))
+        item = [row for row in result["findings"] if row["code"] == "claim_uncited"]
+        self.assertEqual(1, len(item), result["findings"])
+        self.assertEqual("error", item[0]["severity"])
+        self.assertFalse(result["ok"])
+
+    def test_a_trend_claim_without_evidence_is_a_warning(self):
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover"),
+            page(2, claim="需求正在向复杂交付集中", covers=[]),
+            page(3, claim="客户开始按项目范围采购", covers=[]),
+        ]))
+        item = [row for row in result["findings"] if row["code"] == "claim_uncited"]
+        self.assertEqual(1, len(item), result["findings"])
+        self.assertEqual("warning", item[0]["severity"])
+
+    def test_citing_evidence_clears_the_claim_check(self):
+        result = deck.review(document(pages=[
+            page(1, role="cover", component="brand.cover"),
+            page(2, claim="复杂交付占比提升 30%", covers=["A1"]),
+            page(3, claim="需求正在向复杂交付集中", covers=["A1"]),
+        ]))
+        self.assertFalse([row for row in result["findings"]
+                          if row["code"] == "claim_uncited"], result["findings"])

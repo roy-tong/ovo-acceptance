@@ -109,7 +109,7 @@ def main() -> int:
     payload = {
         "schema": "ovo.preflight/1",
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-        "status": "FAIL" if failures else ("PASS_WITH_WARNINGS" if warnings else "PASS"),
+        "status": "FAIL" if failures else ("PASS_WITH_GAP" if warnings else "PASS"),
         "checks": checks,
         "boundary": "只检查本机依赖与路径；不证明账号授权、平台许可、外部服务或真实任务可用。",
     }

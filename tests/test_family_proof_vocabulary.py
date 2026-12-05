@@ -21,7 +21,7 @@ Verovo 是 healthcheck + buyer-ledger 两个包），**运行时不能 import �
    读 `proof_status` 时读到的是自己不认识的值。
 4. 上面这些提取都不允许"什么都没提到"就算通过：形状变了要吵，不能静默跳过。
 
-产品目录不存在时（`ovo-acceptance` 被单独取出来用，或将来独立成协议仓库）
+产品目录不存在时（`ovo-lab` 被单独取出来用，或将来独立成协议仓库）
 整个测试跳过；产品目录在、文件却不在，算失败——那是改名或者挪走，不该被
 当成"这里没有产品"。
 """
@@ -138,19 +138,19 @@ class SchemaConstantsTest(unittest.TestCase):
 
     def test_the_family_is_assembled(self):
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         self.assertTrue(FAMILY.is_dir())
 
     def test_every_product_source_is_present(self):
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         for name, base, relative, _aggregates in self.products:
             self.assertTrue((base / relative).is_file(),
                             "%s 的 %s 不见了（改名或挪走？）" % (name, relative))
 
     def test_every_product_declares_the_family_schema_uris(self):
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         for name, base, relative, _aggregates in self.products:
             declared = _module_constants(_parse(base / relative))
             for constant, expected in SCHEMA_CONSTANTS.items():
@@ -161,7 +161,7 @@ class SchemaConstantsTest(unittest.TestCase):
     def test_schema_uris_appear_only_at_the_constant_declaration(self):
         """再写裸字面量就会在这里报出来——那时改族级契约又要靠 grep。"""
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         for name, base, relative, _aggregates in self.products:
             tree = _parse(base / relative)
             for uri in SCHEMA_CONSTANTS.values():
@@ -173,7 +173,7 @@ class SchemaConstantsTest(unittest.TestCase):
 
     def test_every_product_uses_the_family_status_vocabulary(self):
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         self.assertEqual(("PASS", "FAIL", "UNCHECKED", "INDETERMINATE", "EXPIRED"),
                          tuple(proof.STATUSES))
         for name, base, relative, aggregates in self.products:
@@ -196,7 +196,7 @@ class AggregateStatusTest(unittest.TestCase):
 
     def test_no_product_aggregates_into_a_status_outside_the_family(self):
         if not self.products:
-            self.skipTest("ovo-acceptance 单独使用，兄弟产品目录不在")
+            self.skipTest("ovo-lab 单独使用，兄弟产品目录不在")
         for name, base, relative, _aggregates in self.products:
             values = _status_returns(_parse(base / relative))
             self.assertIsNotNone(values, "%s 里找不到 `_status()`，形状变了？" % name)

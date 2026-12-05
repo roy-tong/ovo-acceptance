@@ -550,15 +550,17 @@ def render_incidents(incidents):
         resolution = row.get("resolution")
         if not isinstance(resolution, dict):
             resolution = {"then": "", "current": str(resolution or ""), "unresolved": ""}
+        # 已固化的条目常常只写当前解法，没有「未解决」一段；缺字段是正常状态，
+        # 不是错误——按空处理，不为此 KeyError。
         lines.extend([
             f"## {row['incident_id']}｜{row['title']}",
             "",
             f"- 状态：{row['status']}；关联案例：`{row['case_id']}`",
             f"- 症状：{row['symptom']}",
             f"- 根因：{row['root_cause']}",
-            f"- 当时解决：{resolution['then'] or '（未单独记录）'}",
-            f"- 当前证据：{resolution['current']}",
-            f"- 未解决/边界：{resolution['unresolved'] or '（未单独记录）'}",
+            f"- 当时解决：{resolution.get('then') or '（未单独记录）'}",
+            f"- 当前证据：{resolution.get('current') or '（未单独记录）'}",
+            f"- 未解决/边界：{resolution.get('unresolved') or '（未单独记录）'}",
             f"- 下一步：{row.get('next_action') or '保持现有边界并持续复核'}",
             "- 来源会话：" + "、".join(f"{session['host']}:{session['id']}" for session in row["source_sessions"]),
             "",
@@ -984,7 +986,7 @@ def _run_root(args, registry):
 
 
 def _default_registry() -> Path:
-    relative = Path("ai输出/ovo-真实任务资产库/registry/cases.jsonl")
+    relative = Path("01-族级文档/ovo-真实任务资产库/registry/cases.jsonl")
     source = Path(__file__).resolve()
     for ancestor in source.parents:
         candidate = ancestor / relative

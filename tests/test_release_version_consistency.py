@@ -14,7 +14,7 @@
   `data-copy` 复制串、`website/versions.json`、`website/agent-tools.json`。
 
 `90-历史版本/`、`临时工作区/`、`archive/`、`runs/` 里的旧 pin 是历史记录，不参与。
-族工作区不在时跳过（`ovo-acceptance` 可以单独取用）。
+族工作区不在时跳过（`ovo-lab` 可以单独取用）。
 """
 from __future__ import annotations
 

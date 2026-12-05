@@ -8,7 +8,7 @@ OVO Lab 的开源交付验收层：把一次 Agent 任务整理成可携带的 P
 - 不是什么：不证明业务结果或因果，不替代专业签署，也不替代各产品自己的状态机。
 - 仓库：https://github.com/roy-tong/ovo-lab
 - 官网：https://roy-tong.github.io/ovo/ovo-lab/
-- 安装：`pip install ovo-lab`（PyPI 当前 0.10.1；CLI 名仍为 `ovo-lab`）
+- 安装：`pip install ovo-lab`（PyPI 当前 0.11.0；CLI 名仍为 `ovo-lab`）
 - 状态：实验（experimental）；外部采用与业务结果尚未验证。
 
 ## 五分钟第一次运行
@@ -41,7 +41,7 @@ python3 -m ovo_acceptance bundle examples/unproven-bundle.json
 | `knowledge/` | 数据包：`platforms/`（X / 小红书 / 公众号）与 `research/`（Askovo owner） |
 | `verifier-rs/` | 验收层的 Rust + WASM 实现：`ovo-verify` 单文件 CLI 与浏览器端 `.wasm`，对 Python 版逐字节一致（472 条一致性向量） |
 
-旧路径 `ovo-acceptance/` 保留为兼容符号链接；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-lab` 包，不依赖内容层。
+旧路径的 `ovo-acceptance/` 兼容符号链接已清理，仓库只叫 `ovo-lab/`；GitHub 仓库已改名为 `roy-tong/ovo-lab`，旧 URL 由平台重定向。产品仍可只安装 `ovo-lab` 包，不依赖内容层。产品侧的 `case` 入口同时认 `ovo-lab/` 与旧目录名，旧 checkout 不会因此报"运行时未找到"。
 
 > **发布注意**：分发名已改为 `ovo-lab`。tag 会先跑完整测试并创建 GitHub Release；PyPI 发布默认关闭，需先在 PyPI 创建 `ovo-lab` 项目、配置 trusted publisher，再把仓库变量 `PUBLISH_PYPI` 设为 `true`。旧的 `ovo-acceptance` 分发停在 0.3.x，不自动升级。`ovo-lab` CLI 与 `ovo_acceptance` 包名保持不变。
 
@@ -474,6 +474,14 @@ wheel 包含校验器和合同，不复制整个家族证据库。自定义注�
 | `INVALID` | 文档本身不合契约，先修文档再谈验收 |
 
 `ok` 只在无错误且结论为 `PASS` / `PASS_WITH_GAP` 时为真。`PASS_WITH_GAP` 不能被当成完整通过。
+
+### 两层判决词
+
+聚合判决只有七个：`PASS`、`PASS_WITH_GAP`、`FAIL`、`BLOCKED`、`UNPROVEN`、`EXPIRED`、`NOT_APPLICABLE`。`INVALID` 不在其中——它只说「文档本身不合契约，先修文档」。内容审查（boundary / language / tables / deck）、`mkt cycle policy --lint` 和 `preflight` 的汇总结论都落在这七个里。
+
+单项检查另有五个词：`PASS`、`FAIL`、`UNCHECKED`、`INDETERMINATE`、`EXPIRED`。`UNCHECKED`（没查）和 `INDETERMINATE`（查了判不了）不进七判决，跨到家族表时按 `verdicts.sources.proof` 翻成 `UNPROVEN`——「没测」不能读成「通过」。
+
+汇总结论由 `ovo_acceptance/verdicts.py` 的 `aggregate()` 统一给出：有 error 判 `FAIL`，有未测判 `UNCHECKED`，有提示判 `PASS_WITH_GAP`，都没有才 `PASS`。`tests/test_verdict_vocabulary.py` 逐字比对契约文件、跑一遍四个审查的实际输出，并扫描五个仓库的源码，禁止旧拼法回流。
 
 ## 与三个产品的接口
 

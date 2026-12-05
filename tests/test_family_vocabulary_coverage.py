@@ -13,7 +13,7 @@
   `CONTEXT_CLAIM_STATUSES`）的模块级常量，都必须已经登记。没有这一半，
   新增第 9 套词表时这张表会安静地过期。
 
-产品源码不在时（`ovo-acceptance` 单独取用）跳过；根目录在、文件却不在，算失败。
+产品源码不在时（`ovo-lab` 单独取用）跳过；根目录在、文件却不在，算失败。
 """
 from __future__ import annotations
 
@@ -132,7 +132,7 @@ class DeclaredEntriesMatchSourceTest(unittest.TestCase):
 
     def setUp(self):
         if not self.present:
-            self.skipTest("ovo-acceptance 单独取用，产品目录不在")
+            self.skipTest("ovo-lab 单独取用，产品目录不在")
 
     def test_the_registry_itself_is_structurally_sound(self):
         self.assertEqual([], vocabulary.validate_vocabulary(self.doc))
@@ -175,7 +175,7 @@ class NewVocabularyMustBeRegisteredTest(unittest.TestCase):
 
     def setUp(self):
         if not self.present:
-            self.skipTest("ovo-acceptance 单独取用，产品目录不在")
+            self.skipTest("ovo-lab 单独取用，产品目录不在")
 
     def _registered(self, product: str, relative: str, symbol: str) -> bool:
         for entry in self.entries.values():
@@ -187,10 +187,15 @@ class NewVocabularyMustBeRegisteredTest(unittest.TestCase):
 
     def test_judgement_like_constants_are_all_registered(self):
         unregistered = []
+        present = 0
         for product, root in self.roots.items():
             if not root.is_dir():
                 continue
-            for path in _product_sources(root):
+            present += 1
+            sources = list(_product_sources(root))
+            # 目录在、源码却扫不到，说明根路径写错了；这时继续跑只会安静地通过。
+            self.assertTrue(sources, "%s 目录在，但没扫到任何源码：%s" % (product, root))
+            for path in sources:
                 relative = str(path.relative_to(root))
                 try:
                     constants = _module_string_constants(_source(path))
@@ -201,6 +206,8 @@ class NewVocabularyMustBeRegisteredTest(unittest.TestCase):
                         continue
                     if not self._registered(product, relative, symbol):
                         unregistered.append("%s:%s" % (relative, symbol))
+        if present == 0:
+            self.skipTest("产品仓库不在，跨产品词表不可达")
         self.assertEqual([], sorted(unregistered),
                          "这些判定类常量没有登记进 local_vocabularies：%r" % (sorted(unregistered),))
 

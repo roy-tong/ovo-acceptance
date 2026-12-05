@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.11.0 — 2026-12-05
+
+### Added
+
+- **家族级「用例收集完整性」守卫。** 新增 `scripts/suite_integrity.py`，并接进 `family_ci.py` 的第一步：对七个测试根目录（ovo-lab / Askovo / Growovo / Verovo healthcheck / buyer-ledger / Verovo lab / Folovo）逐个比对「模块里定义的 `def test_` 数」与「unittest 实际收集到的用例数」，同时报同一作用域内的重名类/函数和模块级 `load_tests` / `setUpModule` / `tearDownModule`。每个仓库在独立进程里扫描，否则五个仓库同名同包名的 `tests.*` 会在 `sys.modules` 里互相顶替，对账结果不可信。`tests/test_suite_integrity_guard.py` 用合成的坏仓库验守卫本身会变红；`contracts/suite-integrity.schema.json` 登记 `ovo.suite-integrity/1`。
+
+### Changed
+
+- **家族判决词收敛成两层，只有一个实现。** 聚合判决只用七个（`PASS / PASS_WITH_GAP / FAIL / BLOCKED / UNPROVEN / EXPIRED / NOT_APPLICABLE`），单项检查另有五个（`PASS / FAIL / UNCHECKED / INDETERMINATE / EXPIRED`），跨层按 `sources.proof` 翻译。此前 `ovo_content` 的 boundary / language / tables / deck 写 `PASS_WITH_WARNING`，`scripts/preflight.py` 与 Growovo `core/policy_lint.py` 写 `PASS_WITH_WARNINGS`，`ovo_content/artifacts.py` 又把检查级词表标成"家族判决"——三种拼法里两种不在七判决内，消费者按 `verdict` 分支会踩空。
+  - 新增 `ovo_acceptance/verdicts.py`：`CANONICAL`、`CHECK_LEVEL`、`CHECK_TO_CANONICAL`、`aggregate()`、`is_pass()`、`to_canonical()`。
+  - `boundary.check` / `language.check` / `tables.check` / `deck.review` 全部改调 `aggregate()`；`deck.review` 有提示但都测到时从 `PASS` 改为 `PASS_WITH_GAP`（同一页的 `title_is_topic` 在 language 检查下算 warning，deck 却报 PASS，是两套结论）。
+  - `artifacts.CHECK_VERDICTS` 明确是单项检查词表，`VERDICTS` 留作兼容别名；校验报错文案改为 "is not a check-level verdict"。
+  - `contracts/family-vocabulary.json` 增 `verdicts.two_layers`；`contracts/preflight.schema.json` 的 status 枚举换成 `PASS_WITH_GAP`。
+  - 新守卫 `tests/test_verdict_vocabulary.py`（16 条）：比对 `CANONICAL` / `CHECK_TO_CANONICAL` 与 JSON 契约，跑真实输出验四种判决，检查 preflight schema 枚举，并跨仓扫描已退役拼法。
+
+### Fixed
+
+- **Growovo 15 条用例从未执行。** `tests/test_discord_engine.py` 与 `tests/test_x_single_route.py` 各有一段同名类被定义了两次，后一份覆盖前一份。`test_discord_engine.py` 的 `ReplyTest` 从 6 条缩成 4 条，丢了「回复条指向别人时不停手」和「新行内容是别人时不算提交」；`test_x_single_route.py` 的 `XReadReadyTest` 从头一份的 4 条变成 2 条，丢了「执行租约走渠道路由和默认账号」和「租约用同一个默认通道」。旧副本本身也已跟当前引擎对不上（旧夹具下 `ReadbackFallbackTest` 两条断言失败），所以按当前引擎重建：保留新夹具和它的 9 条，补回只在旧副本里出现的 2 条，`XReadReadyTest` 合并成一个类并去掉重复的两条。
+- **`tests/test_content_trust_fixtures.py` 让基类用例多跑了一遍。** `ContentTrustGateCase` 自带 10 条 `test_*`，被夹具模块继承后又收集一次，同一批用例执行两遍。把 setUp 与断言助手拆进不带测试的 `ContentTrustGateFixture`，两个模块各自 10 条。
+- **Verovo `verovo_healthcheck/console.py` 里 `_icon` 定义了两次**（同名同体，后一份覆盖前一份），删掉重复的一份。
+- **`case incidents` 不再因单条记录缺字段整份崩掉。** `render_incidents` 直接取 `resolution['unresolved']`，而 6 条记录（`I-20261129-01..05`、`I-X480-ACCOUNT-KEY-20261205`）只写了当前解法，于是整本事故全景 `KeyError`。改成 `.get()` 加默认值，缺段显示「（未单独记录）」；`tests/test_case_workspace.py` 新增 3 条回归（缺段、纯字符串 resolution、状态总览计数）。
+- **产品侧 `case` 入口同时认 `ovo-lab/` 与旧目录名 `ovo-acceptance/`。** 族级仓库改名后，Growovo（`mkt.py`）、Verovo（`healthcheck/cli.py`）、Askovo（`askovo.py`、`shared_capabilities.py`）和 Folovo（`knowledge.py`、`capability_log.py`）只找新名；`临时工作区/<agent>/` 里在改名前建的 4 套旧 checkout 上，`case` 会报"运行时未找到"。四处统一成同时认两个名字，新名优先。
+- **三处共享层守卫不再静默跳过。** `Growovo/tests/test_native_case_entry.py`、`test_grow_delegation_contract.py` 与 `Verovo/healthcheck/tests/test_native_case_entry.py` 用旧目录名做 `skipUnless`，改名后条件恒假：13 + 2 个测试从未执行，套件仍报 OK。
+- **品牌术语表守卫重新生效。** `tests/test_brand_glossary_consistency.py` 指向已废弃的 `ai输出/`，整个文件 9 条断言被 `SkipTest` 吞掉。改到 `01-族级文档/`，并让比对忽略 Markdown 行内代码——族目录本身就叫 `01-商业项目/ovo family/`，README 引用它的真实路径不算"还在用旧族名"。
+- **三个构建脚本不再读 `ai输出/`**：`scripts/build_coverage_cases.py`、`build_real_requests.py`、`build_eval_benchmarks.py`。
+- **`ovo_content tables check` 的角色列计数。** 不合规行超过 5 行时先截断再报数，8 行的表报成"有 5 行"。现在展示截断、计数全量，机器可读的 `rows` 保留全部行。
+- README 里"旧路径 `ovo-acceptance/` 保留为兼容符号链接"的说法与实际不符（链接已清理），改为如实描述，并写明产品侧入口仍认旧目录名。
+
+### Verification
+
+- `python3 -m unittest discover -s tests`：615 通过，1 跳过（私有案例库需 `OVO_LIVE_CASE_REGISTRY=1`）。
+- `python3 scripts/suite_integrity.py`：七个测试根目录「定义数 == 收集数」全部对齐（ovo-lab 615、Growovo 3,217、Askovo 1,256、Verovo healthcheck 890、buyer-ledger 446、Verovo lab 91、Folovo 232）；`tests/test_suite_integrity_guard.py` 用合成坏仓库验它会变红。
+- `python3 -m unittest tests.test_verdict_vocabulary`：16 通过；`python3 -m ovo_acceptance case validate` 通过，`validate_vocabulary(contracts/family-vocabulary.json)` 返回空错误表。
+- Growovo `python3 -m pytest tests/test_policy_lint.py`：7 通过；`mkt cycle policy --lint` 输出 `PASS_WITH_GAP`，退出码 0（授权窗口过期落 warning，不再与配置错误混判）。
+- `python3 scripts/family_ci.py --quick`：PASS。
+- `python3 scripts/family_ci.py --out … --json`（全量 13 步，含新增的 `suite-integrity`）：PASS，696 秒（ovo-lab 46.8s、suite-integrity 6.6s、askovo 330.9s、growovo 262.3s、policy-lint 0.3s、verovo 11.7s、buyer-ledger 14.5s、folovo 12.9s、history 6.9s、eval 三项与 myvoice 合计 2.8s）。上一轮同一套 CI 是 12 步、866 秒。判决词统一前同一套 CI 也跑过一次：472 秒全 PASS。改之前整体 FAIL，唯一红的是 `growovo-tests` 里 `test_policy_lint.test_shipped_policy_is_clean`——装运的 Discord 授权文件在 2026-12-04T07:00 到期后，按挂钟时间调用 `lint()` 就必然报 `EXPIRED_OWNER_ATTESTATION`。测试改成从该文件自己的 `window_start` 取时间点，并新增一条「到期是 warning 不是 error」的断言。
+
 ## 0.10.1 — 2026-12-03
 
 ### Fixed

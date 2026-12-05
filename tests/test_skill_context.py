@@ -91,7 +91,7 @@ class MeasureTests(unittest.TestCase):
 
 
 class RealSkillBudgetTests(unittest.TestCase):
-    """产品源码不在时跳过（ovo-acceptance 可单独取用）。"""
+    """产品源码不在时跳过（ovo-lab 可单独取用）。"""
 
     @classmethod
     def setUpClass(cls) -> None:

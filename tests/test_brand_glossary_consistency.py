@@ -1,7 +1,7 @@
 """品牌术语表必须与四仓 README、官网逐字一致。
 
 2026-11-29 的叙事升级被写进了官网和三份 GitHub README，同时族级建了一张自称
-"对外表达正本"的 `ai输出/族级治理/OVO品牌术语表-v1-20261129.json`。当天三个产品
+"对外表达正本"的 `01-族级文档/族级治理/OVO品牌术语表-v1-20261129.json`。当天三个产品
 仓库各做过一次二次复审并**主动改写**了 Hero：
 
 * Growovo `25c7567` Hero = `Turn products into users.` → `97afed1` 明确写
@@ -23,7 +23,7 @@
 **方向与其他守卫相反**：产品 README 是权威，术语表跟随已发布措辞更新。改一边
 必须改另一边，两边不一致就红——但红的时候先看 README，不要"改回去"。
 
-术语表不在时（`ovo-acceptance` 单独取用、族工作区不在）跳过。
+术语表不在时（`ovo-lab` 单独取用、族工作区不在）跳过。
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY = Path(os.environ.get("OVO_FAMILY_ROOT") or ROOT.parent).absolute()
 
-GLOSSARY = FAMILY / "ai输出" / "族级治理" / "OVO品牌术语表-v1-20261129.json"
+GLOSSARY = FAMILY / "01-族级文档" / "族级治理" / "OVO品牌术语表-v1-20261129.json"
 
 #: 每个产品的 Slogan 必须逐字出现在这些对外面上。键是 `products.<name>.slogan` 的语言。
 #: 官网中英双版都只挂英文 Slogan，中文 Slogan 落在中文 README 上。
@@ -107,7 +107,7 @@ BRAND_NAME_SURFACES = (
     "Verovo/代码仓库/README.zh-CN.md",
     "Folovo/README.md",
     "Folovo/README.zh-CN.md",
-    "ovo-acceptance/README.md",
+    "ovo-lab/README.md",
 )
 
 #: 已退役的 Slogan。这些词只允许留在 CHANGELOG、RELEASE 记录和 `90-历史版本/` 里。
@@ -161,12 +161,12 @@ LIVE_SURFACES = (
     "Growovo/代码仓库/Growovo/docs/cases/askovo.en.md",
     "Growovo/代码仓库/Growovo/docs/cases/verovo.md",
     "Growovo/代码仓库/Growovo/docs/cases/verovo.en.md",
-    "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/逐页文案与讲稿.md",
-    "ai输出/产品族-BP/OVO-BP-20261129-专业服务叙事版/内部/slides.json",
-    "ai输出/研究/ovo-产业研究文章/01-askovo-从信息获取到产品决策-20261129.md",
-    "ai输出/研究/ovo-产业研究文章/02-growovo-当生产不再稀缺增长为何成为瓶颈-20261129.md",
-    "ai输出/研究/ovo-产业研究文章/03-verovo-超越曝光与点击-20261129.md",
-    "ai输出/研究/ovo-产业研究文章/04-ovo-从智能助手到专业服务-20261129.md",
+    "01-族级文档/产品族-BP/OVO-BP-20261129-专业服务叙事版/逐页文案与讲稿.md",
+    "01-族级文档/产品族-BP/OVO-BP-20261129-专业服务叙事版/内部/slides.json",
+    "01-族级文档/研究/ovo-产业研究文章/01-askovo-从信息获取到产品决策-20261129.md",
+    "01-族级文档/研究/ovo-产业研究文章/02-growovo-当生产不再稀缺增长为何成为瓶颈-20261129.md",
+    "01-族级文档/研究/ovo-产业研究文章/03-verovo-超越曝光与点击-20261129.md",
+    "01-族级文档/研究/ovo-产业研究文章/04-ovo-从智能助手到专业服务-20261129.md",
 )
 
 #: 扫到的现行对外面少于这个数，说明路径写错了，不要静默通过。
@@ -188,7 +188,12 @@ def _plain(text):
 
 def _read(relative):
     text = (FAMILY / relative).read_text(encoding="utf-8")
-    return _plain(text) if relative.endswith((".html", ".htm")) else text
+    if relative.endswith((".html", ".htm")):
+        return _plain(text)
+    # Markdown 里反引号包的是路径和命令，不是对外措辞：族目录本身就叫
+    # `01-商业项目/ovo family/`，README 引它时必须写真名。比对外表达时把
+    # 行内代码整段去掉，避免把「写对了的路径」判成「还在用旧族名」。
+    return re.sub(r"`[^`\n]*`", "", text)
 
 
 class BrandGlossaryTest(unittest.TestCase):

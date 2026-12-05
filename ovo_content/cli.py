@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict
 
-from . import artifacts, boundary, deck, language, platforms, policy, research, schema, voice
+from . import artifacts, boundary, deck, language, platforms, policy, research, schema, tables, voice
 from .contracts import (CONTENT_ARTIFACT_SCHEMA, EFFECTIVE_CONTENT_POLICY_SCHEMA,
                         PLATFORM_PACK_SCHEMA, PLATFORM_RULE_SCHEMA, SCHEMA_FILES,
                         SOURCE_REGISTRY_SCHEMA, VOICE_PROFILE_SCHEMA)
@@ -51,25 +51,55 @@ def _cmd_pack(args: argparse.Namespace) -> int:
     return 0
 
 
+def _is_review(value: Dict[str, Any]) -> bool:
+    return (value.get("schema") == deck.SCHEMA and "findings" in value
+            and "verdict" in value)
+
+
 def _cmd_deck(args: argparse.Namespace) -> int:
     if args.action == "diff":
-        result = deck.diff_documents(_load_json(args.old), _load_json(args.new))
+        old, new = _load_json(args.old), _load_json(args.new)
+        if _is_review(old) and _is_review(new):
+            result = deck.diff_reviews(old, new)
+            if args.json:
+                _print(result)
+            else:
+                counts = result["counts"]
+                print("%s → %s · resolved %d · persisting %d · new %d（error %d）"
+                      % (result["verdict"]["before"], result["verdict"]["after"],
+                         counts["resolved"], counts["persisting"], counts["new"],
+                         counts["new_errors"]))
+                for row in result["regressions"]:
+                    print("! new error p%s %s %s"
+                          % (row.get("page"), row.get("code"), row.get("detail")))
+                print(result["summary"])
+            return 1 if result["regressions"] else 0
+        result = deck.diff_documents(old, new)
         if args.json:
             _print(result)
         else:
             counts = result["counts"]
-            print("pages %d → %d · added %d · removed %d · changed %d"
+            print("pages %d → %d · added %d · removed %d · moved %d · changed %d"
                   % (counts["pages_before"], counts["pages_after"],
-                     counts["added"], counts["removed"], counts["changed"]))
+                     counts["added"], counts["removed"], counts.get("moved", 0),
+                     counts["changed"]))
             for row in result["removed"]:
                 print("- removed p%d %s" % (row["page"], row["title"]))
             for row in result["added"]:
                 print("+ added p%d %s" % (row["page"], row["title"]))
+            for row in result.get("moved") or []:
+                print("→ moved p%d → p%d %s" % (row["from"], row["to"], row["title"]))
             for row in result["changed"]:
                 print("~ p%d %s" % (row["page"], ", ".join(row["fields"])))
         return 0
     doc = _load_json(args.file)
     result = deck.review(doc)
+    waivers_path = getattr(args, "waivers", "")
+    if waivers_path:
+        waivers = _load_json(waivers_path)
+        if isinstance(waivers, dict):
+            waivers = waivers.get("waivers") or []
+        result["discharge"] = deck.discharge(result["findings"], waivers)
     if args.json:
         _print(result)
     else:
@@ -77,9 +107,21 @@ def _cmd_deck(args: argparse.Namespace) -> int:
               % (result["verdict"], result["counts"]["error"],
                  result["counts"]["warning"], result.get("checked", {}).get("pages", 0)))
         for item in result.get("findings") or []:
-            page = "p%s " % item["page"] if item.get("page") else ""
+            page = ""
+            if item.get("page"):
+                page = "p%s " % item["page"]
+                if item.get("page_label") and str(item["page_label"]) != str(item["page"]):
+                    page = "p%s（页标 %s） " % (item["page"], item["page_label"])
             print("- %s[%s] %s%s" % (item["severity"], item["code"], page, item["detail"]))
+        if result.get("discharge"):
+            row = result["discharge"]
+            print("waived %d · outstanding %d"
+                  % (row["counts"]["waived"], row["counts"]["outstanding"]))
+            for item in row["outstanding"]:
+                print("! outstanding %s %s" % (item.get("id"), item.get("detail")))
         print(result["boundary"])
+    if result.get("discharge") and not result["discharge"]["ok"]:
+        return 1
     return 0 if result["ok"] else 1
 
 
@@ -93,6 +135,19 @@ def _cmd_boundary(args: argparse.Namespace) -> int:
         for item in result.get("findings") or []:
             line = "L%s " % item["line"] if item.get("line") else ""
             print("- %s[%s] %s%s" % (item["severity"], item["code"], line, item["detail"]))
+    return 0 if result["ok"] else 1
+
+
+def _cmd_tables(args: argparse.Namespace) -> int:
+    text = Path(args.file).read_text(encoding="utf-8")
+    result = tables.review_markdown(text)
+    if args.json:
+        _print(result)
+    else:
+        print(tables.summarize(result))
+        for item in result.get("findings") or []:
+            print("- L%s [%s] %s" % (item.get("line"), item["code"], item["detail"]))
+        print(result["boundary"])
     return 0 if result["ok"] else 1
 
 
@@ -182,6 +237,8 @@ def build_parser() -> argparse.ArgumentParser:
     deck_review = deck_sub.add_parser("review")
     deck_review.add_argument("file", help="ovo.deck-review/1 JSON")
     deck_review.add_argument("--json", action="store_true")
+    deck_review.add_argument("--waivers", default="",
+                             help="逐条豁免：{\"waivers\": [{\"id\", \"reason\"}]}；未豁免的 error 仍拦截")
     deck_diff = deck_sub.add_parser("diff", help="比较两版 deck：新增、删除与改动页")
     deck_diff.add_argument("old", help="旧版 ovo.deck-review/1 JSON")
     deck_diff.add_argument("new", help="新版 ovo.deck-review/1 JSON")
@@ -192,6 +249,12 @@ def build_parser() -> argparse.ArgumentParser:
     boundary_check = boundary_sub.add_parser("check")
     boundary_check.add_argument("file", help="Markdown 报告")
     boundary_check.add_argument("--json", action="store_true")
+
+    tables_cmd = sub.add_parser("tables", help="检查组织清单是否声明角色与来源")
+    tables_sub = tables_cmd.add_subparsers(dest="action", required=True)
+    tables_check = tables_sub.add_parser("check")
+    tables_check.add_argument("file", help="Markdown 报告")
+    tables_check.add_argument("--json", action="store_true")
 
     language_cmd = sub.add_parser("language", help="检查报告和 deck 的业务语言")
     language_sub = language_cmd.add_subparsers(dest="action", required=True)
@@ -248,6 +311,8 @@ def main(argv=None) -> int:
         return _cmd_deck(args)
     if args.command == "boundary":
         return _cmd_boundary(args)
+    if args.command == "tables":
+        return _cmd_tables(args)
     if args.command == "language":
         if args.action == "contract":
             print(language.business_contract(args.kind))
