@@ -44,7 +44,7 @@ jobs:
       - name: Install ovo-lab and test dependencies
         run: |
           python3 -m pip install -e .
-          python3 -m pip install playwright pypdf python-docx openpyxl jieba
+          python3 -m pip install playwright pypdf python-docx openpyxl jieba zstandard
       - name: Family quick checks
         env:
           ASKKOVO_HOME: ${{ github.workspace }}/Askovo
