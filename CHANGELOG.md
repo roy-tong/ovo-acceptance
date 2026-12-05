@@ -20,6 +20,7 @@
 - **Growovo 15 条用例从未执行。** `tests/test_discord_engine.py` 与 `tests/test_x_single_route.py` 各有一段同名类被定义了两次，后一份覆盖前一份。`test_discord_engine.py` 的 `ReplyTest` 从 6 条缩成 4 条，丢了「回复条指向别人时不停手」和「新行内容是别人时不算提交」；`test_x_single_route.py` 的 `XReadReadyTest` 从头一份的 4 条变成 2 条，丢了「执行租约走渠道路由和默认账号」和「租约用同一个默认通道」。旧副本本身也已跟当前引擎对不上（旧夹具下 `ReadbackFallbackTest` 两条断言失败），所以按当前引擎重建：保留新夹具和它的 9 条，补回只在旧副本里出现的 2 条，`XReadReadyTest` 合并成一个类并去掉重复的两条。
 - **`tests/test_content_trust_fixtures.py` 让基类用例多跑了一遍。** `ContentTrustGateCase` 自带 10 条 `test_*`，被夹具模块继承后又收集一次，同一批用例执行两遍。把 setUp 与断言助手拆进不带测试的 `ContentTrustGateFixture`，两个模块各自 10 条。
 - **Verovo `verovo_healthcheck/console.py` 里 `_icon` 定义了两次**（同名同体，后一份覆盖前一份），删掉重复的一份。
+- **案例重放按单例记失败并继续。** `growovo_retro` / `askovo_study` / `growovo_reply_case` 缺少各自必需输入时给出具名校验错误；一次重放的文件、数据或子进程异常记为 `failed / replay_error`，不再让整批中断。
 - **`case incidents` 不再因单条记录缺字段整份崩掉。** `render_incidents` 直接取 `resolution['unresolved']`，而 6 条记录（`I-20261129-01..05`、`I-X480-ACCOUNT-KEY-20261205`）只写了当前解法，于是整本事故全景 `KeyError`。改成 `.get()` 加默认值，缺段显示「（未单独记录）」；`tests/test_case_workspace.py` 新增 3 条回归（缺段、纯字符串 resolution、状态总览计数）。
 - **产品侧 `case` 入口同时认 `ovo-lab/` 与旧目录名 `ovo-acceptance/`。** 族级仓库改名后，Growovo（`mkt.py`）、Verovo（`healthcheck/cli.py`）、Askovo（`askovo.py`、`shared_capabilities.py`）和 Folovo（`knowledge.py`、`capability_log.py`）只找新名；`临时工作区/<agent>/` 里在改名前建的 4 套旧 checkout 上，`case` 会报"运行时未找到"。四处统一成同时认两个名字，新名优先。
 - **CI 覆盖单仓与家族标准目录。** `eval` 在四个产品目录都不存在时明确跳过家族源码扫描，部分检出仍报错；`family-ci` 将 Growovo / Verovo 放到它们真实的 `代码仓库/` 层级，避免跨仓契约测试因平铺 checkout 假红；排除规则按仓库相对路径计算，官网也进入版本一致性检查。

@@ -639,6 +639,11 @@ def validate_cases(cases, *, root, check_paths=True, require_scene_case=False):
         replay = case.get("replay") or {}
         if replay.get("mode") not in REPLAY_MODES:
             errors.append(f"{label}: invalid replay mode")
+        fields_by_mode = {"growovo_retro": ("facts", "scan_path"), "askovo_study": ("study_path",),
+                          "growovo_reply_case": ("accounts", "messages")}
+        for field in fields_by_mode.get(replay.get("mode"), ()):
+            if not replay.get(field):
+                errors.append(f"{label}: missing replay.{field}")
         if replay.get("mode") == "golden_script":
             if check_paths and not _resolve(root, replay.get("script", "")).is_file():
                 errors.append(f"{label}: missing golden replay script {replay.get('script')}")
@@ -957,7 +962,12 @@ def verify_cases(cases, *, root, run_root):
         if case["replay"]["mode"] in {"manual_only", "not_ready"}:
             result = {"case_id": case["case_id"], "status": "blocked", "verification_type": "none", "problems": [case["replay"].get("reason") or "case is not replayable"]}
         else:
-            result = replay_case(cases, case["case_id"], root=root, run_root=run_dir)
+            try:
+                result = replay_case(cases, case["case_id"], root=root, run_root=run_dir)
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                result = {"case_id": case["case_id"], "status": "failed",
+                          "verification_type": "replay_error",
+                          "problems": [f"{type(exc).__name__}: {exc}"]}
             if result["status"] == "passed" and result.get("verification_type") == "task_rerun" and result.get("workspace"):
                 result["pruned_derived_copies"] = prune_replay_workspace(result["workspace"])
                 (run_dir / case["case_id"] / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
